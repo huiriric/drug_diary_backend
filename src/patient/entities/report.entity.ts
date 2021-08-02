@@ -12,7 +12,19 @@ export class Report extends CoreEntity{
     weight:number;
 
     @Column({nullable:true})
-    operationKind:string;
+    medicineName:string;
+
+    @Column({nullable:true})
+    takingTerm:Date;
+
+    @Column({nullable:true})
+    dose:Date;
+
+    @Column({nullable:true})
+    takingStartDay:Date;
+
+    @Column({nullable:true})
+    takingEndDay:Date;
 
     @OneToOne(() => Patient, patient => patient.report)
     @JoinColumn()
