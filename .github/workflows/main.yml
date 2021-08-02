@@ -21,17 +21,17 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@master
 
       # pull updated code 
-      - name: git pull
-        run: git pull origin master
+      #- name: git pull
+      #  run: git pull origin master
 
       # installing added libraries
       - name: install libraries
         run: npm install
       
       # server restarting via pm2
-      - name: server restart
-        run: pm2 restart 0
+      #- name: server restart
+      #  run: pm2 restart 0
 
