@@ -15,7 +15,7 @@ import { PatientModule } from './patient/patient.module';
     "database": "hadhr",
     "synchronize": true,
     "logging": false,
-    "entities":[Patient], 
+    "entities":[Patient, Report], 
   }), PatientModule],
   controllers: [],
   providers: [],

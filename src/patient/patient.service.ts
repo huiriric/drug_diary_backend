@@ -4,8 +4,8 @@ import { CoreOutput } from '../common/dtos/output.dto';
 import { PatientDto } from './dtos/patient.dto';
 import Patient from './entities/patient.entity';
 import { getRepository, Repository } from 'typeorm';
-import { PatientAddOutputDto, PatientListOutputDto, PatientLoginOutputDto, PatientOutputDto } from './dtos/patient.output.dto';
-import { MunjinDto } from './dtos/report.dto';
+import { PatientAddOutputDto, PatientListOutputDto, PatientOutputDto } from './dtos/patient.output.dto';
+import { ReportDto } from './dtos/report.dto';
 import { Report } from './entities/report.entity';
 
 @Injectable()
@@ -30,7 +30,7 @@ export class PatientService{
         }
     }
 
-    async addMunjin(munjinData: MunjinDto): Promise<CoreOutput>{
+    async addMunjin(munjinData: ReportDto): Promise<CoreOutput>{
         try{
             await this.munjins.save(munjinData);
             return {ok:true}
@@ -68,26 +68,26 @@ export class PatientService{
         return result;
     }
 
-    async login(patientLoginDto): Promise<PatientLoginOutputDto>{
-        const result = new PatientLoginOutputDto();
-        const patient = await this.patients.findOne({
-            where:[{mobileNum:patientLoginDto.mobileNum}]
-        })
-        if(!patient){
-            result.ok=false;
-            result.message="not registered user";
-        }else{
-            const password = await this.patients.findOne({
-                where:[{mobileNum:patientLoginDto.mobileNum, pass:patientLoginDto.pass}]
-            })
-            if(!password){
-                result.ok=false;
-                result.message="wrong password";
-            }else{
-                result.ok=true;
-                result.message="login okay";
-            }
-        }
-        return result;
-    } 
+    // async login(patientLoginDto): Promise<PatientLoginOutputDto>{
+    //     const result = new PatientLoginOutputDto();
+    //     const patient = await this.patients.findOne({
+    //         where:[{mobileNum:patientLoginDto.mobileNum}]
+    //     })
+    //     if(!patient){
+    //         result.ok=false;
+    //         result.message="not registered user";
+    //     }else{
+    //         const password = await this.patients.findOne({
+    //             where:[{mobileNum:patientLoginDto.mobileNum, pass:patientLoginDto.pass}]
+    //         })
+    //         if(!password){
+    //             result.ok=false;
+    //             result.message="wrong password";
+    //         }else{
+    //             result.ok=true;
+    //             result.message="login okay";
+    //         }
+    //     }
+    //     return result;
+    // } 
 }
