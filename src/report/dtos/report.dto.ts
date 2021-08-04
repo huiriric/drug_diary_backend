@@ -9,13 +9,13 @@ import Symptom from '../entities/symptom.entity';
 
 export class ReportDto extends CoreDto{
 
-    @ApiProperty({ type: Patient, description: '환자(리포터)' })
-    patient: Patient;
+    @ApiProperty({ type: Number, description: '환자(리포터)' })
+    patientId: number;
 
-    @ApiProperty({ type: Medicine, description: '투약(medicine)' })
-    medicine: Medicine;
+    @ApiProperty({ type: Number, description: '투약(medicine)' })
+    medicineId: number;
 
-    @ApiProperty({ type: Symptom, description: '증상(symptom)' })
-    symptom: Symptom;
+    @ApiProperty({ type: Number, description: '증상(symptom)' })
+    symptomId: number;
 
 }

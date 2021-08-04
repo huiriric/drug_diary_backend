@@ -19,8 +19,8 @@ export class PatientController{
     constructor(private readonly patientService: PatientService){}
     
     @Post()
-    @ApiResponse({status:201, description:'환자(리포터)) 등록 성공, 환자 ID Return'})
-    @ApiOperation({ summary: '환자(유저) 등록', description: '환자(리포터) 등록' })
+    @ApiResponse({status:201, description:'환자(리포터) 등록 성공, 환자 ID Return'})
+    @ApiOperation({ summary: '환자(리포터) 등록', description: '환자(리포터) 등록' })
     @ApiBody({type:PatientDto})
     addPatient(@Body() patientDto: PatientDto){
         return this.patientService.addPatient(patientDto);
