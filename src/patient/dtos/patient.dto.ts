@@ -1,29 +1,37 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { CoreDto } from 'src/common/dtos/core.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 // import { Exclude } from 'class-transformer';
 
-export class PatientDto {
-    @ApiProperty({ type: Number, description: '환자 ID(Primary Key, AutoIncremental' })
-    id:number;
+export class PatientDto extends CoreDto {
 
-    @ApiProperty({ type: String, description: '환자 개인 아이디, 카카오 계정 mail' })
-    userId?:string;
-    
-    @ApiProperty({ type: String, description: '환자 패쓰워드' })
-    pass?:string;
+    @ApiProperty({ type: String, description: '환자(리포터) 메일' })
+    email:string;
 
-    @ApiProperty({ type: String, description: '환자 이름' })
-    name?:string;
-
-    @ApiProperty({ type: String, description: '환자 핸드폰 번호' })
-    mobileNum:string;
-
-    @ApiProperty({ type: Date, description: '생년- 4자리숫자 ex)1985' })
-    birth:Date;
+    @ApiProperty({ type: Number, description: '생년- 4자리숫자 ex)1985' })
+    birthYear:number;
 
     @ApiProperty({ type: String, description: '성별 남:M, 여:F' })
     gender:string;
     
-    // @ApiProperty({ type: Number, description: '문진 아이디(Foreign Key)'})
-    // munjinId:number;
+    @ApiProperty({ type: Number, description: '신장(cm)' })
+    height:number;
+
+    @ApiProperty({ type: Number, description: '체중(kg)' })
+    weight:number;
+
+    @ApiProperty({ type: String, description: '현재 앓고 있는 질환' })
+    currentDisease:string;
+
+    @ApiProperty({ type: String, description: '과거 복용한 약' })
+    pastUsedMedicine:string;
+
+    @ApiProperty({ type: String, description: '과거 발생했던 부작용' })
+    pastOccurredSideEffect:string;
+
+    @ApiProperty({ type: Number, description: '재투여로 인한 부작용' })
+    sideEffectByReTaking:number;
+
+    @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)'})
+    report:number;
 }
