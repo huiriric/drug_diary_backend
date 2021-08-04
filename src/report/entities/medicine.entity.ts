@@ -9,6 +9,9 @@ export default class Medicine extends CoreEntity{
     @Column({nullable:true})
     name:string;
 
+    @Column({nullable:true})
+    code:string;
+
     @Column({nullable:true}) // ex) 6h(6시간), 2d(2일), 1w(1주) 
     takingTerm:string;
 

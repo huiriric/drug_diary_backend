@@ -46,11 +46,10 @@ export class ReportService {
     }
 
     
-    async addReport(report: ReportDto): Promise<SymptomAddOutputDto> {
-        let result = new SymptomAddOutputDto();
+    async addReport(report: ReportDto): Promise<CoreOutput> {
+        let result = new CoreOutput();
         try {
-            let transactionResult = await this.reports.save(report);
-            result.symptomId = transactionResult.id;
+            await this.reports.save(report);
             result.ok = true;
         } catch (ex) {
             result.ok = false;

@@ -3,7 +3,7 @@ import { CoreDto } from 'src/common/dtos/core.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 // import { Exclude } from 'class-transformer';
 
-export class PatientDto extends CoreDto {
+export class PatientDto {
 
     @ApiProperty({ type: String, description: '환자(리포터) 메일' })
     email:string;

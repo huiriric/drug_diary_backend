@@ -7,19 +7,19 @@ import Symptom from "./symptom.entity";
 @Entity()
 export default class Report extends CoreEntity{
 
-    @Column()
-    name:string;
-
     @OneToOne(() => Patient, patient => patient.report)
     @JoinColumn()
-    patient: Patient;
+    patient: number;
 
     @OneToMany(() => Medicine, medicine => medicine.report)
     @JoinColumn()
-    medicine: Medicine;
+    medicine: number;
 
     @OneToMany(() => Symptom, symptom => symptom.report)
     @JoinColumn()
-    symptom: Symptom;
+    symptom: number;
+
+    @Column({nullable:true})
+    etc:string;
 
 }
