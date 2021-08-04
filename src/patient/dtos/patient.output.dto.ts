@@ -1,15 +1,15 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 import { PatientDto } from './patient.dto';
-import { ReportDto } from './report.dto';
+// import { ReportDto } from '../../report/dtos/medicine.dto';
 
 export class PatientOutputDto extends CoreOutput{    
-    @ApiProperty({ type: PatientDto, description: '환자' })
+    @ApiProperty({ type: PatientDto, description: '환자(리포터)' })
     patient:PatientDto;
 }
 
 export class PatientAddOutputDto extends CoreOutput{    
-    @ApiProperty({ type: Number, description: '환자 추가 시, 환자 ID Return' })
+    @ApiProperty({ type: Number, description: '환자(리포터) 추가 시, 환자 ID Return' })
     patientId:number | null;
 }
 
@@ -20,19 +20,19 @@ export class ReportAddOutputDto extends CoreOutput{
 
 
 export class PatientListOutputDto extends CoreOutput{    
-    @ApiProperty({ type: [PatientDto], description: '환자리스트' })
+    @ApiProperty({ type: [PatientDto], description: '환자(리포터) 리스트' })
     patientList:Array<PatientDto>;
 }
 
-export class ReportListOutputDto extends CoreOutput{    
-    @ApiProperty({ type: [ReportDto], description: '리포트 리스트 아웃풋' })
-    reportList:Array<ReportDto>;
-}
+// export class ReportListOutputDto extends CoreOutput{    
+//     @ApiProperty({ type: [ReportDto], description: '리포트 리스트 아웃풋' })
+//     reportList:Array<ReportDto>;
+// }
 
-export class ReportOutputDto extends CoreOutput{    
-    @ApiProperty({ type: ReportDto, description: '리포트 아웃풋' })
-    report:ReportDto;
-}
+// export class ReportOutputDto extends CoreOutput{    
+//     @ApiProperty({ type: ReportDto, description: '리포트 아웃풋' })
+//     report:ReportDto;
+// }
 
 // export class PatientDetailOutputDto extends CoreOutput{    
 //     @ApiProperty({ type: PatientDto, description: '환자' })

@@ -1,26 +1,36 @@
 import { Column, Double, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { CoreEntity } from "src/common/entities/core.entity";
-import { Report } from "./report.entity";
+import Report from "../../report/entities/report.entity";
 
 @Entity()
 export default class Patient extends CoreEntity{
-    @Column()
-    name:string;
-
-    @Column()
-    userId:string;
 
     @Column({nullable:true})
-    pass:string;
+    email:string;
 
     @Column({nullable:true})
-    mobileNum:string;
-
-    @Column({type:'date' , nullable:true})
-    birth:Date;
+    birthYear:number;
 
     @Column({nullable:true})
     gender:string;
+
+    @Column({nullable:true})
+    height:number;
+
+    @Column({nullable:true})
+    weight:number;
+
+    @Column({nullable:true})
+    currentDisease:string;
+
+    @Column({nullable:true})
+    pastUsedMedicine:string;
+
+    @Column({nullable:true})
+    pastOccurredSideEffect:string;
+
+    @Column({nullable:true})
+    sideEffectByReTaking:number;
 
     @OneToOne(() => Report, report => report.patient)
     @JoinColumn()

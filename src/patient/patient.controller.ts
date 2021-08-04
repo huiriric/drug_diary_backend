@@ -10,43 +10,36 @@ import {
     ApiOperation,
     ApiCreatedResponse,
 } from '@nestjs/swagger';
-import { PatientListOutputDto,  PatientOutputDto } from './dtos/patient.output.dto';
-import { ReportDto } from './dtos/report.dto';
+import { PatientAddOutputDto, PatientListOutputDto,  PatientOutputDto } from './dtos/patient.output.dto';
+import { MedicineDto } from '../report/dtos/medicine.dto';
+import { SymptomDto } from 'src/report/dtos/symptom.dto';
 
 @Controller('patient')
 export class PatientController{
     constructor(private readonly patientService: PatientService){}
     
     @Post()
-    @ApiResponse({status:201, description:' 환자(유저) 등록 성공'})
-    @ApiOperation({ summary: '환자(유저) 등록', description: '환자(유저) 등록' })
+    @ApiResponse({status:201, description:'환자(리포터)) 등록 성공, 환자 ID Return'})
+    @ApiOperation({ summary: '환자(유저) 등록', description: '환자(리포터) 등록' })
     @ApiBody({type:PatientDto})
     addPatient(@Body() patientDto: PatientDto){
         return this.patientService.addPatient(patientDto);
     }
 
-    @Post('report')
-    @ApiResponse({status:201, description:'부작용 리포트 등록 성공'})
-    @ApiOperation({ summary: '부작용 리포트 등록', description: '부작용 리포트 등록' })
-    @ApiBody({type:ReportDto})
-    addMunjin(@Body() munjinDto: ReportDto){
-        return this.patientService.addMunjin(munjinDto);
-    }
+    // @Get('report')
+    // @ApiOperation({ summary: '모든 Report 조회', description: '모든 리포트 조회 기능' })
+    // @ApiCreatedResponse({ description: '전체 조회', type: PatientListOutputDto })
+    // @ApiResponse({status:200, description:'All 환자 조회 성공'})
+    // getAllPatients(): Promise<PatientListOutputDto>{
+    //     return this.patientService.getAllPatients();
+    // }
 
-    @Get('report')
-    @ApiOperation({ summary: '모든 Report 조회', description: '모든 리포트 조회 기능' })
-    @ApiCreatedResponse({ description: '전체 조회', type: PatientListOutputDto })
-    @ApiResponse({status:200, description:'All 환자 조회 성공'})
-    getAllPatients(): Promise<PatientListOutputDto>{
-        return this.patientService.getAllPatients();
-    }
-
-    @Get('rId/:reportId')
-    @ApiOperation({ summary: '특정 리포트 조회', description: '환자 ID(mail로) 조회한 환자' })
-    @ApiResponse({status:200, description:'특정 회원 조회 성공'})
-    getPatientByPId(@Param('patientId') pid:string): Promise<PatientOutputDto>{
-        return this.patientService.getPatientByPId(pid);
-    }
+    // @Get('rId/:reportId')
+    // @ApiOperation({ summary: '특정 리포트 조회', description: '환자 ID(mail로) 조회한 환자' })
+    // @ApiResponse({status:200, description:'특정 회원 조회 성공'})
+    // getPatientByPId(@Param('patientId') pid:string): Promise<PatientOutputDto>{
+    //     return this.patientService.getPatientByPId(pid);
+    // }
 
     // @Post('login')
     // @ApiOperation({ summary: '환자 로그인', description: 'mail, 패쓰워드로 로그인' })
