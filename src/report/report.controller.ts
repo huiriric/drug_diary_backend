@@ -34,7 +34,7 @@ export class ReportController{
     }
 
     @Post()
-    @ApiCreatedResponse({status:201, description:'Report 등록 성공, 리포트 ID(reportId) Return'})
+    @ApiCreatedResponse({status:201, description:'Report 등록 성공'})
     @ApiOperation({ summary: '리포트 등록', description: '리포트 등록' })
     @ApiBody({type:ReportDto})
     addReport(@Body() reportDto: ReportDto){

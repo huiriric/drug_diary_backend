@@ -7,15 +7,17 @@ import Report from '../entities/report.entity';
 import Symptom from '../entities/symptom.entity';
 // import { Exclude } from 'class-transformer';
 
-export class ReportDto extends CoreDto{
+export class ReportDto {
 
-    @ApiProperty({ type: Number, description: '환자(리포터)' })
-    patientId: number;
+    @ApiProperty({ type: Number, description: '환자(리포터) ID' })
+    patient: number;
 
-    @ApiProperty({ type: Number, description: '투약(medicine)' })
-    medicineId: number;
+    @ApiProperty({ type: Number, description: '투약(medicine) ID' })
+    medicine: number;
 
-    @ApiProperty({ type: Number, description: '증상(symptom)' })
-    symptomId: number;
+    @ApiProperty({ type: Number, description: '증상(symptom) ID' })
+    symptom: number;
 
+    @ApiProperty({ type: String, description: '비고(Option)' })
+    etc: string;
 }

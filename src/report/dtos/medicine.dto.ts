@@ -4,10 +4,13 @@ import { CoreOutput } from 'src/common/dtos/output.dto';
 import Report from '../entities/report.entity';
 // import { Exclude } from 'class-transformer';
 
-export class MedicineDto extends CoreDto{
+export class MedicineDto{
 
     @ApiProperty({ type: String, description: '복용약 이름' })
     name:string;
+
+    @ApiProperty({ type: String, description: '복욕양 코드' })
+    code:string;
 
     @ApiProperty({ type: String, description: '복용 주기 ex) 6h(6시간), 2d(2일), 1w(1주)' })
     takingTerm:string;
