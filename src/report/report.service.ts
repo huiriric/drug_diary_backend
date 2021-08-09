@@ -22,7 +22,7 @@ export class ReportService {
     async addMedicine(medicine: MedicineDto): Promise<MedicineAddOutputDto> {
         let result = new MedicineAddOutputDto();
         try {
-            let transactionResult = await this.symptoms.save(medicine);
+            let transactionResult = await this.medicines.save(medicine);
             result.medicineId = transactionResult.id;
             result.ok = true;
         } catch (ex) {
