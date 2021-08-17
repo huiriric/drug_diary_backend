@@ -13,11 +13,11 @@ export default class Report extends CoreEntity{
 
     @OneToMany(() => Medicine, medicine => medicine.report)
     @JoinColumn()
-    medicine: number;
+    medicine: number[];
 
     @OneToMany(() => Symptom, symptom => symptom.report)
     @JoinColumn()
-    symptom: number;
+    symptom: number[];
 
     @Column({nullable:true})
     etc:string;
