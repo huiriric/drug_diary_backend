@@ -12,10 +12,10 @@ export class ReportDto {
     @ApiProperty({ type: Number, description: '환자(리포터) ID' })
     patient: number;
 
-    @ApiProperty({ type: Number, description: '투약(medicine) ID' })
+    @ApiProperty({ type: [Number], description: '투약(medicine) ID' })
     medicine: number[];
 
-    @ApiProperty({ type: Number, description: '증상(symptom) ID' })
+    @ApiProperty({ type: [Number], description: '증상(symptom) ID' })
     symptom: number[];
 
     @ApiProperty({ type: String, description: '비고(Option)' })
