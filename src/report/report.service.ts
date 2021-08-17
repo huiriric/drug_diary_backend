@@ -52,6 +52,7 @@ export class ReportService {
             await this.reports.save(report);
             result.ok = true;
         } catch (ex) {
+            console.log("ex >> ", ex);
             result.ok = false;
             result.error = ex;
         }
