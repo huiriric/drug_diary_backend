@@ -8,8 +8,8 @@ export class PatientDto {
     @ApiProperty({ type: String, description: '환자(리포터) 메일' })
     email:string;
 
-    @ApiProperty({ type: Number, description: '생년- 4자리숫자 ex)1985' })
-    birthYear:number;
+    @ApiProperty({ type: String, description: '생년- 4자리숫자 ex)1985' })
+    birthYear:string;
 
     @ApiProperty({ type: String, description: '성별 남:M, 여:F' })
     gender:string;
