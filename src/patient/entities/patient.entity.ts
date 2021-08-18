@@ -9,7 +9,7 @@ export default class Patient extends CoreEntity{
     email:string;
 
     @Column({nullable:true})
-    birthYear:number;
+    birthYear:string;
 
     @Column({nullable:true})
     gender:string;
