@@ -73,13 +73,15 @@ export class ReportService {
     }
 
     async getMedicinesByReportId(reportId): Promise<MedicineListOutputDto> {
+        console.log(" reportId > ", reportId);
         const result = new MedicineListOutputDto();
         try {
-            result.medicineList = await this.medicines.find({
-                report: reportId
-            });
+            let report = await this.reports.findOne(reportId);
+            let medicineList = await this.medicines.findByIds(report.medicine);
+            result.medicineList = medicineList;
             result.ok = true;
         } catch (ex) {
+            console.log(" ex>> ", ex);
             result.ok = false;
             result.error = ex;
         }
@@ -89,9 +91,9 @@ export class ReportService {
     async getSymptomsByReportId(reportId): Promise<SymptomListOutputDto> {
         const result = new SymptomListOutputDto();
         try {
-            result.symptomList = await this.symptoms.find({
-                report: reportId
-            });
+            let report = await this.reports.findOne(reportId);
+            let symtomList = await this.symptoms.findByIds(report.symptom);
+            result.symptomList = symtomList;
             result.ok = true;
         } catch (ex) {
             result.ok = false;
