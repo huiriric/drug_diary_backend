@@ -24,7 +24,7 @@ export class MedicineDto{
     @ApiProperty({ type: Date, description: '복용 종료일' })
     takingEndDay:Date;
     
-    @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)'})
+    @ApiProperty({ type: Report, description: '리포트 아이디(Foreign Key)'})
     report:Report;
 
 }

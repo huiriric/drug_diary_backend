@@ -27,7 +27,6 @@ export default class Symptom extends CoreEntity{
     @Column({nullable:true})
     progress:string;
 
-    @ManyToOne(() => Report, report => report.symptom)
-    @JoinColumn()
+    @ManyToOne(() => Report, report => report.symptom)  // Not working
     report: Report;
 }

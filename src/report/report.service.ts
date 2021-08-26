@@ -49,7 +49,7 @@ export class ReportService {
     async addReport(report: ReportDto): Promise<CoreOutput> {
         let result = new CoreOutput();
         try {
-            await this.reports.save(report);
+            let rp = await this.reports.save(report);
             result.ok = true;
         } catch (ex) {
             console.log("ex >> ", ex);

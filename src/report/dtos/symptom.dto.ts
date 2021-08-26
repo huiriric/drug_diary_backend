@@ -26,7 +26,7 @@ export class SymptomDto {
     @ApiProperty({ type: String, description: '회복, 회복 중, 회복되지 않았음, 회복했지만 후유증 있음, 사망, 알려지지 않음' })
     progress:string;
 
-    @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)'})
+    @ApiProperty({ type: Report, description: '리포트 아이디(Foreign Key)'})
     report:Report;
 
 }

@@ -11,12 +11,12 @@ export default class Report extends CoreEntity{
     @JoinColumn()
     patient: number;
 
-    @OneToMany(() => Medicine, medicine => medicine.report)
-    @JoinColumn()
+    @OneToMany(() => Medicine, medicine => medicine.report) // Not working
+    @Column("int", {array:true, nullable:true})
     medicine: number[];
 
-    @OneToMany(() => Symptom, symptom => symptom.report)
-    @JoinColumn()
+    @OneToMany(() => Symptom, symptom => symptom.report)   // Not working
+    @Column("int", {array:true, nullable:true})
     symptom: number[];
 
     @Column({nullable:true})
