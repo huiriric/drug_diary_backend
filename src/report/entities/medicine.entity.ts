@@ -24,7 +24,6 @@ export default class Medicine extends CoreEntity{
     @Column({nullable:true})
     takingEndDay:Date;
 
-    @ManyToOne(() => Report, report => report.medicine)
-    @JoinColumn()
+    @ManyToOne(() => Report, report => report.medicine)  // Not working
     report: Report;
 }
