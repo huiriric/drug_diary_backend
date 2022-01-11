@@ -4,34 +4,33 @@ import { CoreOutput } from 'src/common/dtos/output.dto';
 // import { Exclude } from 'class-transformer';
 
 export class PatientDto {
+  @ApiProperty({ type: String, description: '환자(리포터) 메일' })
+  email: string;
 
-    @ApiProperty({ type: String, description: '환자(리포터) 메일' })
-    email:string;
+  @ApiProperty({ type: String, description: '생년- 4자리숫자 ex)1985' })
+  birthYear: string;
 
-    @ApiProperty({ type: String, description: '생년- 4자리숫자 ex)1985' })
-    birthYear:string;
+  @ApiProperty({ type: String, description: '성별 남:M, 여:F' })
+  gender: string;
 
-    @ApiProperty({ type: String, description: '성별 남:M, 여:F' })
-    gender:string;
-    
-    @ApiProperty({ type: Number, description: '신장(cm)' })
-    height:number;
+  @ApiProperty({ type: Number, description: '신장(cm)' })
+  height: number;
 
-    @ApiProperty({ type: Number, description: '체중(kg)' })
-    weight:number;
+  @ApiProperty({ type: Number, description: '체중(kg)' })
+  weight: number;
 
-    @ApiProperty({ type: String, description: '현재 앓고 있는 질환' })
-    currentDisease:string;
+  @ApiProperty({ type: String, description: '현재 앓고 있는 질환' })
+  currentDisease: string;
 
-    @ApiProperty({ type: String, description: '과거 복용한 약' })
-    pastUsedMedicine:string;
+  @ApiProperty({ type: String, description: '과거 복용한 약' })
+  pastUsedMedicine: string;
 
-    @ApiProperty({ type: String, description: '과거 발생했던 부작용' })
-    pastOccurredSideEffect:string;
+  @ApiProperty({ type: String, description: '과거 발생했던 부작용' })
+  pastOccurredSideEffect: string;
 
-    @ApiProperty({ type: Number, description: '재투여로 인한 부작용' })
-    sideEffectByReTaking:number;
+  @ApiProperty({ type: Number, description: '재투여로 인한 부작용' })
+  sideEffectByReTaking: number;
 
-    @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)'})
-    report:number;
+  @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)' })
+  report: number;
 }

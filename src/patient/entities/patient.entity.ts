@@ -1,38 +1,46 @@
-import { Column, Double, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { CoreEntity } from "src/common/entities/core.entity";
-import Report from "../../report/entities/report.entity";
+import {
+  Column,
+  Double,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { CoreEntity } from 'src/common/entities/core.entity';
+import Report from '../../report/entities/report.entity';
 
 @Entity()
-export default class Patient extends CoreEntity{
+export default class Patient extends CoreEntity {
+  @Column({ nullable: true })
+  email: string;
 
-    @Column({nullable:true})
-    email:string;
+  @Column({ nullable: true })
+  birthYear: string;
 
-    @Column({nullable:true})
-    birthYear:string;
+  @Column({ nullable: true })
+  gender: string;
 
-    @Column({nullable:true})
-    gender:string;
+  @Column({ nullable: true })
+  height: number;
 
-    @Column({nullable:true})
-    height:number;
+  @Column({ nullable: true })
+  weight: number;
 
-    @Column({nullable:true})
-    weight:number;
+  @Column({ nullable: true })
+  currentDisease: string;
 
-    @Column({nullable:true})
-    currentDisease:string;
+  @Column({ nullable: true })
+  pastUsedMedicine: string;
 
-    @Column({nullable:true})
-    pastUsedMedicine:string;
+  @Column({ nullable: true })
+  pastOccurredSideEffect: string;
 
-    @Column({nullable:true})
-    pastOccurredSideEffect:string;
+  @Column({ nullable: true })
+  sideEffectByReTaking: number;
 
-    @Column({nullable:true})
-    sideEffectByReTaking:number;
-
-    @OneToOne(() => Report, report => report.patient)
-    @JoinColumn()
-    report:number;
+  @OneToOne(() => Report, (report) => report.patient)
+  @JoinColumn()
+  report: number;
 }
