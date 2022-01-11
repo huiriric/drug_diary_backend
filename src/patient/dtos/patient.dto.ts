@@ -34,3 +34,25 @@ export class PatientDto {
   @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)' })
   report: number;
 }
+
+export class signInDto {
+  @ApiProperty({ type: String, description: '환자 이름' })
+  name: string;
+
+  @ApiProperty({ type: String, description: '환자(리포터) 메일' })
+  email: string;
+
+  @ApiProperty({ type: String, description: '비밀번호' })
+  password: string;
+
+  @ApiProperty({ type: String, description: '전화번호' })
+  phone: string;
+}
+
+export class loginDto {
+  @ApiProperty({ type: String, description: '환자(리포터) 메일' })
+  email: string;
+
+  @ApiProperty({ type: String, description: '비밀번호' })
+  password: string;
+}

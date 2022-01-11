@@ -44,3 +44,21 @@ export default class Patient extends CoreEntity {
   @JoinColumn()
   report: number;
 }
+
+@Entity()
+export class PatientInfo extends CoreEntity {
+  @Column({ nullable: true })
+  name: string;
+
+  @Column({ nullable: true })
+  email: string;
+
+  @Column({ nullable: true })
+  password: string;
+
+  @Column({ nullable: true })
+  salt: string;
+
+  @Column({ nullable: true })
+  phone: string;
+}
