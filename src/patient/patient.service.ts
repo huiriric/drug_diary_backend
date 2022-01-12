@@ -72,6 +72,7 @@ export class PatientService {
     if (!patient) {
       result.ok = false;
       result.error = '존재하지 않는 이메일입니다.';
+      console.log(result.error);
     } else {
       const password = await this.patients.findOne({
         where: [
@@ -81,9 +82,11 @@ export class PatientService {
       if (!password) {
         result.ok = false;
         result.error = '비밀번호가 잘못되었습니다.';
+        console.log(result.error);
       } else {
         result.ok = true;
         result.error = '로그인 되었습니다.';
+        console.log(result.error);
       }
     }
     return result;
