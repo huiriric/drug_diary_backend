@@ -8,7 +8,11 @@ import {
   Delete,
   Param,
 } from '@nestjs/common';
-import { PatientDto, PatientSignUpDto } from './dtos/patient.dto';
+import {
+  PatientDto,
+  PatientLoginDto,
+  PatientSignUpDto,
+} from './dtos/patient.dto';
 import Patient from './entities/patient.entity';
 import { PatientService } from './patient.service';
 import {
@@ -61,13 +65,20 @@ export class PatientController {
   //     return this.patientService.getPatientByPId(pid);
   // }
 
-  // @Post('login')
-  // @ApiOperation({ summary: '환자 로그인', description: 'mail, 패쓰워드로 로그인' })
-  // @ApiResponse({status:201, description:'로그인 성공', type:PatientLoginOutputDto})
-  // @ApiBody({type:PatientLoginDto})
-  // async login(@Body() patientLoginDto: PatientLoginDto): Promise<PatientLoginOutputDto> {
-  //     return this.patientService.login(patientLoginDto);
-  // }
+  @Post('login')
+  @ApiOperation({
+    summary: '환자 로그인',
+    description: 'email, 패쓰워드로 로그인',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '로그인 성공',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: PatientLoginDto })
+  async login(@Body() patientLoginDto: PatientLoginDto): Promise<CoreOutput> {
+    return this.patientService.login(patientLoginDto);
+  }
 
   @Post('signUp')
   @ApiOperation({
