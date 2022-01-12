@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { CoreOutput } from 'src/common/dtos/output.dto';
+import { PatientInfo } from '../entities/patient.entity';
 import { PatientDto } from './patient.dto';
 // import { ReportDto } from '../../report/dtos/medicine.dto';
 
@@ -27,6 +28,11 @@ export class ReportAddOutputDto extends CoreOutput {
 export class PatientListOutputDto extends CoreOutput {
   @ApiProperty({ type: [PatientDto], description: '환자(리포터) 리스트' })
   patientList: Array<PatientDto>;
+}
+
+export class PatientLoginOutputDto extends CoreOutput {
+  @ApiProperty({ type: PatientInfo, description: '환자 정보' })
+  patientInfo: PatientInfo;
 }
 
 // export class ReportListOutputDto extends CoreOutput{

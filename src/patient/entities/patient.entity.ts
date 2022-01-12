@@ -57,8 +57,5 @@ export class PatientInfo extends CoreEntity {
   password: string;
 
   @Column({ nullable: true })
-  salt: string;
-
-  @Column({ nullable: true })
   phone: string;
 }
