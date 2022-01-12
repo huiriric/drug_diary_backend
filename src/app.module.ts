@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import Report from './report/entities/report.entity';
-import Patient from './patient/entities/patient.entity';
+import Patient, { PatientInfo } from './patient/entities/patient.entity';
 import { PatientModule } from './patient/patient.module';
 import Medicine from './report/entities/medicine.entity';
 import Symptom from './report/entities/symptom.entity';
@@ -18,7 +18,7 @@ import { ReportModule } from './report/report.module';
       database: 'hadhr',
       synchronize: true,
       logging: false,
-      entities: [Patient, Report, Medicine, Symptom],
+      entities: [Patient, PatientInfo, Report, Medicine, Symptom],
     }),
     PatientModule,
     ReportModule,

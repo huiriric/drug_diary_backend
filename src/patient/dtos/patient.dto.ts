@@ -35,7 +35,7 @@ export class PatientDto {
   report: number;
 }
 
-export class signInDto {
+export class PatientSignUpDto {
   @ApiProperty({ type: String, description: '환자 이름' })
   name: string;
 
@@ -49,7 +49,7 @@ export class signInDto {
   phone: string;
 }
 
-export class loginDto {
+export class PatientLoginDto {
   @ApiProperty({ type: String, description: '환자(리포터) 메일' })
   email: string;
 

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
-import { PatientDto } from './dtos/patient.dto';
-import Patient from './entities/patient.entity';
+import { PatientDto, PatientSignUpDto } from './dtos/patient.dto';
+import Patient, { PatientInfo } from './entities/patient.entity';
 import Medicine from 'src/report/entities/medicine.entity';
 import Symptom from 'src/report/entities/symptom.entity';
 import { getRepository, Repository } from 'typeorm';
@@ -19,6 +19,8 @@ import { SymptomDto } from 'src/report/dtos/symptom.dto';
 export class PatientService {
   constructor(
     @InjectRepository(Patient) private readonly patients: Repository<Patient>,
+    @InjectRepository(PatientInfo)
+    private readonly patientInfo: Repository<PatientInfo>,
   ) {}
 
   async addPatient(patient: PatientDto): Promise<PatientAddOutputDto> {
@@ -84,4 +86,19 @@ export class PatientService {
   //     }
   //     return result;
   // }
+
+  async signUp(signUpData: PatientSignUpDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      this.patientInfo.save(signUpData);
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = 'sign up 하는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
 }
