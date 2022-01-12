@@ -64,35 +64,45 @@ export class PatientService {
   //     return result;
   // }
 
-  // async login(patientLoginDto): Promise<PatientLoginOutputDto>{
-  //     const result = new PatientLoginOutputDto();
-  //     const patient = await this.patients.findOne({
-  //         where:[{mobileNum:patientLoginDto.mobileNum}]
-  //     })
-  //     if(!patient){
-  //         result.ok=false;
-  //         result.message="not registered user";
-  //     }else{
-  //         const password = await this.patients.findOne({
-  //             where:[{mobileNum:patientLoginDto.mobileNum, pass:patientLoginDto.pass}]
-  //         })
-  //         if(!password){
-  //             result.ok=false;
-  //             result.message="wrong password";
-  //         }else{
-  //             result.ok=true;
-  //             result.message="login okay";
-  //         }
-  //     }
-  //     return result;
-  // }
+  async login(patientLoginDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+    const patient = await this.patients.findOne({
+      where: [{ mobileNum: patientLoginDto.mobileNum }],
+    });
+    if (!patient) {
+      result.ok = false;
+      result.error = '존재하지 않는 이메일입니다.';
+    } else {
+      const password = await this.patients.findOne({
+        where: [
+          { mobileNum: patientLoginDto.mobileNum, pass: patientLoginDto.pass },
+        ],
+      });
+      if (!password) {
+        result.ok = false;
+        result.error = '비밀번호가 잘못되었습니다.';
+      } else {
+        result.ok = true;
+        result.error = '로그인 되었습니다.';
+      }
+    }
+    return result;
+  }
 
   async signUp(signUpData: PatientSignUpDto): Promise<CoreOutput> {
     const result = new CoreOutput();
 
     try {
-      this.patientInfo.save(signUpData);
-      result.ok = true;
+      const exist = await this.patientInfo.findOne({
+        email: signUpData.email,
+      });
+      if (exist) {
+        result.ok = false;
+        result.error = '이미 존재하는 이메일 주소입니다.';
+      } else {
+        await this.patientInfo.save(signUpData);
+        result.ok = true;
+      }
     } catch (ex) {
       console.log(ex);
       result.ok = false;

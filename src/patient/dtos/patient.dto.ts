@@ -39,7 +39,7 @@ export class PatientSignUpDto {
   @ApiProperty({ type: String, description: '환자 이름' })
   name: string;
 
-  @ApiProperty({ type: String, description: '환자(리포터) 메일' })
+  @ApiProperty({ type: String, description: '환자 메일' })
   email: string;
 
   @ApiProperty({ type: String, description: '비밀번호' })
