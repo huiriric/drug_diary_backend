@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
-import { PatientDto, PatientSignUpDto } from './dtos/patient.dto';
+import {
+  PatientDto,
+  PatientLoginDto,
+  PatientSignUpDto,
+} from './dtos/patient.dto';
 import Patient, { PatientInfo } from './entities/patient.entity';
 import Medicine from 'src/report/entities/medicine.entity';
 import Symptom from 'src/report/entities/symptom.entity';
@@ -9,6 +13,7 @@ import { getRepository, Repository } from 'typeorm';
 import {
   PatientAddOutputDto,
   PatientListOutputDto,
+  PatientLoginOutputDto,
   PatientOutputDto,
 } from './dtos/patient.output.dto';
 import { MedicineDto } from '../report/dtos/medicine.dto';
@@ -64,26 +69,25 @@ export class PatientService {
   //     return result;
   // }
 
-  async login(patientLoginDto): Promise<CoreOutput> {
-    const result = new CoreOutput();
-    const patient = await this.patients.findOne({
-      where: [{ mobileNum: patientLoginDto.mobileNum }],
+  async login(patientData: PatientLoginDto): Promise<PatientLoginOutputDto> {
+    const result = new PatientLoginOutputDto();
+    const patient = await this.patientInfo.findOne({
+      where: [{ email: patientData.email }],
     });
     if (!patient) {
       result.ok = false;
       result.error = '존재하지 않는 이메일입니다.';
       console.log(result.error);
     } else {
-      const password = await this.patients.findOne({
-        where: [
-          { mobileNum: patientLoginDto.mobileNum, pass: patientLoginDto.pass },
-        ],
+      const password = await this.patientInfo.findOne({
+        where: [{ email: patientData.email, password: patientData.password }],
       });
       if (!password) {
         result.ok = false;
         result.error = '비밀번호가 잘못되었습니다.';
         console.log(result.error);
       } else {
+        result.patientInfo = password;
         result.ok = true;
         result.error = '로그인 되었습니다.';
         console.log(result.error);
