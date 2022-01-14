@@ -6,6 +6,7 @@ import { PatientModule } from './patient/patient.module';
 import Medicine from './report/entities/medicine.entity';
 import Symptom from './report/entities/symptom.entity';
 import { ReportModule } from './report/report.module';
+import Prescription from './report/entities/prescription.entity';
 
 @Module({
   imports: [
@@ -18,7 +19,7 @@ import { ReportModule } from './report/report.module';
       database: 'hadhr',
       synchronize: true,
       logging: false,
-      entities: [Patient, PatientInfo, Report, Medicine, Symptom],
+      entities: [Patient, PatientInfo, Report, Medicine, Symptom, Prescription],
     }),
     PatientModule,
     ReportModule,
