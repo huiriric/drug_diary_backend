@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
 import {
   PatientDto,
+  PatientFindPassDto,
   PatientLoginDto,
   PatientSignUpDto,
 } from './dtos/patient.dto';
@@ -114,6 +115,39 @@ export class PatientService {
       console.log(ex);
       result.ok = false;
       result.error = 'sign up 하는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async findPass(findPassData: PatientFindPassDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      const email = await this.patientInfo.findOne({
+        email: findPassData.email,
+      });
+
+      if (email) {
+        console.log(email);
+        const phone = await this.patientInfo.findOne({
+          email: findPassData.email,
+          phone: findPassData.phone,
+        });
+        if (phone) {
+          console.log(phone);
+          result.ok = true;
+        } else {
+          result.ok = false;
+          result.error = '핸드폰번호가 정확하지 않습니다.';
+        }
+      } else {
+        result.ok = false;
+        result.error = '메일이 정확하지 않습니다.';
+      }
+    } catch (ex) {
+      result.ok = false;
+      result.error = '비밀번호를 확인하는 도중 오류가 발생했습니다.';
     }
 
     return result;
