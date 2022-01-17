@@ -35,6 +35,11 @@ export class PatientLoginOutputDto extends CoreOutput {
   patientInfo: PatientInfo;
 }
 
+export class PatientFindEmailOutputDto extends CoreOutput {
+  @ApiProperty({ type: String, description: '환자 이메일' })
+  email: string;
+}
+
 // export class ReportListOutputDto extends CoreOutput{
 //     @ApiProperty({ type: [ReportDto], description: '리포트 리스트 아웃풋' })
 //     reportList:Array<ReportDto>;
