@@ -158,7 +158,7 @@ export class PatientService {
       }
     } catch (ex) {
       result.ok = false;
-      result.error = '비밀번호를 확인하는 도중 오류가 발생했습니다.';
+      result.error = '비밀번호를 생성하는 도중 오류가 발생했습니다.';
     }
 
     return result;
