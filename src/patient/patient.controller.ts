@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import {
   PatientDto,
+  PatientFindEmailDto,
   PatientFindPassDto,
   PatientLoginDto,
   PatientSignUpDto,
@@ -26,6 +27,7 @@ import {
 } from '@nestjs/swagger';
 import {
   PatientAddOutputDto,
+  PatientFindEmailOutputDto,
   PatientListOutputDto,
   PatientOutputDto,
 } from './dtos/patient.output.dto';
@@ -109,5 +111,22 @@ export class PatientController {
     @Body() patientFindPassDto: PatientFindPassDto,
   ): Promise<CoreOutput> {
     return this.patientService.findPass(patientFindPassDto);
+  }
+
+  @Post('findEmail')
+  @ApiOperation({
+    summary: '이메일 찾기',
+    description: '이름, 핸드폰 번호로 찾기',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '이메일 일부 출력',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: PatientFindEmailDto })
+  async findEmail(
+    @Body() patientFindEmailDto: PatientFindEmailDto,
+  ): Promise<PatientFindEmailOutputDto> {
+    return this.patientService.findEmail(patientFindEmailDto);
   }
 }

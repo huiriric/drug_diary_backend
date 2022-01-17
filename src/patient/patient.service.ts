@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
 import {
   PatientDto,
+  PatientFindEmailDto,
   PatientFindPassDto,
   PatientLoginDto,
   PatientSignUpDto,
@@ -13,6 +14,7 @@ import Symptom from 'src/report/entities/symptom.entity';
 import { getRepository, Repository } from 'typeorm';
 import {
   PatientAddOutputDto,
+  PatientFindEmailOutputDto,
   PatientListOutputDto,
   PatientLoginOutputDto,
   PatientOutputDto,
@@ -21,6 +23,7 @@ import { MedicineDto } from '../report/dtos/medicine.dto';
 
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { MailService } from 'src/mail/mail.service';
+import { ReplaySubject } from 'rxjs';
 
 @Injectable()
 export class PatientService {
@@ -159,6 +162,46 @@ export class PatientService {
     } catch (ex) {
       result.ok = false;
       result.error = '비밀번호를 생성하는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async findEmail(
+    findEmailData: PatientFindEmailDto,
+  ): Promise<PatientFindEmailOutputDto> {
+    const result = new PatientFindEmailOutputDto();
+
+    try {
+      const exist = await this.patientInfo.findOne({
+        name: findEmailData.name,
+        phone: findEmailData.phone,
+      });
+      if (exist) {
+        console.log(exist);
+
+        const index = exist.email.indexOf('@');
+        const blind = exist.email.slice(3, index);
+        let star = '';
+
+        for (let index = 0; index < blind.length; index++) {
+          star += '*';
+        }
+
+        const email = exist.email.replace(blind, star);
+
+        console.log(email);
+
+        result.email = email;
+
+        result.ok = true;
+      } else {
+        result.ok = false;
+        result.error = '기존 가입된 이름 또는 핸드폰 번호가 정확하지 않습니다.';
+      }
+    } catch (ex) {
+      result.ok = false;
+      result.error = '이메일을 확인하는 도중 오류가 발생했습니다.';
     }
 
     return result;
