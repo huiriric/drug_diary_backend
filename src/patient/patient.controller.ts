@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import {
   PatientDto,
+  PatientFindPassDto,
   PatientLoginDto,
   PatientSignUpDto,
 } from './dtos/patient.dto';
@@ -91,5 +92,22 @@ export class PatientController {
     @Body() patientSignUpDto: PatientSignUpDto,
   ): Promise<CoreOutput> {
     return this.patientService.signUp(patientSignUpDto);
+  }
+
+  @Post('findPass')
+  @ApiOperation({
+    summary: '비밀번호 찾기',
+    description: '이메일, 핸드폰 번호로 찾기',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '메일로 새로운 비밀번호 전송',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: PatientFindPassDto })
+  async findPass(
+    @Body() patientFindPassDto: PatientFindPassDto,
+  ): Promise<CoreOutput> {
+    return this.patientService.findPass(patientFindPassDto);
   }
 }

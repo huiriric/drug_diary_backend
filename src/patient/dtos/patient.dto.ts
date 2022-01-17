@@ -56,3 +56,11 @@ export class PatientLoginDto {
   @ApiProperty({ type: String, description: '비밀번호' })
   password: string;
 }
+
+export class PatientFindPassDto {
+  @ApiProperty({ type: String, description: '환자(리포터) 메일' })
+  email: string;
+
+  @ApiProperty({ type: String, description: '전화번호' })
+  phone: string;
+}
