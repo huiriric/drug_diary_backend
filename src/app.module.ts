@@ -6,6 +6,8 @@ import { PatientModule } from './patient/patient.module';
 import Medicine from './report/entities/medicine.entity';
 import Symptom from './report/entities/symptom.entity';
 import { ReportModule } from './report/report.module';
+import { MailService } from './mail/mail.service';
+import { MailModule } from './mail/mail.module';
 import Prescription from './report/entities/prescription.entity';
 
 @Module({
@@ -23,8 +25,9 @@ import Prescription from './report/entities/prescription.entity';
     }),
     PatientModule,
     ReportModule,
+    MailModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [MailService],
 })
 export class AppModule {}

@@ -20,6 +20,7 @@ import {
 import { MedicineDto } from '../report/dtos/medicine.dto';
 
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
+import { MailService } from 'src/mail/mail.service';
 
 @Injectable()
 export class PatientService {
@@ -27,6 +28,7 @@ export class PatientService {
     @InjectRepository(Patient) private readonly patients: Repository<Patient>,
     @InjectRepository(PatientInfo)
     private readonly patientInfo: Repository<PatientInfo>,
+    private mailService: MailService,
   ) {}
 
   async addPatient(patient: PatientDto): Promise<PatientAddOutputDto> {
@@ -136,6 +138,15 @@ export class PatientService {
         });
         if (phone) {
           console.log(phone);
+
+          const newPass = String(Math.floor(100000 + Math.random() * 900000));
+          console.log(newPass);
+
+          phone.password = newPass;
+          await this.patientInfo.save(phone);
+
+          await this.mailService.sendPass(findPassData.email, newPass);
+
           result.ok = true;
         } else {
           result.ok = false;
