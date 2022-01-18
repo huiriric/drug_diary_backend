@@ -24,6 +24,10 @@ import { MedicineDto } from '../report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { MailService } from 'src/mail/mail.service';
 import { ReplaySubject } from 'rxjs';
+import Memo from 'src/report/entities/memo.entity';
+import { TakingDto } from 'src/report/dtos/taking.dto';
+import Taking from 'src/report/entities/taking.entity';
+import { MemoDto } from 'src/report/dtos/memo.dto';
 
 @Injectable()
 export class PatientService {
@@ -31,6 +35,10 @@ export class PatientService {
     @InjectRepository(Patient) private readonly patients: Repository<Patient>,
     @InjectRepository(PatientInfo)
     private readonly patientInfo: Repository<PatientInfo>,
+    @InjectRepository(Memo)
+    private readonly memo: Repository<Memo>,
+    @InjectRepository(Taking)
+    private readonly taking: Repository<Taking>,
     private mailService: MailService,
   ) {}
 
@@ -202,6 +210,34 @@ export class PatientService {
     } catch (ex) {
       result.ok = false;
       result.error = '이메일을 확인하는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async saveMemo(memoData: MemoDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      await this.memo.save(memoData);
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '메모 작성중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async saveTaking(takingData: TakingDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      await this.taking.save(takingData);
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '복용 기록중 오류가 발생했습니다.';
     }
 
     return result;

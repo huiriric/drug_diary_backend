@@ -17,7 +17,7 @@ import {
 import { ReportDto } from './dtos/report.dto';
 import Report from './entities/report.entity';
 import Patient from 'src/patient/entities/patient.entity';
-import Prescription from './entities/prescription.entity';
+import Memo from './entities/memo.entity';
 
 @Injectable()
 export class ReportService {
@@ -27,8 +27,8 @@ export class ReportService {
     @InjectRepository(Symptom) private readonly symptoms: Repository<Symptom>,
     @InjectRepository(Report) private readonly reports: Repository<Report>,
     @InjectRepository(Patient) private readonly patients: Repository<Patient>,
-    @InjectRepository(Prescription)
-    private readonly prescriptions: Repository<Prescription>,
+    @InjectRepository(Memo)
+    private readonly memo: Repository<Memo>,
   ) {}
 
   async addMedicine(medicine: MedicineDto): Promise<MedicineAddOutputDto> {

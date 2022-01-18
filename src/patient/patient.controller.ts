@@ -34,6 +34,8 @@ import {
 import { MedicineDto } from '../report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
+import { MemoDto } from 'src/report/dtos/memo.dto';
+import { TakingDto } from 'src/report/dtos/taking.dto';
 
 @Controller('patient')
 export class PatientController {
@@ -128,5 +130,35 @@ export class PatientController {
     @Body() patientFindEmailDto: PatientFindEmailDto,
   ): Promise<PatientFindEmailOutputDto> {
     return this.patientService.findEmail(patientFindEmailDto);
+  }
+
+  @Post('record')
+  @ApiOperation({
+    summary: '기록 관리',
+    description: '기록 관리',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '기록 저장',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: MemoDto })
+  async saveMemo(@Body() memoDto: MemoDto): Promise<CoreOutput> {
+    return this.patientService.saveMemo(memoDto);
+  }
+
+  @Post('taking')
+  @ApiOperation({
+    summary: '복약 관리',
+    description: '복약 관리',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '복약 관리 저장',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: TakingDto })
+  async saveTaking(@Body() takingDto: TakingDto): Promise<CoreOutput> {
+    return this.patientService.saveTaking(takingDto);
   }
 }
