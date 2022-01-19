@@ -331,4 +331,36 @@ export class PatientService {
 
     return result;
   }
+
+  async takingList(email: string): Promise<diaryListOutputDto> {
+    const result = new diaryListOutputDto();
+    const list = new Array<diaryOutputDto>();
+    console.log(email);
+    try {
+      const query = await this.taking
+        .createQueryBuilder('taking')
+        .where({
+          email: email,
+        })
+        .orderBy('date', 'DESC')
+        .getMany();
+      for (const i of query) {
+        const row = new diaryOutputDto();
+        row.title = i.date;
+        console.log(i.date);
+        row.content = `${i.taking} 약 섭취\n${i.cycle} 주기`;
+        console.log(row);
+        list.push(row);
+      }
+      console.log(list);
+      result.list = list;
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '복용관리 리스트를 받아오는 도중 오류가 발생했습니다.';
+      console.log(ex);
+    }
+
+    return result;
+  }
 }

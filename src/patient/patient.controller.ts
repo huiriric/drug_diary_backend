@@ -182,4 +182,14 @@ export class PatientController {
   reportList(@Param('email') email: string): Promise<diaryListOutputDto> {
     return this.patientService.reportList(email);
   }
+
+  @Get('taking/:email')
+  @ApiOperation({
+    summary: '복용 관리 불러오기',
+    description: '복용 관리 불러오기',
+  })
+  @ApiResponse({ status: 200, description: '복용 관리 불러오기 성공' })
+  takingList(@Param('email') email: string): Promise<diaryListOutputDto> {
+    return this.patientService.takingList(email);
+  }
 }
