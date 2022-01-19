@@ -32,6 +32,7 @@ import {
   diaryListOutputDto,
   diaryOutputDto,
 } from 'src/report/dtos/diaryoutput.dto';
+import Report from 'src/report/entities/report.entity';
 
 @Injectable()
 export class PatientService {
@@ -43,6 +44,9 @@ export class PatientService {
     private readonly memo: Repository<Memo>,
     @InjectRepository(Taking)
     private readonly taking: Repository<Taking>,
+    @InjectRepository(Report)
+    private readonly report: Repository<Report>,
+
     private mailService: MailService,
   ) {}
 
@@ -273,6 +277,50 @@ export class PatientService {
     } catch (ex) {
       result.ok = false;
       result.error = '기록관리 리스트를 받아오는 도중 오류가 발생했습니다.';
+      console.log(ex);
+    }
+
+    return result;
+  }
+
+  async reportList(email: string): Promise<diaryListOutputDto> {
+    const result = new diaryListOutputDto();
+    const list = new Array<diaryOutputDto>();
+    console.log(email);
+    try {
+      const patientlist = await this.patients.find({
+        email: email,
+      });
+
+      const idList = [];
+      for (const i in patientlist) {
+        idList.push(i['id']);
+      }
+
+      console.log(idList);
+
+      const query = await this.report
+        .createQueryBuilder('Report')
+        .where({
+          patientId: idList,
+        })
+        .orderBy('date', 'DESC')
+        .getMany();
+      for (const i of query) {
+        const row = new diaryOutputDto();
+        row.title = i.createdAt;
+        console.log(i.createdAt);
+        row.content = `부작용 보고`;
+        console.log(row);
+        list.push(row);
+      }
+
+      console.log(list);
+      result.list = list;
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '보고관리 리스트를 받아오는 도중 오류가 발생했습니다.';
       console.log(ex);
     }
 
