@@ -302,9 +302,9 @@ export class PatientService {
       const query = await this.report
         .createQueryBuilder('Report')
         .where({
-          patientId: idList,
+          patient: idList,
         })
-        .orderBy('date', 'DESC')
+        .orderBy('id', 'DESC')
         .getMany();
       for (const i of query) {
         const row = new diaryOutputDto();
