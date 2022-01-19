@@ -172,4 +172,14 @@ export class PatientController {
   recordList(@Param('email') email: string): Promise<diaryListOutputDto> {
     return this.patientService.recordList(email);
   }
+
+  @Get('report/:email')
+  @ApiOperation({
+    summary: '보고 관리 불러오기',
+    description: '보고 관리 불러오기',
+  })
+  @ApiResponse({ status: 200, description: '보고 관리 불러오기 성공' })
+  reportList(@Param('email') email: string): Promise<diaryListOutputDto> {
+    return this.patientService.reportList(email);
+  }
 }
