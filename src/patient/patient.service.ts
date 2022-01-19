@@ -249,7 +249,6 @@ export class PatientService {
 
   async recordList(email: string): Promise<diaryListOutputDto> {
     const result = new diaryListOutputDto();
-    const row = new diaryOutputDto();
     const list = new Array<diaryOutputDto>();
     console.log(email);
     try {
@@ -261,12 +260,14 @@ export class PatientService {
         .orderBy('date', 'DESC')
         .getMany();
       for (const i of query) {
+        const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
         row.content = `메모\n${i.disease} ${i.hospital} ${i.memo}`;
         console.log(row);
         list.push(row);
       }
+      console.log(list);
       result.list = list;
       result.ok = true;
     } catch (ex) {
