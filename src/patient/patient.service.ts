@@ -301,6 +301,7 @@ export class PatientService {
       for (const i of patientlist) {
         idList.push(i.id);
       }
+      idList.sort((a, b) => b - a);
 
       console.log(`idList: ${idList}`);
 
@@ -310,7 +311,7 @@ export class PatientService {
           .where({
             patient: i,
           })
-          .orderBy('id', 'DESC')
+          .orderBy('id', 'ASC')
           .getOne();
 
         const row = new diaryOutputDto();
