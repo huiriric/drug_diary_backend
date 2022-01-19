@@ -288,30 +288,34 @@ export class PatientService {
     const list = new Array<diaryOutputDto>();
     console.log(email);
     try {
-      const patientlist = await this.patients.find({
-        email: email,
-      });
+      const patientlist = await this.patients
+        .createQueryBuilder('Patient')
+        .where({
+          email: email,
+        })
+        .getMany();
+
+      console.log(patientlist);
 
       const idList = [];
-      for (const i in patientlist) {
-        idList.push(i['id']);
+      for (const i of patientlist) {
+        idList.push(i.id);
       }
 
-      console.log(idList);
+      console.log(`idList: ${idList}`);
 
-      const query = await this.report
-        .createQueryBuilder('Report')
-        .where({
-          patient: idList,
-        })
-        .orderBy('id', 'DESC')
-        .getMany();
-      for (const i of query) {
+      for (const i of idList) {
+        const query = await this.report
+          .createQueryBuilder('Report')
+          .where({
+            patient: i,
+          })
+          .orderBy('id', 'DESC')
+          .getOne();
+
         const row = new diaryOutputDto();
-        row.title = i.createdAt;
-        console.log(i.createdAt);
+        row.title = query.createdAt;
         row.content = `부작용 보고`;
-        console.log(row);
         list.push(row);
       }
 
