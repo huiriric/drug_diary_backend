@@ -263,7 +263,7 @@ export class PatientService {
       for (const i of query) {
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${i.disease}\n${i.hospital}\n${i.memo}`;
+        row.content = `메모\n${i.disease} ${i.hospital} ${i.memo}`;
         console.log(row);
         list.push(row);
       }
