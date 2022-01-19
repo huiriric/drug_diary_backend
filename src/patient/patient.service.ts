@@ -28,6 +28,10 @@ import Memo from 'src/report/entities/memo.entity';
 import { TakingDto } from 'src/report/dtos/taking.dto';
 import Taking from 'src/report/entities/taking.entity';
 import { MemoDto } from 'src/report/dtos/memo.dto';
+import {
+  diaryListOutputDto,
+  diaryOutputDto,
+} from 'src/report/dtos/diaryoutput.dto';
 
 @Injectable()
 export class PatientService {
@@ -238,6 +242,37 @@ export class PatientService {
     } catch (ex) {
       result.ok = false;
       result.error = '복용 기록중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async recordList(email: string): Promise<diaryListOutputDto> {
+    const result = new diaryListOutputDto();
+    const row = new diaryOutputDto();
+    const list = new Array<diaryOutputDto>();
+    console.log(email);
+    try {
+      const query = await this.memo
+        .createQueryBuilder('Memo')
+        .where({
+          email: email,
+        })
+        .orderBy('date', 'DESC')
+        .getMany();
+      for (const i of query) {
+        row.title = i.date;
+        console.log(i.date);
+        row.content = `메모\n${i.disease}\n${i.hospital}\n${i.memo}`;
+        console.log(row);
+        list.push(row);
+      }
+      result.list = list;
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '기록관리 리스트를 받아오는 도중 오류가 발생했습니다.';
+      console.log(ex);
     }
 
     return result;

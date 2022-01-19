@@ -36,6 +36,7 @@ import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 import { MemoDto } from 'src/report/dtos/memo.dto';
 import { TakingDto } from 'src/report/dtos/taking.dto';
+import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
 
 @Controller('patient')
 export class PatientController {
@@ -160,5 +161,15 @@ export class PatientController {
   @ApiBody({ type: TakingDto })
   async saveTaking(@Body() takingDto: TakingDto): Promise<CoreOutput> {
     return this.patientService.saveTaking(takingDto);
+  }
+
+  @Get('record/:email')
+  @ApiOperation({
+    summary: '기록 관리 불러오기',
+    description: '기록 관리 불러오기',
+  })
+  @ApiResponse({ status: 200, description: '기록 관리 불러오기 성공' })
+  recordList(@Param('email') email: string): Promise<diaryListOutputDto> {
+    return this.patientService.recordList(email);
   }
 }
