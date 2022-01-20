@@ -33,6 +33,7 @@ import {
   diaryOutputDto,
 } from 'src/report/dtos/diaryoutput.dto';
 import Report from 'src/report/entities/report.entity';
+import { ListHeader } from 'nodemailer/lib/mailer';
 
 @Injectable()
 export class PatientService {
@@ -359,6 +360,112 @@ export class PatientService {
       result.ok = false;
       result.error = '복용관리 리스트를 받아오는 도중 오류가 발생했습니다.';
       console.log(ex);
+    }
+
+    return result;
+  }
+
+  async diaryList(email: string): Promise<diaryListOutputDto> {
+    const result = new diaryListOutputDto();
+    const list = new Array<diaryOutputDto>();
+
+    try {
+      //record
+      const record = await this.memo
+        .createQueryBuilder('Memo')
+        .where({
+          email: email,
+        })
+        .orderBy('date', 'DESC')
+        .getMany();
+      for (const i of record) {
+        const row = new diaryOutputDto();
+        row.title = i.date;
+        console.log(i.date);
+        row.content = `메모\n${i.disease} ${i.hospital} ${i.memo}`;
+        console.log(row);
+        list.push(row);
+      }
+
+      //report
+
+      const patientlist = await this.patients
+        .createQueryBuilder('Patient')
+        .where({
+          email: email,
+        })
+        .getMany();
+
+      console.log(patientlist);
+
+      const idList = [];
+      for (const i of patientlist) {
+        idList.push(i.id);
+      }
+      idList.sort((a, b) => b - a);
+
+      console.log(`idList: ${idList}`);
+
+      for (const i of idList) {
+        const report = await this.report
+          .createQueryBuilder('Report')
+          .where({
+            patient: i,
+          })
+          .orderBy('id', 'ASC')
+          .getOne();
+
+        const row = new diaryOutputDto();
+        row.title = report.createdAt;
+        row.content = `부작용 보고`;
+        list.push(row);
+      }
+
+      //taking
+
+      const taking = await this.taking
+        .createQueryBuilder('taking')
+        .where({
+          email: email,
+        })
+        .orderBy('date', 'DESC')
+        .getMany();
+      for (const i of taking) {
+        const row = new diaryOutputDto();
+        row.title = i.date;
+        console.log(i.date);
+        row.content = `${i.taking} 약 섭취\n${i.cycle} 주기`;
+        console.log(row);
+        list.push(row);
+      }
+
+      // const row = new diaryOutputDto();
+
+      // list.sort(function (a: row, b: row): Date {
+      //   return b.title - a.title;
+      // });
+      // ---------------------------------------------
+      // const temp = [];
+      // convert dates first
+      // for (let i = 0; i < list.length; i++) {
+      //   const item = list[i].title;
+      //   temp[i] = item;
+      // }
+
+      list.sort((a, b) => {
+        return b.title.getDate() - a.title.getDate();
+      });
+
+      // console.log('Now in DESCENDING order', list);
+
+      console.log(list);
+
+      result.ok = true;
+      result.list = list;
+    } catch (ex) {
+      console.log(ex);
+      result.error = '전체 diary data를 가져오는 도중 오류가 발생했습니다.';
+      result.ok = false;
     }
 
     return result;
