@@ -439,24 +439,9 @@ export class PatientService {
         list.push(row);
       }
 
-      // const row = new diaryOutputDto();
-
-      // list.sort(function (a: row, b: row): Date {
-      //   return b.title - a.title;
-      // });
-      // ---------------------------------------------
-      // const temp = [];
-      // convert dates first
-      // for (let i = 0; i < list.length; i++) {
-      //   const item = list[i].title;
-      //   temp[i] = item;
-      // }
-
       list.sort((a, b) => {
         return b.title.getDate() - a.title.getDate();
       });
-
-      // console.log('Now in DESCENDING order', list);
 
       console.log(list);
 
