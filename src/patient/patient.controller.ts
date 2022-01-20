@@ -192,4 +192,14 @@ export class PatientController {
   takingList(@Param('email') email: string): Promise<diaryListOutputDto> {
     return this.patientService.takingList(email);
   }
+
+  @Get('allDiary/:email')
+  @ApiOperation({
+    summary: 'diary 전체 불러오기',
+    description: 'diary 전체 불러오기',
+  })
+  @ApiResponse({ status: 200, description: 'diary 전체 불러오기 성공' })
+  diaryList(@Param('email') email: string): Promise<diaryListOutputDto> {
+    return this.patientService.diaryList(email);
+  }
 }
