@@ -23,5 +23,5 @@ export class MemoDto {
   memo: string;
 
   @ApiProperty({ type: Date, description: '기록 날짜' })
-  data: Date;
+  date: Date;
 }
