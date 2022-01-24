@@ -13,6 +13,15 @@ export default class Memo extends CoreEntity {
   hospital: string;
 
   @Column({ nullable: true })
+  taking: string;
+
+  @Column({ nullable: true })
+  cycle: number;
+
+  @Column({ nullable: true })
+  unit: string;
+
+  @Column({ nullable: true })
   memo: string;
 
   @Column({ nullable: true })

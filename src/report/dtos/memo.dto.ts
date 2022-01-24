@@ -10,6 +10,15 @@ export class MemoDto {
   @ApiProperty({ type: String, description: '병원명' })
   hospital: string;
 
+  @ApiProperty({ type: String, description: '복용약' })
+  taking: string;
+
+  @ApiProperty({ type: Number, description: '주기' })
+  cycle: number;
+
+  @ApiProperty({ type: String, description: '주기 단위' })
+  unit: string;
+
   @ApiProperty({ type: String, description: '메모' })
   memo: string;
 

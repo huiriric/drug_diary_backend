@@ -9,31 +9,20 @@ import {
   PatientSignUpDto,
 } from './dtos/patient.dto';
 import Patient, { PatientInfo } from './entities/patient.entity';
-import Medicine from 'src/report/entities/medicine.entity';
-import Symptom from 'src/report/entities/symptom.entity';
-import { getRepository, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
 import {
   PatientAddOutputDto,
   PatientFindEmailOutputDto,
-  PatientListOutputDto,
   PatientLoginOutputDto,
-  PatientOutputDto,
 } from './dtos/patient.output.dto';
-import { MedicineDto } from '../report/dtos/medicine.dto';
-
-import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { MailService } from 'src/mail/mail.service';
-import { ReplaySubject } from 'rxjs';
 import Memo from 'src/report/entities/memo.entity';
-import { TakingDto } from 'src/report/dtos/taking.dto';
-import Taking from 'src/report/entities/taking.entity';
 import { MemoDto } from 'src/report/dtos/memo.dto';
 import {
   diaryListOutputDto,
   diaryOutputDto,
 } from 'src/report/dtos/diaryoutput.dto';
 import Report from 'src/report/entities/report.entity';
-import { ListHeader } from 'nodemailer/lib/mailer';
 
 @Injectable()
 export class PatientService {
@@ -43,8 +32,6 @@ export class PatientService {
     private readonly patientInfo: Repository<PatientInfo>,
     @InjectRepository(Memo)
     private readonly memo: Repository<Memo>,
-    @InjectRepository(Taking)
-    private readonly taking: Repository<Taking>,
     @InjectRepository(Report)
     private readonly report: Repository<Report>,
 
@@ -238,20 +225,6 @@ export class PatientService {
     return result;
   }
 
-  async saveTaking(takingData: TakingDto): Promise<CoreOutput> {
-    const result = new CoreOutput();
-
-    try {
-      await this.taking.save(takingData);
-      result.ok = true;
-    } catch (ex) {
-      result.ok = false;
-      result.error = '복용 기록중 오류가 발생했습니다.';
-    }
-
-    return result;
-  }
-
   async recordList(email: string): Promise<diaryListOutputDto> {
     const result = new diaryListOutputDto();
     const list = new Array<diaryOutputDto>();
@@ -268,7 +241,7 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${i.disease} ${i.hospital} ${i.memo}`;
+        row.content = `메모\n${i.disease} ${i.hospital} ${i.taking} ${i.cycle}${i.unit} ${i.memo}`;
         console.log(row);
         list.push(row);
       }
@@ -333,38 +306,6 @@ export class PatientService {
     return result;
   }
 
-  async takingList(email: string): Promise<diaryListOutputDto> {
-    const result = new diaryListOutputDto();
-    const list = new Array<diaryOutputDto>();
-    console.log(email);
-    try {
-      const query = await this.taking
-        .createQueryBuilder('taking')
-        .where({
-          email: email,
-        })
-        .orderBy('date', 'DESC')
-        .getMany();
-      for (const i of query) {
-        const row = new diaryOutputDto();
-        row.title = i.date;
-        console.log(i.date);
-        row.content = `${i.taking} 약 섭취\n${i.cycle} 주기`;
-        console.log(row);
-        list.push(row);
-      }
-      console.log(list);
-      result.list = list;
-      result.ok = true;
-    } catch (ex) {
-      result.ok = false;
-      result.error = '복용관리 리스트를 받아오는 도중 오류가 발생했습니다.';
-      console.log(ex);
-    }
-
-    return result;
-  }
-
   async diaryList(email: string): Promise<diaryListOutputDto> {
     const result = new diaryListOutputDto();
     const list = new Array<diaryOutputDto>();
@@ -382,7 +323,7 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${i.disease} ${i.hospital} ${i.memo}`;
+        row.content = `메모\n${i.disease} ${i.hospital} ${i.taking} ${i.cycle}${i.unit} ${i.memo}`;
         console.log(row);
         list.push(row);
       }
@@ -418,24 +359,6 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = report.createdAt;
         row.content = `부작용 보고`;
-        list.push(row);
-      }
-
-      //taking
-
-      const taking = await this.taking
-        .createQueryBuilder('taking')
-        .where({
-          email: email,
-        })
-        .orderBy('date', 'DESC')
-        .getMany();
-      for (const i of taking) {
-        const row = new diaryOutputDto();
-        row.title = i.date;
-        console.log(i.date);
-        row.content = `${i.taking} 약 섭취\n${i.cycle} 주기`;
-        console.log(row);
         list.push(row);
       }
 
