@@ -215,9 +215,11 @@ export class PatientService {
     const result = new CoreOutput();
 
     try {
+      console.log(memoData);
       await this.memo.save(memoData);
       result.ok = true;
     } catch (ex) {
+      console.log(ex);
       result.ok = false;
       result.error = '메모 작성중 오류가 발생했습니다.';
     }
