@@ -31,7 +31,7 @@ export class MailService {
       html: `<div>
         <h1>새로 지급된 비밀번호입니다.</h1>
         <h2>비밀번호: ${pass}</h2>
-        <strong>로그인 하시어 새로 비밀번호를 변경해주세요.</strong>
+        <strong>로그인 후 새로운 비밀번호로 변경해주세요.</strong>
         </div>`,
     };
 
