@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
 import {
+  patientChangePassDto,
   PatientDto,
   PatientFindEmailDto,
   PatientFindPassDto,
@@ -166,6 +167,32 @@ export class PatientService {
     } catch (ex) {
       result.ok = false;
       result.error = '비밀번호를 생성하는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async changePass(changeData: patientChangePassDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      const exist = await this.patientInfo.findOne({
+        email: changeData.email,
+        password: changeData.prepass,
+      });
+
+      if (!exist) {
+        result.ok = false;
+        result.error = '기존 비밀번호가 일치하지 않습니다.';
+      } else {
+        exist.password = changeData.changepass;
+        await this.patientInfo.save(exist);
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '비밀번호를 변경하는 도중 오류가 발생했습니다.';
     }
 
     return result;

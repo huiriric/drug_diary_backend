@@ -65,6 +65,17 @@ export class PatientFindPassDto {
   phone: string;
 }
 
+export class patientChangePassDto {
+  @ApiProperty({ type: String, description: '환자(리포터) 메일' })
+  email: string;
+
+  @ApiProperty({ type: String, description: '이전 비밀번호' })
+  prepass: string;
+
+  @ApiProperty({ type: String, description: '바꿀 비밀번호' })
+  changepass: string;
+}
+
 export class PatientFindEmailDto {
   @ApiProperty({ type: String, description: '환자(리포터) 이름' })
   name: string;

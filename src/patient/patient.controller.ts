@@ -9,6 +9,7 @@ import {
   Param,
 } from '@nestjs/common';
 import {
+  patientChangePassDto,
   PatientDto,
   PatientFindEmailDto,
   PatientFindPassDto,
@@ -113,6 +114,16 @@ export class PatientController {
     @Body() patientFindPassDto: PatientFindPassDto,
   ): Promise<CoreOutput> {
     return this.patientService.findPass(patientFindPassDto);
+  }
+
+  @Post('changePass')
+  @ApiOperation({ summary: '비밀번호 수정', description: '비밀번호 수정' })
+  @ApiResponse({ status: 201, description: '비밀번호 수정 성공' })
+  @ApiBody({ type: patientChangePassDto })
+  async changePass(
+    @Body() patientChangePassDto: patientChangePassDto,
+  ): Promise<CoreOutput> {
+    return this.patientService.changePass(patientChangePassDto);
   }
 
   @Post('findEmail')
