@@ -270,7 +270,10 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${i.disease} ${i.hospital} ${i.taking} ${i.cycle}${i.unit} ${i.memo}`;
+        row.content =
+          i.cycle == 0
+            ? `메모\n${i.disease} ${i.hospital} ${i.taking} ${i.unit} ${i.memo}`
+            : `메모\n${i.disease} ${i.hospital} ${i.taking} ${i.cycle}${i.unit} ${i.memo}`;
         console.log(row);
         list.push(row);
       }
