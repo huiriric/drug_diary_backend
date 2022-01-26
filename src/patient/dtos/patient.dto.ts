@@ -83,3 +83,14 @@ export class PatientFindEmailDto {
   @ApiProperty({ type: String, description: '전화번호' })
   phone: string;
 }
+
+export class NotifyDto {
+  @ApiProperty({ type: Date, description: '공지일' })
+  date: Date;
+
+  @ApiProperty({ type: String, description: '공지 제목' })
+  title: string;
+
+  @ApiProperty({ type: String, description: '공지 내용' })
+  content: string;
+}

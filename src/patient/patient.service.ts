@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
 import {
+  NotifyDto,
   patientChangePassDto,
   PatientDto,
   PatientFindEmailDto,
@@ -9,9 +10,10 @@ import {
   PatientLoginDto,
   PatientSignUpDto,
 } from './dtos/patient.dto';
-import Patient, { PatientInfo } from './entities/patient.entity';
+import Patient, { PatientInfo, Notify } from './entities/patient.entity';
 import { Repository } from 'typeorm';
 import {
+  NotifyListOutputDto,
   PatientAddOutputDto,
   PatientFindEmailOutputDto,
   PatientLoginOutputDto,
@@ -35,6 +37,8 @@ export class PatientService {
     private readonly memo: Repository<Memo>,
     @InjectRepository(Report)
     private readonly report: Repository<Report>,
+    @InjectRepository(Notify)
+    private readonly notify: Repository<Notify>,
 
     private mailService: MailService,
   ) {}
@@ -405,6 +409,38 @@ export class PatientService {
     } catch (ex) {
       console.log(ex);
       result.error = '전체 diary data를 가져오는 도중 오류가 발생했습니다.';
+      result.ok = false;
+    }
+
+    return result;
+  }
+
+  async getNotify(): Promise<NotifyListOutputDto> {
+    const result = new NotifyListOutputDto();
+
+    try {
+      const exist = await this.notify.find();
+      const list = new Array<NotifyDto>();
+
+      if (exist) {
+        for (const i of exist) {
+          const row = new NotifyDto();
+          row.date = i.createdAt;
+          row.title = i.title;
+          row.content = i.content;
+
+          list.push(row);
+        }
+
+        result.list = list;
+        result.ok = true;
+      } else {
+        result.ok = false;
+        result.error = '공지 사항이 없습니다.';
+      }
+    } catch (ex) {
+      console.log(ex);
+      result.error = '공지 사항을 가져오는 도중 오류가 발생했습니다.';
       result.ok = false;
     }
 
