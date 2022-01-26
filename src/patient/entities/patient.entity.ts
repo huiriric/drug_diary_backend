@@ -59,3 +59,12 @@ export class PatientInfo extends CoreEntity {
   @Column({ nullable: true })
   phone: string;
 }
+
+@Entity()
+export class Notify extends CoreEntity {
+  @Column({ nullable: true })
+  title: string;
+
+  @Column({ nullable: true })
+  content: string;
+}

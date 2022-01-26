@@ -27,6 +27,7 @@ import {
   ApiCreatedResponse,
 } from '@nestjs/swagger';
 import {
+  NotifyListOutputDto,
   PatientAddOutputDto,
   PatientFindEmailOutputDto,
   PatientListOutputDto,
@@ -186,5 +187,15 @@ export class PatientController {
   @ApiResponse({ status: 200, description: 'diary 전체 불러오기 성공' })
   diaryList(@Param('email') email: string): Promise<diaryListOutputDto> {
     return this.patientService.diaryList(email);
+  }
+
+  @Get('notify')
+  @ApiOperation({
+    summary: '공지사항 불러오기',
+    description: '공지사항 불러오기',
+  })
+  @ApiResponse({ status: 200, description: '공지사항 불러오기 성공' })
+  getNotify(): Promise<NotifyListOutputDto> {
+    return this.patientService.getNotify();
   }
 }
