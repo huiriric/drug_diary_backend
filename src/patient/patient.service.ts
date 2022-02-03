@@ -399,7 +399,7 @@ export class PatientService {
       }
 
       list.sort((a, b) => {
-        return b.title.getDate() - a.title.getDate();
+        return b.title.getFullYear() - a.title.getFullYear();
       });
 
       console.log(list);
