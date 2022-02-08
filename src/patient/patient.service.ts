@@ -405,7 +405,7 @@ export class PatientService {
           !i.memo ? '' : i.memo
         }`;
 
-        console.log(row);
+        // console.log(row);
         list.push(row);
       }
 
@@ -418,7 +418,7 @@ export class PatientService {
         })
         .getMany();
 
-      console.log(patientlist);
+      // console.log(patientlist);
 
       const idList = [];
       for (const i of patientlist) {
@@ -426,7 +426,7 @@ export class PatientService {
       }
       idList.sort((a, b) => b - a);
 
-      console.log(`idList: ${idList}`);
+      // console.log(`idList: ${idList}`);
 
       for (const i of idList) {
         const query = await this.report
@@ -473,10 +473,10 @@ export class PatientService {
       }
 
       list.sort((a, b) => {
-        return b.title.getFullYear() - a.title.getFullYear();
+        return b.title.getTime() - a.title.getTime();
       });
 
-      console.log(list);
+      // console.log(list);
 
       result.ok = true;
       result.list = list;
