@@ -26,6 +26,8 @@ import {
   diaryOutputDto,
 } from 'src/report/dtos/diaryoutput.dto';
 import Report from 'src/report/entities/report.entity';
+import Medicine from 'src/report/entities/medicine.entity';
+import Symptom from 'src/report/entities/symptom.entity';
 
 @Injectable()
 export class PatientService {
@@ -39,6 +41,10 @@ export class PatientService {
     private readonly report: Repository<Report>,
     @InjectRepository(Notify)
     private readonly notify: Repository<Notify>,
+    @InjectRepository(Medicine)
+    private readonly medicine: Repository<Medicine>,
+    @InjectRepository(Symptom)
+    private readonly symptom: Repository<Symptom>,
 
     private mailService: MailService,
   ) {}
@@ -327,9 +333,33 @@ export class PatientService {
           .orderBy('id', 'ASC')
           .getOne();
 
+        let medName;
+        for (const i of query.medicine) {
+          const med = await this.medicine
+            .createQueryBuilder('Medicine')
+            .where({
+              id: i,
+            })
+            .orderBy('id', 'DESC')
+            .getOne();
+          medName += `${med.name}, `;
+        }
+
+        let symptomName;
+        for (const i of query.symptom) {
+          const symp = await this.symptom
+            .createQueryBuilder('Symptom')
+            .where({
+              id: i,
+            })
+            .orderBy('id', 'DESC')
+            .getOne();
+          symptomName += `${symp.name}, `;
+        }
+
         const row = new diaryOutputDto();
         row.title = query.createdAt;
-        row.content = `부작용 보고`;
+        row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
         list.push(row);
       }
 
@@ -394,7 +424,7 @@ export class PatientService {
       console.log(`idList: ${idList}`);
 
       for (const i of idList) {
-        const report = await this.report
+        const query = await this.report
           .createQueryBuilder('Report')
           .where({
             patient: i,
@@ -402,9 +432,33 @@ export class PatientService {
           .orderBy('id', 'ASC')
           .getOne();
 
+        let medName;
+        for (const i of query.medicine) {
+          const med = await this.medicine
+            .createQueryBuilder('Medicine')
+            .where({
+              id: i,
+            })
+            .orderBy('id', 'DESC')
+            .getOne();
+          medName += `${med.name}, `;
+        }
+
+        let symptomName;
+        for (const i of query.symptom) {
+          const symp = await this.symptom
+            .createQueryBuilder('Symptom')
+            .where({
+              id: i,
+            })
+            .orderBy('id', 'DESC')
+            .getOne();
+          symptomName += `${symp.name}, `;
+        }
+
         const row = new diaryOutputDto();
-        row.title = report.createdAt;
-        row.content = `부작용 보고`;
+        row.title = query.createdAt;
+        row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
         list.push(row);
       }
 
