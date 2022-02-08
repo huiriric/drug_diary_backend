@@ -432,7 +432,7 @@ export class PatientService {
           .orderBy('id', 'ASC')
           .getOne();
 
-        let medName;
+        let medName = '';
         for (const i of query.medicine) {
           const med = await this.medicine
             .createQueryBuilder('Medicine')
@@ -441,10 +441,13 @@ export class PatientService {
             })
             .orderBy('id', 'DESC')
             .getOne();
-          medName += `${med.name}, `;
+          if (med.name != 'null') {
+            console.log(med.name, med.name);
+            medName += med.name + ', ';
+          }
         }
 
-        let symptomName;
+        let symptomName = '';
         for (const i of query.symptom) {
           const symp = await this.symptom
             .createQueryBuilder('Symptom')
@@ -453,7 +456,9 @@ export class PatientService {
             })
             .orderBy('id', 'DESC')
             .getOne();
-          symptomName += `${symp.name}, `;
+          if (symp.name != 'null') {
+            symptomName += symp.name + ', ';
+          }
         }
 
         const row = new diaryOutputDto();
