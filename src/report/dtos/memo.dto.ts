@@ -7,6 +7,9 @@ export class MemoDto {
   @ApiProperty({ type: String, description: '질병' })
   disease: string;
 
+  @ApiProperty({ type: String, description: '증상' })
+  symptom: string;
+
   @ApiProperty({ type: String, description: '병원명' })
   hospital: string;
 
@@ -18,6 +21,9 @@ export class MemoDto {
 
   @ApiProperty({ type: String, description: '주기 단위' })
   unit: string;
+
+  @ApiProperty({ type: String, description: '약국' })
+  drugstore: string;
 
   @ApiProperty({ type: String, description: '메모' })
   memo: string;
