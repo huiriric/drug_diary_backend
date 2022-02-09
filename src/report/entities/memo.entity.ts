@@ -10,6 +10,9 @@ export default class Memo extends CoreEntity {
   disease: string;
 
   @Column({ nullable: true })
+  symptom: string;
+
+  @Column({ nullable: true })
   hospital: string;
 
   @Column({ nullable: true })
@@ -20,6 +23,9 @@ export default class Memo extends CoreEntity {
 
   @Column({ nullable: true })
   unit: string;
+
+  @Column({ nullable: true })
+  drugstore: string;
 
   @Column({ nullable: true })
   memo: string;

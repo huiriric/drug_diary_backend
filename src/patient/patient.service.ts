@@ -280,13 +280,13 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${!i.disease ? '' : i.disease + ' '}${
-          !i.hospital ? '' : i.hospital + ' '
-        }${!i.taking ? '' : i.taking + ' '}${
-          i.cycle == 0 || !i.cycle ? '' : i.cycle
-        }${i.cycle == 0 || !i.cycle ? '' : i.unit + ' '}${
-          !i.memo ? '' : i.memo
-        }`;
+        row.content = `메모\n${!i.disease ? '' : '질병: ' + i.disease + ', '}${
+          !i.symptom ? '' : '증상: ' + i.symptom + ', '
+        }${!i.hospital ? '' : '병원: ' + i.hospital + ', '}${
+          !i.taking ? '' : '복용약: ' + i.taking + ', '
+        }${i.cycle == 0 || !i.cycle ? '' : '주기: ' + i.cycle}${
+          i.cycle == 0 || !i.cycle ? '' : i.unit + ' '
+        }${!i.memo ? '' : '메모: ' + i.memo}`;
         console.log(row);
         list.push(row);
       }
@@ -397,13 +397,13 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${!i.disease ? '' : i.disease + ' '}${
-          !i.hospital ? '' : i.hospital + ' '
-        }${!i.taking ? '' : i.taking + ' '}${
-          i.cycle == 0 || !i.cycle ? '' : i.cycle
-        }${i.cycle == 0 || !i.cycle ? '' : i.unit + ' '}${
-          !i.memo ? '' : i.memo
-        }`;
+        row.content = `메모\n${!i.disease ? '' : '질병: ' + i.disease + ', '}${
+          !i.symptom ? '' : '증상: ' + i.symptom + ', '
+        }${!i.hospital ? '' : '병원: ' + i.hospital + ', '}${
+          !i.taking ? '' : '복용약: ' + i.taking + ', '
+        }${i.cycle == 0 || !i.cycle ? '' : '주기: ' + i.cycle}${
+          i.cycle == 0 || !i.cycle ? '' : i.unit + ' '
+        }${!i.memo ? '' : '메모: ' + i.memo}`;
 
         // console.log(row);
         list.push(row);
