@@ -38,6 +38,8 @@ import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 import { MemoDto } from 'src/report/dtos/memo.dto';
 import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
+import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
+import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
 
 @Controller('patient')
 export class PatientController {
@@ -187,6 +189,26 @@ export class PatientController {
   @ApiResponse({ status: 200, description: 'diary 전체 불러오기 성공' })
   diaryList(@Param('email') email: string): Promise<diaryListOutputDto> {
     return this.patientService.diaryList(email);
+  }
+
+  @Get('getOneReport/:id')
+  @ApiOperation({
+    summary: '특정 리포트 정보 불러오기',
+    description: '특정 리포트 정보 불러오기',
+  })
+  @ApiResponse({ status: 200, description: '특정 리포트 정보 불러오기 성공' })
+  getOneReport(@Param('id') id: number): Promise<OneReportOutputDto> {
+    return this.patientService.getOneReport(id);
+  }
+
+  @Get('getOneMemo/:id')
+  @ApiOperation({
+    summary: '특정 리포트 정보 불러오기',
+    description: '특정 리포트 정보 불러오기',
+  })
+  @ApiResponse({ status: 200, description: '특정 리포트 정보 불러오기 성공' })
+  getOneMemo(@Param('id') id: number): Promise<MemoOutputDto> {
+    return this.patientService.getOneMemo(id);
   }
 
   @Get('notify')

@@ -50,3 +50,17 @@ export class ReportAddOutputDto extends CoreOutput {
   })
   reportId: number | null;
 }
+
+export class OneReportOutputDto extends CoreOutput {
+  @ApiProperty({
+    type: [MedicineDto],
+    description: '복용약 정보',
+  })
+  medicineInfo: MedicineDto[];
+
+  @ApiProperty({
+    type: [SymptomDto],
+    description: '부작용 정보',
+  })
+  symptomInfo: SymptomDto[];
+}
