@@ -371,7 +371,7 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = query.createdAt;
         row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
-        row.id = i.id;
+        row.id = i;
         row.ismemo = false;
         list.push(row);
       }
@@ -479,7 +479,7 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = query.createdAt;
         row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
-        row.id = i.id;
+        row.id = i;
         row.ismemo = false;
         list.push(row);
       }
@@ -558,7 +558,7 @@ export class PatientService {
       result.ok = true;
     } catch (ex) {
       console.log(ex);
-      result.error = '리포터 정보를 가져오는 도중 오류가 발생했습니다.';
+      result.error = '리포트 정보를 가져오는 도중 오류가 발생했습니다.';
       result.ok = false;
     }
 
