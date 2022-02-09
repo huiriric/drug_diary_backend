@@ -28,6 +28,10 @@ import {
 import Report from 'src/report/entities/report.entity';
 import Medicine from 'src/report/entities/medicine.entity';
 import Symptom from 'src/report/entities/symptom.entity';
+import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
+import { MedicineDto } from 'src/report/dtos/medicine.dto';
+import { SymptomDto } from 'src/report/dtos/symptom.dto';
+import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
 
 @Injectable()
 export class PatientService {
@@ -287,6 +291,8 @@ export class PatientService {
         }${i.cycle == 0 || !i.cycle ? '' : '주기: ' + i.cycle}${
           i.cycle == 0 || !i.cycle ? '' : i.unit + ' '
         }${!i.memo ? '' : '메모: ' + i.memo}`;
+        row.id = i.id;
+        row.ismemo = true;
         console.log(row);
         list.push(row);
       }
@@ -365,6 +371,8 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = query.createdAt;
         row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
+        row.id = i.id;
+        row.ismemo = false;
         list.push(row);
       }
 
@@ -405,6 +413,8 @@ export class PatientService {
           i.cycle == 0 || !i.cycle ? '' : i.unit + ' '
         }${!i.memo ? '' : '메모: ' + i.memo}`;
 
+        row.id = i.id;
+        row.ismemo = true;
         // console.log(row);
         list.push(row);
       }
@@ -469,6 +479,8 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = query.createdAt;
         row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
+        row.id = i.id;
+        row.ismemo = false;
         list.push(row);
       }
 
@@ -483,6 +495,70 @@ export class PatientService {
     } catch (ex) {
       console.log(ex);
       result.error = '전체 diary data를 가져오는 도중 오류가 발생했습니다.';
+      result.ok = false;
+    }
+
+    return result;
+  }
+
+  async getOneMemo(id: number): Promise<MemoOutputDto> {
+    const result = new MemoOutputDto();
+
+    try {
+      const memo = await this.memo.findOne({
+        id: id,
+      });
+
+      result.memo = memo;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.error = '메모 정보를 가져오는 도중 오류가 발생했습니다.';
+      result.ok = false;
+    }
+
+    return result;
+  }
+
+  async getOneReport(id: number): Promise<OneReportOutputDto> {
+    const result = new OneReportOutputDto();
+    const medList = new Array<MedicineDto>();
+    const sympList = new Array<SymptomDto>();
+
+    try {
+      const report = await this.report.findOne({
+        patient: id,
+      });
+
+      for (const i of report.medicine) {
+        if (i) {
+          const med = await this.medicine.findOne({
+            id: i,
+          });
+
+          medList.push(med);
+        }
+      }
+
+      for (const i of report.symptom) {
+        if (i) {
+          const symp = await this.symptom.findOne({
+            id: i,
+          });
+
+          sympList.push(symp);
+        }
+      }
+
+      console.log(medList);
+      console.log(sympList);
+
+      result.medicineInfo = medList;
+      result.symptomInfo = sympList;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.error = '리포터 정보를 가져오는 도중 오류가 발생했습니다.';
       result.ok = false;
     }
 

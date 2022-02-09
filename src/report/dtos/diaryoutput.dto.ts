@@ -7,6 +7,12 @@ export class diaryOutputDto {
 
   @ApiProperty({ type: String, description: '내용' })
   content: string;
+
+  @ApiProperty({ type: Number, description: 'ID' })
+  id: number;
+
+  @ApiProperty({ type: Boolean, description: '메모인지 아닌지' })
+  ismemo: boolean;
 }
 
 export class diaryListOutputDto extends CoreOutput {
