@@ -38,6 +38,15 @@ export default class Patient extends CoreEntity {
   pastOccurredSideEffect: string;
 
   @Column({ nullable: true })
+  MedicineRetaking: string;
+
+  @Column({ nullable: true })
+  sideEffectRetaking: string;
+
+  @Column({ nullable: true })
+  whetherSideEffect: number;
+
+  @Column({ nullable: true })
   sideEffectByReTaking: number;
 
   @OneToOne(() => Report, (report) => report.patient)
