@@ -550,6 +550,14 @@ export class PatientService {
         }
       }
 
+      const patient = await this.patients.findOne({
+        id: id,
+      });
+
+      result.MedicineRetaking = patient.MedicineRetaking;
+      result.sideEffectRetaking = patient.sideEffectRetaking;
+      result.whetherSideEffect = patient.whetherSideEffect;
+
       // console.log(medList);
       // console.log(sympList);
 
