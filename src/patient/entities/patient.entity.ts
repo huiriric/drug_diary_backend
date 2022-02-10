@@ -46,9 +46,6 @@ export default class Patient extends CoreEntity {
   @Column({ nullable: true })
   whetherSideEffect: number;
 
-  @Column({ nullable: true })
-  sideEffectByReTaking: number;
-
   @OneToOne(() => Report, (report) => report.patient)
   @JoinColumn()
   report: number;
