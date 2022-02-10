@@ -63,4 +63,22 @@ export class OneReportOutputDto extends CoreOutput {
     description: '부작용 정보',
   })
   symptomInfo: SymptomDto[];
+
+  @ApiProperty({
+    type: String,
+    description: '재투여 의약품',
+  })
+  MedicineRetaking: string;
+
+  @ApiProperty({
+    type: String,
+    description: '재투여 부작용 증상',
+  })
+  sideEffectRetaking: string;
+
+  @ApiProperty({
+    type: String,
+    description: '재투여 부작용 여부',
+  })
+  whetherSideEffect: number;
 }
