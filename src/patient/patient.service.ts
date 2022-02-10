@@ -284,7 +284,7 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${!i.disease ? '' : '질병: ' + i.disease + ', '}${
+        row.content = `${!i.disease ? '' : '질병: ' + i.disease + ', '}${
           !i.symptom ? '' : '증상: ' + i.symptom + ', '
         }${!i.hospital ? '' : '병원: ' + i.hospital + ', '}${
           !i.taking ? '' : '복용약: ' + i.taking + ', '
@@ -405,7 +405,7 @@ export class PatientService {
         const row = new diaryOutputDto();
         row.title = i.date;
         console.log(i.date);
-        row.content = `메모\n${!i.disease ? '' : '질병: ' + i.disease + ', '}${
+        row.content = `${!i.disease ? '' : '질병: ' + i.disease + ', '}${
           !i.symptom ? '' : '증상: ' + i.symptom + ', '
         }${!i.hospital ? '' : '병원: ' + i.hospital + ', '}${
           !i.taking ? '' : '복용약: ' + i.taking + ', '
@@ -550,8 +550,8 @@ export class PatientService {
         }
       }
 
-      console.log(medList);
-      console.log(sympList);
+      // console.log(medList);
+      // console.log(sympList);
 
       result.medicineInfo = medList;
       result.symptomInfo = sympList;
