@@ -28,8 +28,14 @@ export class PatientDto {
   @ApiProperty({ type: String, description: '과거 발생했던 부작용' })
   pastOccurredSideEffect: string;
 
-  @ApiProperty({ type: Number, description: '재투여로 인한 부작용' })
-  sideEffectByReTaking: number;
+  @ApiProperty({ type: String, description: '재투여한 의약품' })
+  MedicineRetaking: string;
+
+  @ApiProperty({ type: String, description: '재투여로 인한 부작용' })
+  sideEffectRetaking: string;
+
+  @ApiProperty({ type: Number, description: '재투여로 인한 부작용 여부' })
+  whetherSideEffect: number;
 
   @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)' })
   report: number;
