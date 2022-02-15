@@ -60,6 +60,7 @@ export class PatientService {
       result.patientId = savedPatient.id;
       result.ok = true;
     } catch (ex) {
+      console.log(ex);
       result.ok = false;
       result.error = ex;
     }
