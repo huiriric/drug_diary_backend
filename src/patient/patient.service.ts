@@ -364,7 +364,7 @@ export class PatientService {
             })
             .orderBy('id', 'DESC')
             .getOne();
-          if (symp.name != 'null') {
+          if (symp != null && symp.name != 'null') {
             symptomName += symp.name + ', ';
           }
         }
@@ -472,7 +472,7 @@ export class PatientService {
             })
             .orderBy('id', 'DESC')
             .getOne();
-          if (symp.name != 'null') {
+          if (symp != null && symp.name != 'null') {
             symptomName += symp.name + ', ';
           }
         }
