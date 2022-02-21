@@ -279,6 +279,7 @@ export class PatientService {
         .where({
           email: email,
         })
+        .orderBy('id', 'DESC')
         .orderBy('date', 'DESC')
         .getMany();
       for (const i of query) {
@@ -400,6 +401,7 @@ export class PatientService {
         .where({
           email: email,
         })
+        .orderBy('id', 'DESC')
         .orderBy('date', 'DESC')
         .getMany();
       for (const i of record) {
