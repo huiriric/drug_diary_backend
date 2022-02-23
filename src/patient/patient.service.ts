@@ -630,13 +630,12 @@ export class PatientService {
     return result;
   }
 
-  async getMediCare(getMedi: getMediDto): Promise<MediCareOutputDto> {
+  async getMediCare(email: string): Promise<MediCareOutputDto> {
     const result = new MediCareOutputDto();
 
     try {
       const list = await this.mediCare.find({
-        email: getMedi.email,
-        date: getMedi.date,
+        email: email,
       });
 
       result.list = list;
