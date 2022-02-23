@@ -618,6 +618,7 @@ export class PatientService {
 
     try {
       if (mediCareData) {
+        console.log(mediCareData);
         await this.mediCare.save(mediCareData);
       }
       result.ok = true;
@@ -637,6 +638,8 @@ export class PatientService {
       const list = await this.mediCare.find({
         email: email,
       });
+
+      console.log(list);
 
       result.list = list;
       result.ok = true;
