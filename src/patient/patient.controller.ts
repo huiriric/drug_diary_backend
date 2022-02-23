@@ -238,20 +238,17 @@ export class PatientController {
     return this.patientService.saveMediCare(mediCareDto);
   }
 
-  @Post('getMediCare')
+  @Get('getMediCare/:email')
   @ApiOperation({
-    summary: '복약관리 저장하기',
-    description: '복약관리 저장하기',
+    summary: '복약관리 불러오기',
+    description: '복약관리 불러오기',
   })
   @ApiResponse({
     status: 201,
-    description: '복약관리 저장',
+    description: '복약관리 불러오기 성공',
     type: CoreOutput,
   })
-  @ApiBody({ type: getMediDto })
-  async getMediCare(
-    @Body() getmediDto: getMediDto,
-  ): Promise<MediCareOutputDto> {
-    return this.patientService.getMediCare(getmediDto);
+  async getMediCare(@Param('email') email: string): Promise<MediCareOutputDto> {
+    return this.patientService.getMediCare(email);
   }
 }
