@@ -618,10 +618,10 @@ export class PatientService {
 
     try {
       if (mediCareData) {
-        console.log(mediCareData);
         await this.mediCare.save(mediCareData);
+        console.log(mediCareData);
+        result.ok = true;
       }
-      result.ok = true;
     } catch (ex) {
       console.log(ex);
       result.error = '복약관리 저장하는 도중 오류가 발생했습니다.';
@@ -639,10 +639,9 @@ export class PatientService {
         email: email,
       });
 
-      console.log(list);
-
       result.list = list;
       result.ok = true;
+      console.log(list);
     } catch (ex) {
       console.log(ex);
       result.ok = false;
