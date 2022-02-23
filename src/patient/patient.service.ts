@@ -613,41 +613,41 @@ export class PatientService {
     return result;
   }
 
-  async saveMediCare(mediCareData: MediCareDto): Promise<CoreOutput> {
-    const result = new CoreOutput();
+  // async saveMediCare(mediCareData: MediCareDto): Promise<CoreOutput> {
+  //   const result = new CoreOutput();
 
-    try {
-      if (mediCareData) {
-        await this.mediCare.save(mediCareData);
-        console.log(mediCareData);
-        result.ok = true;
-      }
-    } catch (ex) {
-      console.log(ex);
-      result.error = '복약관리 저장하는 도중 오류가 발생했습니다.';
-      result.ok = false;
-    }
+  //   try {
+  //     if (mediCareData) {
+  //       await this.mediCare.save(mediCareData);
+  //       console.log(mediCareData);
+  //       result.ok = true;
+  //     }
+  //   } catch (ex) {
+  //     console.log(ex);
+  //     result.error = '복약관리 저장하는 도중 오류가 발생했습니다.';
+  //     result.ok = false;
+  //   }
 
-    return result;
-  }
+  //   return result;
+  // }
 
-  async getMediCare(email: string): Promise<MediCareOutputDto> {
-    const result = new MediCareOutputDto();
+  // async getMediCare(email: string): Promise<MediCareOutputDto> {
+  //   const result = new MediCareOutputDto();
 
-    try {
-      const list = await this.mediCare.find({
-        email: email,
-      });
+  //   try {
+  //     const list = await this.mediCare.find({
+  //       email: email,
+  //     });
 
-      result.list = list;
-      result.ok = true;
-      console.log(list);
-    } catch (ex) {
-      console.log(ex);
-      result.ok = false;
-      result.error = '복약관리 정보를 가져오는 도중 오류가 발생했습니다.';
-    }
+  //     result.list = list;
+  //     result.ok = true;
+  //     console.log(list);
+  //   } catch (ex) {
+  //     console.log(ex);
+  //     result.ok = false;
+  //     result.error = '복약관리 정보를 가져오는 도중 오류가 발생했습니다.';
+  //   }
 
-    return result;
-  }
+  //   return result;
+  // }
 }
