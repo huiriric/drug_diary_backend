@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MailService } from 'src/mail/mail.service';
+import MediCare from 'src/report/entities/mediCare.entity';
 import Medicine from 'src/report/entities/medicine.entity';
 import Memo from 'src/report/entities/memo.entity';
 import Report from 'src/report/entities/report.entity';
@@ -19,6 +20,7 @@ import { PatientService } from './patient.service';
       Notify,
       Medicine,
       Symptom,
+      MediCare,
     ]),
   ],
   controllers: [PatientController],

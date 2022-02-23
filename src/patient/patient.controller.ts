@@ -40,6 +40,8 @@ import { MemoDto } from 'src/report/dtos/memo.dto';
 import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
 import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
 import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
+import { getMediDto, MediCareDto } from 'src/report/dtos/mediCare.dto';
+import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
 
 @Controller('patient')
 export class PatientController {
@@ -219,5 +221,37 @@ export class PatientController {
   @ApiResponse({ status: 200, description: '공지사항 불러오기 성공' })
   getNotify(): Promise<NotifyListOutputDto> {
     return this.patientService.getNotify();
+  }
+
+  @Post('saveMediCare')
+  @ApiOperation({
+    summary: '복약관리 저장하기',
+    description: '복약관리 저장하기',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '복약관리 저장',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: MemoDto })
+  async saveMediCare(@Body() mediCareDto: MediCareDto): Promise<CoreOutput> {
+    return this.patientService.saveMediCare(mediCareDto);
+  }
+
+  @Post('getMediCare')
+  @ApiOperation({
+    summary: '복약관리 저장하기',
+    description: '복약관리 저장하기',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '복약관리 저장',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: MemoDto })
+  async getMediCare(
+    @Body() getmediDto: getMediDto,
+  ): Promise<MediCareOutputDto> {
+    return this.patientService.getMediCare(getmediDto);
   }
 }
