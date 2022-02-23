@@ -233,7 +233,7 @@ export class PatientController {
     description: '복약관리 저장',
     type: CoreOutput,
   })
-  @ApiBody({ type: MemoDto })
+  @ApiBody({ type: MediCareDto })
   async saveMediCare(@Body() mediCareDto: MediCareDto): Promise<CoreOutput> {
     return this.patientService.saveMediCare(mediCareDto);
   }
@@ -248,7 +248,7 @@ export class PatientController {
     description: '복약관리 저장',
     type: CoreOutput,
   })
-  @ApiBody({ type: MemoDto })
+  @ApiBody({ type: getMediDto })
   async getMediCare(
     @Body() getmediDto: getMediDto,
   ): Promise<MediCareOutputDto> {
