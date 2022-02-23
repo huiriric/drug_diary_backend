@@ -32,6 +32,9 @@ import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
 import { MedicineDto } from 'src/report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
+import { getMediDto, MediCareDto } from 'src/report/dtos/mediCare.dto';
+import MediCare from 'src/report/entities/mediCare.entity';
+import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
 
 @Injectable()
 export class PatientService {
@@ -49,6 +52,8 @@ export class PatientService {
     private readonly medicine: Repository<Medicine>,
     @InjectRepository(Symptom)
     private readonly symptom: Repository<Symptom>,
+    @InjectRepository(MediCare)
+    private readonly mediCare: Repository<MediCare>,
 
     private mailService: MailService,
   ) {}
@@ -603,6 +608,43 @@ export class PatientService {
       console.log(ex);
       result.error = '공지 사항을 가져오는 도중 오류가 발생했습니다.';
       result.ok = false;
+    }
+
+    return result;
+  }
+
+  async saveMediCare(mediCareData: MediCareDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      if (mediCareData) {
+        await this.mediCare.save(mediCareData);
+      }
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.error = '복약관리 저장하는 도중 오류가 발생했습니다.';
+      result.ok = false;
+    }
+
+    return result;
+  }
+
+  async getMediCare(getMedi: getMediDto): Promise<MediCareOutputDto> {
+    const result = new MediCareOutputDto();
+
+    try {
+      const list = await this.mediCare.find({
+        email: getMedi.email,
+        date: getMedi.date,
+      });
+
+      result.list = list;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '복약관리 정보를 가져오는 도중 오류가 발생했습니다.';
     }
 
     return result;

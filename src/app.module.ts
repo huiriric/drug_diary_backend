@@ -12,6 +12,7 @@ import { ReportModule } from './report/report.module';
 import { MailService } from './mail/mail.service';
 import { MailModule } from './mail/mail.module';
 import Memo from './report/entities/memo.entity';
+import MediCare from './report/entities/mediCare.entity';
 
 @Module({
   imports: [
@@ -24,7 +25,16 @@ import Memo from './report/entities/memo.entity';
       database: 'hadhr',
       synchronize: true,
       logging: false,
-      entities: [Patient, PatientInfo, Report, Medicine, Symptom, Memo, Notify],
+      entities: [
+        Patient,
+        PatientInfo,
+        Report,
+        Medicine,
+        Symptom,
+        Memo,
+        Notify,
+        MediCare,
+      ],
     }),
     PatientModule,
     ReportModule,

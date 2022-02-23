@@ -7,10 +7,18 @@ import { ReportController } from './report.controller';
 import { ReportService } from './report.service';
 import Patient from 'src/patient/entities/patient.entity';
 import Memo from './entities/memo.entity';
+import MediCare from './entities/mediCare.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Report, Medicine, Symptom, Patient, Memo]),
+    TypeOrmModule.forFeature([
+      Report,
+      Medicine,
+      Symptom,
+      Patient,
+      Memo,
+      MediCare,
+    ]),
   ],
   controllers: [ReportController],
   providers: [ReportService],
