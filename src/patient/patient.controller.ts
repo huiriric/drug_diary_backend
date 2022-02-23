@@ -223,32 +223,32 @@ export class PatientController {
     return this.patientService.getNotify();
   }
 
-  // @Post('saveMediCare')
-  // @ApiOperation({
-  //   summary: '복약관리 저장하기',
-  //   description: '복약관리 저장하기',
-  // })
-  // @ApiResponse({
-  //   status: 201,
-  //   description: '복약관리 저장',
-  //   type: CoreOutput,
-  // })
-  // @ApiBody({ type: MediCareDto })
-  // async saveMediCare(@Body() mediCareDto: MediCareDto): Promise<CoreOutput> {
-  //   return this.patientService.saveMediCare(mediCareDto);
-  // }
+  @Post('saveMediCare')
+  @ApiOperation({
+    summary: '복약관리 저장하기',
+    description: '복약관리 저장하기',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '복약관리 저장',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: MediCareDto })
+  async saveMediCare(@Body() mediCareDto: MediCareDto): Promise<CoreOutput> {
+    return this.patientService.saveMediCare(mediCareDto);
+  }
 
-  // @Get('getMediCare/:email')
-  // @ApiOperation({
-  //   summary: '복약관리 불러오기',
-  //   description: '복약관리 불러오기',
-  // })
-  // @ApiResponse({
-  //   status: 201,
-  //   description: '복약관리 불러오기 성공',
-  //   type: CoreOutput,
-  // })
-  // async getMediCare(@Param('email') email: string): Promise<MediCareOutputDto> {
-  //   return this.patientService.getMediCare(email);
-  // }
+  @Get('getMediCare/:email')
+  @ApiOperation({
+    summary: '복약관리 불러오기',
+    description: '복약관리 불러오기',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '복약관리 불러오기 성공',
+    type: CoreOutput,
+  })
+  async getMediCare(@Param('email') email: string): Promise<MediCareOutputDto> {
+    return this.patientService.getMediCare(email);
+  }
 }
