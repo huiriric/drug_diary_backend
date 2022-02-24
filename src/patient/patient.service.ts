@@ -32,7 +32,11 @@ import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
 import { MedicineDto } from 'src/report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
-import { getMediDto, MediCareDto } from 'src/report/dtos/mediCare.dto';
+import {
+  delMediDto,
+  getMediDto,
+  MediCareDto,
+} from 'src/report/dtos/mediCare.dto';
 import MediCare from 'src/report/entities/mediCare.entity';
 import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
 
@@ -646,6 +650,25 @@ export class PatientService {
       console.log(ex);
       result.ok = false;
       result.error = '복약관리 정보를 가져오는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async deleteMediCare(delMediData: delMediDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      await this.mediCare.delete({
+        email: delMediData.email,
+        date: delMediData.date,
+        plan: delMediData.plan,
+      });
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.error = ex;
+      result.ok = false;
     }
 
     return result;

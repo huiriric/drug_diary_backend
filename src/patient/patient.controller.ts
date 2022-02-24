@@ -25,6 +25,7 @@ import {
   ApiBody,
   ApiOperation,
   ApiCreatedResponse,
+  ApiProperty,
 } from '@nestjs/swagger';
 import {
   NotifyListOutputDto,
@@ -40,7 +41,11 @@ import { MemoDto } from 'src/report/dtos/memo.dto';
 import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
 import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
 import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
-import { getMediDto, MediCareDto } from 'src/report/dtos/mediCare.dto';
+import {
+  delMediDto,
+  getMediDto,
+  MediCareDto,
+} from 'src/report/dtos/mediCare.dto';
 import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
 
 @Controller('patient')
@@ -250,5 +255,17 @@ export class PatientController {
   })
   async getMediCare(@Param('email') email: string): Promise<MediCareOutputDto> {
     return this.patientService.getMediCare(email);
+  }
+
+  @Post('deleteMediCare')
+  @ApiOperation({ summary: '복약관리 삭제', description: '복약관리 삭제' })
+  @ApiResponse({
+    status: 201,
+    description: '복약관리 삭제 성공',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: delMediDto })
+  async deleteMediCare(@Body() delMediDto: delMediDto): Promise<CoreOutput> {
+    return this.patientService.deleteMediCare(delMediDto);
   }
 }
