@@ -7,8 +7,8 @@ export class MediCareDto {
   @ApiProperty({ type: Date, description: '일정 날짜' })
   date: Date;
 
-  @ApiProperty({ type: [String], description: '일정' })
-  plan: string[];
+  @ApiProperty({ type: String, description: '일정' })
+  plan: string;
 }
 
 export class getMediDto {
