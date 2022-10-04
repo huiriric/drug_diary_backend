@@ -13,6 +13,8 @@ import { MailService } from './mail/mail.service';
 import { MailModule } from './mail/mail.module';
 import Memo from './report/entities/memo.entity';
 import MediCare from './report/entities/mediCare.entity';
+import Schedule from './schedule/entities/schedule.entity';
+import { ScheduleModule } from './schedule/schedule.module';
 
 @Module({
   imports: [
@@ -34,11 +36,13 @@ import MediCare from './report/entities/mediCare.entity';
         Memo,
         Notify,
         MediCare,
+        Schedule
       ],
     }),
     PatientModule,
     ReportModule,
     MailModule,
+    ScheduleModule,
   ],
   controllers: [],
   providers: [MailService],
