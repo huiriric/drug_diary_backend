@@ -15,6 +15,7 @@ import {
   PatientFindPassDto,
   PatientLoginDto,
   PatientSignUpDto,
+  withdrawDto,
 } from './dtos/patient.dto';
 import Patient from './entities/patient.entity';
 import { PatientService } from './patient.service';
@@ -267,5 +268,17 @@ export class PatientController {
   @ApiBody({ type: delMediDto })
   async deleteMediCare(@Body() delMediDto: delMediDto): Promise<CoreOutput> {
     return this.patientService.deleteMediCare(delMediDto);
+  }
+
+  @Post('withdraw')
+  @ApiOperation({ summary: '회원 탈퇴'})
+  @ApiResponse({
+    status:201,
+    description: '회원정보 삭제 완료',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: withdrawDto})
+  async withdraw(@Body() withdraw: withdrawDto): Promise<CoreOutput> {
+    return this.patientService.withdraw(withdraw);
   }
 }

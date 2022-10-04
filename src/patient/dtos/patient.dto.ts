@@ -100,3 +100,8 @@ export class NotifyDto {
   @ApiProperty({ type: String, description: '공지 내용' })
   content: string;
 }
+
+export class withdrawDto {
+  @ApiProperty({ type: String, description: '이메일'})
+  email: string;
+}
