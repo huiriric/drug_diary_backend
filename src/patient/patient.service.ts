@@ -9,6 +9,7 @@ import {
   PatientFindPassDto,
   PatientLoginDto,
   PatientSignUpDto,
+  withdrawDto,
 } from './dtos/patient.dto';
 import Patient, { PatientInfo, Notify } from './entities/patient.entity';
 import { Repository } from 'typeorm';
@@ -39,6 +40,7 @@ import {
 } from 'src/report/dtos/mediCare.dto';
 import MediCare from 'src/report/entities/mediCare.entity';
 import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
+import Schedule from 'src/schedule/entities/schedule.entity';
 
 @Injectable()
 export class PatientService {
@@ -58,6 +60,7 @@ export class PatientService {
     private readonly symptom: Repository<Symptom>,
     @InjectRepository(MediCare)
     private readonly mediCare: Repository<MediCare>,
+    @InjectRepository(Schedule) private readonly schedule: Repository<Schedule>,
 
     private mailService: MailService,
   ) {}
@@ -671,6 +674,37 @@ export class PatientService {
       result.ok = false;
     }
 
+    return result;
+  }
+
+  async withdraw(withdraw: withdrawDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+    const email = withdraw.email
+    console.log('withdraw: ' + withdraw);
+    console.log('email: ' + email);
+    try {
+      await this.patientInfo.delete({
+        email: email,
+      });
+      // 
+      await this.mediCare.delete({
+        email: email
+      });
+      await this.memo.delete({
+        email: email,
+      });
+      await this.patients.delete({
+        email: email,
+      });
+      await this.schedule.delete({
+        email: email,
+      });
+      result.ok = true;
+      console.log('탈퇴가 완료되었습니다.');
+    } catch (ex) {
+      result.error = '회원 정보 삭제 도중 오류 발생';
+      result.ok = false;
+    }
     return result;
   }
 }
