@@ -1,0 +1,46 @@
+import { forwardRef, Inject } from "@nestjs/common";
+import { ApiProperty } from "@nestjs/swagger";
+import { Timestamp } from "typeorm";
+
+
+export class ScheduleDto {
+
+  @ApiProperty({type: String, description: '이메일'})
+  email: string;
+
+  @ApiProperty({type: String, description: '약 이름'})  
+  drug: string;
+
+  
+  @Inject(forwardRef(() => 'Date'))
+  startday: Date;
+
+  @ApiProperty({type: Number, description: '복약 일 수'})
+  period: number;
+
+  @ApiProperty({type: Number, description: '복약 횟수'})
+  number: number;
+
+  @ApiProperty({type: String, description: '복약 간격'})
+  cycle: string;
+
+  @ApiProperty({type: [Boolean], description: '요일'})
+  week: boolean[];
+
+  // @ApiProperty({type: [Timestamp], description: '알림 시간'})
+  // time: Timestamp[];
+
+  @ApiProperty({type: [Number], description: '알람 시'})
+  hours: number[];
+
+  @ApiProperty({type: [Number], description: '알람 분'})
+  minutes: number[];
+
+
+  @ApiProperty({type: [Boolean],description: '알람'})
+  alarm: boolean[];
+
+  @ApiProperty({type: String, description: '색상'})
+  color: string;
+
+}

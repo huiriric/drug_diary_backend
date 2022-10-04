@@ -18,6 +18,8 @@ import { ReportDto } from './dtos/report.dto';
 import Report from './entities/report.entity';
 import Patient from 'src/patient/entities/patient.entity';
 import Memo from './entities/memo.entity';
+import { ScheduleDto } from '../schedule/dtos/schedule.dto';
+import Schedule from '../schedule/entities/schedule.entity';
 
 @Injectable()
 export class ReportService {

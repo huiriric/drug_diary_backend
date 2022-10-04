@@ -1,0 +1,45 @@
+import { ApiProperty } from "@nestjs/swagger";
+import { timestamp } from "rxjs";
+import { CoreEntity } from "src/common/entities/core.entity";
+import { Column, Entity, Timestamp } from "typeorm";
+
+
+@Entity()
+export default class Schedule extends CoreEntity {
+  
+  @Column()
+  email: string;
+
+  @Column({nullable: true})
+  drug: string;
+
+  @Column({type: 'date', nullable: true})
+  startday: Date;
+
+  @Column()
+  period: number;
+
+  @Column()
+  number: number;
+
+  @Column()
+  cycle: string;
+
+  @Column('boolean', {array: true, nullable: true})
+  week: boolean[];
+
+  // @Column('timestamp without time zone', {array: true})
+  // time: Timestamp[];
+
+  @Column('int', {array: true, nullable: true})
+  hours: number[];
+
+  @Column('int', {array: true, nullable: true})
+  minutes: number[];
+
+  @Column('boolean', {array: true, nullable: true})
+  alarm: boolean[];
+
+  @Column()
+  color: string;
+}

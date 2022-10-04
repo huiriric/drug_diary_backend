@@ -108,6 +108,8 @@ export class ReportController {
     return this.reportService.getSymptomsByReportId(reportId);
   }
 
+  
+
   // @Get('rId/:reportId')
   // @ApiOperation({ summary: '특정 리포트 조회', description: '환자 ID(mail로) 조회한 환자' })
   // @ApiResponse({status:200, description:'특정 회원 조회 성공'})
