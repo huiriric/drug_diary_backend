@@ -10,8 +10,11 @@ export default class Schedule extends CoreEntity {
   @Column()
   email: string;
 
-  @Column({nullable: true})
+  @Column()
   drug: string;
+
+  @Column({nullable: true})
+  drugImage: string;
 
   @Column({type: 'date', nullable: true})
   startday: Date;

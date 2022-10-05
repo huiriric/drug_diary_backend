@@ -11,6 +11,8 @@ export class ScheduleDto {
   @ApiProperty({type: String, description: '약 이름'})  
   drug: string;
 
+  @ApiProperty({type: String, description: '이미지 url'})
+  drugImage: string;
   
   @Inject(forwardRef(() => 'Date'))
   startday: Date;
