@@ -31,8 +31,8 @@ export default class Schedule extends CoreEntity {
   @Column('boolean', {array: true, nullable: true})
   week: boolean[];
 
-  @Column('timestamp without time zone', {array: true, nullable: true})
-  time: Timestamp[];
+  // @Column('timestamp without time zone', {array: true, nullable: true})
+  // time: Timestamp[];
 
   @Column('int', {array: true, nullable: true})
   hours: number[];

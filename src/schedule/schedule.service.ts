@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { ScheduleDto } from "./dtos/schedule.dto";
-import { ScheduleOutputDto } from "./dtos/schedule.output.dto";
+import { getScheduleDto, ScheduleDto } from "./dtos/schedule.dto";
+import { getScheduleOutputDto, ScheduleOutputDto } from "./dtos/schedule.output.dto";
 import Schedule from "./entities/schedule.entity";
 
 @Injectable()
@@ -28,5 +28,19 @@ export class ScheduleService {
     return result;
   }
 
-  // async getSchedule()
+  async getSchedule(getSchedule: getScheduleDto): Promise<getScheduleOutputDto> {
+    const result = new getScheduleOutputDto();
+    try {
+      const schedule = await this.schedule.find({
+        email: getSchedule.email,
+        startday: getSchedule.date,
+      });
+      result.list = schedule;
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '스케쥴 리스트를 가져오는 도중 오류가 발생했습니다.';
+    }
+    return result;
+  }
 }

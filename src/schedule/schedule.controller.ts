@@ -1,7 +1,7 @@
-import { Body, Controller, Post } from "@nestjs/common";
+import { Body, Controller, Get, Post } from "@nestjs/common";
 import { ApiBody, ApiResponse } from "@nestjs/swagger";
-import { ScheduleDto } from "./dtos/schedule.dto";
-import { ScheduleOutputDto } from "./dtos/schedule.output.dto";
+import { getScheduleDto, ScheduleDto } from "./dtos/schedule.dto";
+import { getScheduleOutputDto, ScheduleOutputDto } from "./dtos/schedule.output.dto";
 import { ScheduleService } from "./schedule.service";
 
 
@@ -20,4 +20,13 @@ export class ScheduleController {
     return this.scheduleService.postSchedule(schedule);
   }
 
+  @Post('getSchedule')
+  @ApiResponse({
+    status: 200,
+    description: '스케쥴 get 성공',
+    type: getScheduleOutputDto,
+  })
+  async getSchedule(@Body() getSchedule: getScheduleDto): Promise<getScheduleOutputDto> {
+    return this.scheduleService.getSchedule(getSchedule);
+  }
 }
