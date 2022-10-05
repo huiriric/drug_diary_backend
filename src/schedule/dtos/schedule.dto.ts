@@ -29,8 +29,8 @@ export class ScheduleDto {
   @ApiProperty({type: [Boolean], description: '요일'})
   week: boolean[];
 
-  // @ApiProperty({type: [Timestamp], description: '알림 시간'})
-  // time: Timestamp[];
+  @ApiProperty({type: [Timestamp], description: '알림 시간'})
+  time: Timestamp[];
 
   @ApiProperty({type: [Number], description: '알람 시'})
   hours: number[];
