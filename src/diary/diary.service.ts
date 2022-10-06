@@ -22,6 +22,7 @@ export class DiaryService {
       const savedPressure = await this.pressure.save(pressure);
       result.data = pressure.highpressure;
       result.ok = true;
+      console.log(pressure.highpressure + ' ' + pressure.lowpressure);
     } catch (ex) {
       console.log(ex);
       result.ok = false;
@@ -36,6 +37,7 @@ export class DiaryService {
     try {
       const savedGlucose = await this.glucose.save(glucose);
       result.data = glucose.glucose;
+      console.log(glucose.glucose_value + ' ' + glucose.glucose);
       result.ok = true;
     } catch (ex) {
       console.log(ex);
@@ -52,6 +54,7 @@ export class DiaryService {
       const savedWeight = await this.weight.save(weight);
       result.data = weight.weight;
       result.ok = true;
+      console.log(weight.weight);
     } catch (ex) {
       console.log(ex);
       result.ok = false;
