@@ -20,10 +20,10 @@ import {
   PatientLoginOutputDto,
 } from './dtos/patient.output.dto';
 import { MailService } from 'src/mail/mail.service';
-import {
-  diaryListOutputDto,
-  diaryOutputDto,
-} from 'src/report/dtos/diaryoutput.dto';
+// import {
+//   diaryListOutputDto,
+//   diaryOutputDto,
+// } from 'src/report/dtos/diaryoutput.dto';
 import Report from 'src/report/entities/report.entity';
 import Medicine from 'src/report/entities/medicine.entity';
 import Symptom from 'src/report/entities/symptom.entity';
@@ -260,85 +260,85 @@ export class PatientService {
     return result;
   }
 
-  async reportList(email: string): Promise<diaryListOutputDto> {
-    const result = new diaryListOutputDto();
-    const list = new Array<diaryOutputDto>();
-    console.log(email);
-    try {
-      const patientlist = await this.patients
-        .createQueryBuilder('Patient')
-        .where({
-          email: email,
-        })
-        .getMany();
+  // async reportList(email: string): Promise<diaryListOutputDto> {
+  //   const result = new diaryListOutputDto();
+  //   const list = new Array<diaryOutputDto>();
+  //   console.log(email);
+  //   try {
+  //     const patientlist = await this.patients
+  //       .createQueryBuilder('Patient')
+  //       .where({
+  //         email: email,
+  //       })
+  //       .getMany();
 
-      console.log(patientlist);
+  //     console.log(patientlist);
 
-      const idList = [];
-      for (const i of patientlist) {
-        idList.push(i.id);
-      }
-      idList.sort((a, b) => b - a);
+  //     const idList = [];
+  //     for (const i of patientlist) {
+  //       idList.push(i.id);
+  //     }
+  //     idList.sort((a, b) => b - a);
 
-      console.log(`idList: ${idList}`);
+  //     console.log(`idList: ${idList}`);
 
-      for (const i of idList) {
-        const query = await this.report
-          .createQueryBuilder('Report')
-          .where({
-            patient: i,
-          })
-          .orderBy('id', 'ASC')
-          .getOne();
+  //     for (const i of idList) {
+  //       const query = await this.report
+  //         .createQueryBuilder('Report')
+  //         .where({
+  //           patient: i,
+  //         })
+  //         .orderBy('id', 'ASC')
+  //         .getOne();
 
-        let medName = '';
-        for (const i of query.medicine) {
-          const med = await this.medicine
-            .createQueryBuilder('Medicine')
-            .where({
-              id: i,
-            })
-            .orderBy('id', 'DESC')
-            .getOne();
-          if (med.name != 'null') {
-            console.log(med.name, med.name);
-            medName += med.name + ', ';
-          }
-        }
+  //       let medName = '';
+  //       for (const i of query.medicine) {
+  //         const med = await this.medicine
+  //           .createQueryBuilder('Medicine')
+  //           .where({
+  //             id: i,
+  //           })
+  //           .orderBy('id', 'DESC')
+  //           .getOne();
+  //         if (med.name != 'null') {
+  //           console.log(med.name, med.name);
+  //           medName += med.name + ', ';
+  //         }
+  //       }
 
-        let symptomName = '';
-        for (const i of query.symptom) {
-          const symp = await this.symptom
-            .createQueryBuilder('Symptom')
-            .where({
-              id: i,
-            })
-            .orderBy('id', 'DESC')
-            .getOne();
-          if (symp != null && symp.name != 'null') {
-            symptomName += symp.name + ', ';
-          }
-        }
+  //       let symptomName = '';
+  //       for (const i of query.symptom) {
+  //         const symp = await this.symptom
+  //           .createQueryBuilder('Symptom')
+  //           .where({
+  //             id: i,
+  //           })
+  //           .orderBy('id', 'DESC')
+  //           .getOne();
+  //         if (symp != null && symp.name != 'null') {
+  //           symptomName += symp.name + ', ';
+  //         }
+  //       }
 
-        const row = new diaryOutputDto();
-        row.title = query.createdAt;
-        row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
-        row.id = i;
-        row.ismemo = false;
-        list.push(row);
-      }
+  //       const row = new diaryOutputDto();
+  //       row.title = query.createdAt;
+  //       row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
+  //       row.id = i;
+  //       row.ismemo = false;
+  //       list.push(row);
+  //     }
 
-      console.log(list);
-      result.list = list;
-      result.ok = true;
-    } catch (ex) {
-      result.ok = false;
-      result.error = '보고관리 리스트를 받아오는 도중 오류가 발생했습니다.';
-      console.log(ex);
-    }
+  //     console.log(list);
+  //     result.list = list;
+  //     result.ok = true;
+  //   } catch (ex) {
+  //     result.ok = false;
+  //     result.error = '보고관리 리스트를 받아오는 도중 오류가 발생했습니다.';
+  //     console.log(ex);
+  //   }
 
-    return result;
-  }
+  //   return result;
+  // }
 
   async getOneReport(id: number): Promise<OneReportOutputDto> {
     const result = new OneReportOutputDto();

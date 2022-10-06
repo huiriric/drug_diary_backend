@@ -1,0 +1,62 @@
+import { Injectable } from "@nestjs/common";
+import { InjectRepository } from "@nestjs/typeorm";
+import { Repository } from "typeorm";
+import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
+import { DiaryOutputDto } from "./dtos/diary.output.dto";
+import Glucose from "./entities/glucose.entity";
+import Pressure from "./entities/pressure.entity";
+import Weight from "./entities/weight.entity";
+
+@Injectable()
+export class DiaryService {
+  constructor(
+    @InjectRepository(Pressure) private readonly pressure: Repository<Glucose>,
+    @InjectRepository(Glucose) private readonly glucose: Repository<Glucose>,
+    @InjectRepository(Weight) private readonly weight: Repository<Glucose>
+  ) { }
+
+  async postPressure(pressure: pressureDto): Promise<DiaryOutputDto> {
+    const result = new DiaryOutputDto();
+
+    try {
+      const savedPressure = await this.pressure.save(pressure);
+      result.data = pressure.highpressure;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '혈압 정보를 저장하던 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async postGlucose(glucose: glucoseDto): Promise<DiaryOutputDto> {
+    const result = new DiaryOutputDto();
+
+    try {
+      const savedGlucose = await this.glucose.save(glucose);
+      result.data = glucose.glucose;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '혈당 정보를 저장하던 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async postWeight(weight: weightDto): Promise<DiaryOutputDto> {
+    const result = new DiaryOutputDto();
+
+    try {
+      const savedWeight = await this.weight.save(weight);
+      result.data = weight.weight;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '체중 정보를 저장하던 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+}

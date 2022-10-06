@@ -14,6 +14,10 @@ import { MailModule } from './mail/mail.module';
 import MediCare from './report/entities/mediCare.entity';
 import Schedule from './schedule/entities/schedule.entity';
 import { ScheduleModule } from './schedule/schedule.module';
+import Pressure from './diary/entities/pressure.entity';
+import Glucose from './diary/entities/glucose.entity';
+import Weight from './diary/entities/weight.entity';
+import { DiaryModule } from './diary/diary.module';
 
 @Module({
   imports: [
@@ -34,13 +38,17 @@ import { ScheduleModule } from './schedule/schedule.module';
         Symptom,
         Notify,
         MediCare,
-        Schedule
+        Schedule,
+        Pressure,
+        Glucose,
+        Weight
       ],
     }),
     PatientModule,
     ReportModule,
     MailModule,
     ScheduleModule,
+    DiaryModule
   ],
   controllers: [],
   providers: [MailService],

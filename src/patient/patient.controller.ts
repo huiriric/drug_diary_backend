@@ -38,7 +38,7 @@ import {
 import { MedicineDto } from '../report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
-import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
+// import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
 import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
 import {
   delMediDto,
@@ -152,15 +152,15 @@ export class PatientController {
     return this.patientService.findEmail(patientFindEmailDto);
   }
 
-  @Get('report/:email')
-  @ApiOperation({
-    summary: '보고 관리 불러오기',
-    description: '보고 관리 불러오기',
-  })
-  @ApiResponse({ status: 200, description: '보고 관리 불러오기 성공' })
-  reportList(@Param('email') email: string): Promise<diaryListOutputDto> {
-    return this.patientService.reportList(email);
-  }
+  // @Get('report/:email')
+  // @ApiOperation({
+  //   summary: '보고 관리 불러오기',
+  //   description: '보고 관리 불러오기',
+  // })
+  // @ApiResponse({ status: 200, description: '보고 관리 불러오기 성공' })
+  // reportList(@Param('email') email: string): Promise<diaryListOutputDto> {
+  //   return this.patientService.reportList(email);
+  // }
 
   @Get('getOneReport/:id')
   @ApiOperation({
