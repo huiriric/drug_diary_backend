@@ -4,6 +4,9 @@ import { Column, Double, Entity } from "typeorm";
 @Entity()
 export default class Pressure extends CoreEntity {
 
+  @Column({ nullable: true })
+  email: string;
+
   @Column()
   date: Date;
 

@@ -4,6 +4,9 @@ import { Column, Double, Entity } from "typeorm";
 @Entity()
 export default class Weight extends CoreEntity {
 
+  @Column({ nullable: true })
+  email: string;
+
   @Column()
   date: Date;
 

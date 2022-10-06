@@ -2,6 +2,10 @@ import { ApiProperty } from "@nestjs/swagger";
 import { Double } from "typeorm";
 
 export class pressureDto {
+
+  @ApiProperty({ type: String, description: '이메일' })
+  email: string;
+
   @ApiProperty({ type: Date, description: '날짜' })
   date: Date;
 
@@ -21,6 +25,9 @@ export class pressureDto {
 
 export class glucoseDto {
 
+  @ApiProperty({ type: String, description: '이메일' })
+  email: string;
+
   @ApiProperty({ type: Date, description: '날짜' })
   date: Date;
 
@@ -38,6 +45,9 @@ export class glucoseDto {
 }
 
 export class weightDto {
+
+  @ApiProperty({ type: String, description: '이메일' })
+  email: string;
 
   @ApiProperty({ type: Date, description: '날짜' })
   date: Date;
