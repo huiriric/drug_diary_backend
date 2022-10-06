@@ -4,7 +4,6 @@ import { scheduled } from 'rxjs';
 import { MailService } from 'src/mail/mail.service';
 import MediCare from 'src/report/entities/mediCare.entity';
 import Medicine from 'src/report/entities/medicine.entity';
-import Memo from 'src/report/entities/memo.entity';
 import Report from 'src/report/entities/report.entity';
 import Symptom from 'src/report/entities/symptom.entity';
 import Schedule from 'src/schedule/entities/schedule.entity';
@@ -17,7 +16,6 @@ import { PatientService } from './patient.service';
     TypeOrmModule.forFeature([
       Patient,
       PatientInfo,
-      Memo,
       Report,
       Notify,
       Medicine,
@@ -29,4 +27,4 @@ import { PatientService } from './patient.service';
   controllers: [PatientController],
   providers: [PatientService, MailService],
 })
-export class PatientModule {}
+export class PatientModule { }

@@ -11,7 +11,6 @@ import Symptom from './report/entities/symptom.entity';
 import { ReportModule } from './report/report.module';
 import { MailService } from './mail/mail.service';
 import { MailModule } from './mail/mail.module';
-import Memo from './report/entities/memo.entity';
 import MediCare from './report/entities/mediCare.entity';
 import Schedule from './schedule/entities/schedule.entity';
 import { ScheduleModule } from './schedule/schedule.module';
@@ -33,7 +32,6 @@ import { ScheduleModule } from './schedule/schedule.module';
         Report,
         Medicine,
         Symptom,
-        Memo,
         Notify,
         MediCare,
         Schedule
@@ -47,4 +45,4 @@ import { ScheduleModule } from './schedule/schedule.module';
   controllers: [],
   providers: [MailService],
 })
-export class AppModule {}
+export class AppModule { }

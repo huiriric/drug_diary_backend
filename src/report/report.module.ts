@@ -6,7 +6,6 @@ import Symptom from './entities/symptom.entity';
 import { ReportController } from './report.controller';
 import { ReportService } from './report.service';
 import Patient from 'src/patient/entities/patient.entity';
-import Memo from './entities/memo.entity';
 import MediCare from './entities/mediCare.entity';
 
 @Module({
@@ -16,11 +15,10 @@ import MediCare from './entities/mediCare.entity';
       Medicine,
       Symptom,
       Patient,
-      Memo,
       MediCare,
     ]),
   ],
   controllers: [ReportController],
   providers: [ReportService],
 })
-export class ReportModule {}
+export class ReportModule { }
