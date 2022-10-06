@@ -20,8 +20,6 @@ import {
   PatientLoginOutputDto,
 } from './dtos/patient.output.dto';
 import { MailService } from 'src/mail/mail.service';
-import Memo from 'src/report/entities/memo.entity';
-import { MemoDto } from 'src/report/dtos/memo.dto';
 import {
   diaryListOutputDto,
   diaryOutputDto,
@@ -32,7 +30,6 @@ import Symptom from 'src/report/entities/symptom.entity';
 import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
 import { MedicineDto } from 'src/report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
-import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
 import {
   delMediDto,
   getMediDto,
@@ -48,8 +45,6 @@ export class PatientService {
     @InjectRepository(Patient) private readonly patients: Repository<Patient>,
     @InjectRepository(PatientInfo)
     private readonly patientInfo: Repository<PatientInfo>,
-    @InjectRepository(Memo)
-    private readonly memo: Repository<Memo>,
     @InjectRepository(Report)
     private readonly report: Repository<Report>,
     @InjectRepository(Notify)
@@ -63,7 +58,7 @@ export class PatientService {
     @InjectRepository(Schedule) private readonly schedule: Repository<Schedule>,
 
     private mailService: MailService,
-  ) {}
+  ) { }
 
   async addPatient(patient: PatientDto): Promise<PatientAddOutputDto> {
     const result = new PatientAddOutputDto();
@@ -265,63 +260,6 @@ export class PatientService {
     return result;
   }
 
-  async saveMemo(memoData: MemoDto): Promise<CoreOutput> {
-    const result = new CoreOutput();
-
-    try {
-      console.log(memoData);
-      await this.memo.save(memoData);
-      result.ok = true;
-    } catch (ex) {
-      console.log(ex);
-      result.ok = false;
-      result.error = '메모 작성중 오류가 발생했습니다.';
-    }
-
-    return result;
-  }
-
-  async recordList(email: string): Promise<diaryListOutputDto> {
-    const result = new diaryListOutputDto();
-    const list = new Array<diaryOutputDto>();
-    console.log(email);
-    try {
-      const query = await this.memo
-        .createQueryBuilder('Memo')
-        .where({
-          email: email,
-        })
-        .orderBy('id', 'DESC')
-        .orderBy('date', 'DESC')
-        .getMany();
-      for (const i of query) {
-        const row = new diaryOutputDto();
-        row.title = i.date;
-        console.log(i.date);
-        row.content = `${!i.disease ? '' : '질병: ' + i.disease + ', '}${
-          !i.symptom ? '' : '증상: ' + i.symptom + ', '
-        }${!i.hospital ? '' : '병원: ' + i.hospital + ', '}${
-          !i.taking ? '' : '복용약: ' + i.taking + ', '
-        }${i.cycle == 0 || !i.cycle ? '' : '주기: ' + i.cycle}${
-          i.cycle == 0 || !i.cycle ? '' : i.unit + ' '
-        }${!i.memo ? '' : '메모: ' + i.memo}`;
-        row.id = i.id;
-        row.ismemo = true;
-        console.log(row);
-        list.push(row);
-      }
-      console.log(list);
-      result.list = list;
-      result.ok = true;
-    } catch (ex) {
-      result.ok = false;
-      result.error = '기록관리 리스트를 받아오는 도중 오류가 발생했습니다.';
-      console.log(ex);
-    }
-
-    return result;
-  }
-
   async reportList(email: string): Promise<diaryListOutputDto> {
     const result = new diaryListOutputDto();
     const list = new Array<diaryOutputDto>();
@@ -397,139 +335,6 @@ export class PatientService {
       result.ok = false;
       result.error = '보고관리 리스트를 받아오는 도중 오류가 발생했습니다.';
       console.log(ex);
-    }
-
-    return result;
-  }
-
-  async diaryList(email: string): Promise<diaryListOutputDto> {
-    const result = new diaryListOutputDto();
-    const list = new Array<diaryOutputDto>();
-
-    try {
-      //record
-      const record = await this.memo
-        .createQueryBuilder('Memo')
-        .where({
-          email: email,
-        })
-        .orderBy('id', 'DESC')
-        .orderBy('date', 'DESC')
-        .getMany();
-      for (const i of record) {
-        const row = new diaryOutputDto();
-        row.title = i.date;
-        console.log(i.date);
-        row.content = `${!i.disease ? '' : '질병: ' + i.disease + ', '}${
-          !i.symptom ? '' : '증상: ' + i.symptom + ', '
-        }${!i.hospital ? '' : '병원: ' + i.hospital + ', '}${
-          !i.taking ? '' : '복용약: ' + i.taking + ', '
-        }${i.cycle == 0 || !i.cycle ? '' : '주기: ' + i.cycle}${
-          i.cycle == 0 || !i.cycle ? '' : i.unit + ' '
-        }${!i.memo ? '' : '메모: ' + i.memo}`;
-
-        row.id = i.id;
-        row.ismemo = true;
-        // console.log(row);
-        list.push(row);
-      }
-
-      //report
-
-      const patientlist = await this.patients
-        .createQueryBuilder('Patient')
-        .where({
-          email: email,
-        })
-        .getMany();
-
-      // console.log(patientlist);
-
-      const idList = [];
-      for (const i of patientlist) {
-        idList.push(i.id);
-      }
-      idList.sort((a, b) => b - a);
-
-      // console.log(`idList: ${idList}`);
-
-      for (const i of idList) {
-        const query = await this.report
-          .createQueryBuilder('Report')
-          .where({
-            patient: i,
-          })
-          .orderBy('id', 'ASC')
-          .getOne();
-
-        let medName = '';
-        for (const i of query.medicine) {
-          const med = await this.medicine
-            .createQueryBuilder('Medicine')
-            .where({
-              id: i,
-            })
-            .orderBy('id', 'DESC')
-            .getOne();
-          if (med.name != 'null') {
-            console.log(med.name, med.name);
-            medName += med.name + ', ';
-          }
-        }
-
-        let symptomName = '';
-        for (const i of query.symptom) {
-          const symp = await this.symptom
-            .createQueryBuilder('Symptom')
-            .where({
-              id: i,
-            })
-            .orderBy('id', 'DESC')
-            .getOne();
-          if (symp != null && symp.name != 'null') {
-            symptomName += symp.name + ', ';
-          }
-        }
-
-        const row = new diaryOutputDto();
-        row.title = query.createdAt;
-        row.content = `부작용 보고\n의약품: ${medName}부작용: ${symptomName}`;
-        row.id = i;
-        row.ismemo = false;
-        list.push(row);
-      }
-
-      list.sort((a, b) => {
-        return b.title.getTime() - a.title.getTime();
-      });
-
-      // console.log(list);
-
-      result.ok = true;
-      result.list = list;
-    } catch (ex) {
-      console.log(ex);
-      result.error = '전체 diary data를 가져오는 도중 오류가 발생했습니다.';
-      result.ok = false;
-    }
-
-    return result;
-  }
-
-  async getOneMemo(id: number): Promise<MemoOutputDto> {
-    const result = new MemoOutputDto();
-
-    try {
-      const memo = await this.memo.findOne({
-        id: id,
-      });
-
-      result.memo = memo;
-      result.ok = true;
-    } catch (ex) {
-      console.log(ex);
-      result.error = '메모 정보를 가져오는 도중 오류가 발생했습니다.';
-      result.ok = false;
     }
 
     return result;
@@ -689,9 +494,6 @@ export class PatientService {
       // 
       await this.mediCare.delete({
         email: email
-      });
-      await this.memo.delete({
-        email: email,
       });
       await this.patients.delete({
         email: email,

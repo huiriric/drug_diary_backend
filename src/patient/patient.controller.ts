@@ -38,10 +38,8 @@ import {
 import { MedicineDto } from '../report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
-import { MemoDto } from 'src/report/dtos/memo.dto';
 import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
 import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
-import { MemoOutputDto } from 'src/report/dtos/memo.output.dto';
 import {
   delMediDto,
   getMediDto,
@@ -51,7 +49,7 @@ import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
 
 @Controller('patient')
 export class PatientController {
-  constructor(private readonly patientService: PatientService) {}
+  constructor(private readonly patientService: PatientService) { }
 
   @Post()
   @ApiResponse({
@@ -154,31 +152,6 @@ export class PatientController {
     return this.patientService.findEmail(patientFindEmailDto);
   }
 
-  @Post('record')
-  @ApiOperation({
-    summary: '기록 관리',
-    description: '기록 관리',
-  })
-  @ApiResponse({
-    status: 201,
-    description: '기록 저장',
-    type: CoreOutput,
-  })
-  @ApiBody({ type: MemoDto })
-  async saveMemo(@Body() memoDto: MemoDto): Promise<CoreOutput> {
-    return this.patientService.saveMemo(memoDto);
-  }
-
-  @Get('record/:email')
-  @ApiOperation({
-    summary: '기록 관리 불러오기',
-    description: '기록 관리 불러오기',
-  })
-  @ApiResponse({ status: 200, description: '기록 관리 불러오기 성공' })
-  recordList(@Param('email') email: string): Promise<diaryListOutputDto> {
-    return this.patientService.recordList(email);
-  }
-
   @Get('report/:email')
   @ApiOperation({
     summary: '보고 관리 불러오기',
@@ -189,16 +162,6 @@ export class PatientController {
     return this.patientService.reportList(email);
   }
 
-  @Get('allDiary/:email')
-  @ApiOperation({
-    summary: 'diary 전체 불러오기',
-    description: 'diary 전체 불러오기',
-  })
-  @ApiResponse({ status: 200, description: 'diary 전체 불러오기 성공' })
-  diaryList(@Param('email') email: string): Promise<diaryListOutputDto> {
-    return this.patientService.diaryList(email);
-  }
-
   @Get('getOneReport/:id')
   @ApiOperation({
     summary: '특정 리포트 정보 불러오기',
@@ -207,16 +170,6 @@ export class PatientController {
   @ApiResponse({ status: 200, description: '특정 리포트 정보 불러오기 성공' })
   getOneReport(@Param('id') id: number): Promise<OneReportOutputDto> {
     return this.patientService.getOneReport(id);
-  }
-
-  @Get('getOneMemo/:id')
-  @ApiOperation({
-    summary: '특정 리포트 정보 불러오기',
-    description: '특정 리포트 정보 불러오기',
-  })
-  @ApiResponse({ status: 200, description: '특정 리포트 정보 불러오기 성공' })
-  getOneMemo(@Param('id') id: number): Promise<MemoOutputDto> {
-    return this.patientService.getOneMemo(id);
   }
 
   @Get('notify')
@@ -271,13 +224,13 @@ export class PatientController {
   }
 
   @Post('withdraw')
-  @ApiOperation({ summary: '회원 탈퇴'})
+  @ApiOperation({ summary: '회원 탈퇴' })
   @ApiResponse({
-    status:201,
+    status: 201,
     description: '회원정보 삭제 완료',
     type: CoreOutput,
   })
-  @ApiBody({ type: withdrawDto})
+  @ApiBody({ type: withdrawDto })
   async withdraw(@Body() withdraw: withdrawDto): Promise<CoreOutput> {
     return this.patientService.withdraw(withdraw);
   }
