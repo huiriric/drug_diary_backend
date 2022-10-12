@@ -1,8 +1,8 @@
-import { Body, Controller, Post } from "@nestjs/common";
-import { ApiBody, ApiResponse } from "@nestjs/swagger";
+import { Body, Controller, Get, Param, Post } from "@nestjs/common";
+import { ApiBody, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { DiaryService } from "./diary.service";
 import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto } from "./dtos/diary.output.dto";
+import { DiaryOutputDto, glucoseOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
 
 @Controller('diary')
 export class DiaryController {
@@ -40,6 +40,55 @@ export class DiaryController {
   async postWeight(@Body() weight: weightDto): Promise<DiaryOutputDto> {
     return this.diaryService.postWeight(weight);
   }
+
+  @Get('getPressure/:email')
+  @ApiOperation({
+    summary: '해당 이메일의 혈압 기록 조회',
+    description: '해당 이메일의 혈압 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '혈압 기록 조회 성공',
+    type: pressureOutputDto
+  })
+  getPressure(
+    @Param('email') email: string,
+  ): Promise<pressureOutputDto> {
+    return this.diaryService.getPressure(email);
+  }
+
+  @Get('getGlucose/:email')
+  @ApiOperation({
+    summary: '해당 이메일의 혈당 기록 조회',
+    description: '해당 이메일의 혈당 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '혈당 기록 조회 성공',
+    type: glucoseOutputDto
+  })
+  getGlucose(
+    @Param('email') email: string,
+  ): Promise<glucoseOutputDto> {
+    return this.diaryService.getGlucose(email);
+  }
+
+  @Get('getWeight/:email')
+  @ApiOperation({
+    summary: '해당 이메일의 체중 기록 조회',
+    description: '해당 이메일의 체중 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '채중 기록 조회 성공',
+    type: pressureOutputDto
+  })
+  getWeight(
+    @Param('email') email: string,
+  ): Promise<weightOutputDto> {
+    return this.diaryService.getWeight(email);
+  }
+
 
 
 }

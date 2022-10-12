@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { CoreOutput } from "src/common/dtos/output.dto";
+import { glucoseDto, pressureDto, weightDto } from "./diary.dto";
 
 
 export class DiaryOutputDto extends CoreOutput {
@@ -7,4 +8,19 @@ export class DiaryOutputDto extends CoreOutput {
   @ApiProperty({ type: Number, description: 'post된 데이터' })
   data: number;
 
+}
+
+export class pressureOutputDto extends CoreOutput {
+  @ApiProperty({ type: [pressureDto], description: '혈압 기록' })
+  data: pressureDto[];
+}
+
+export class glucoseOutputDto extends CoreOutput {
+  @ApiProperty({ type: [glucoseDto], description: '혈당 기록' })
+  data: glucoseDto[];
+}
+
+export class weightOutputDto extends CoreOutput {
+  @ApiProperty({ type: [weightDto], description: '체중 기록' })
+  data: weightDto[];
 }

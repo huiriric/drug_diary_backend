@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { Repository } from "typeorm";
+import { getManager, Repository } from "typeorm";
 import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto } from "./dtos/diary.output.dto";
+import { DiaryOutputDto, glucoseOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
 import Glucose from "./entities/glucose.entity";
 import Pressure from "./entities/pressure.entity";
 import Weight from "./entities/weight.entity";
@@ -59,6 +59,70 @@ export class DiaryService {
       console.log(ex);
       result.ok = false;
       result.error = '체중 정보를 저장하던 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getPressure(email: string): Promise<pressureOutputDto> {
+    const result = new pressureOutputDto();
+    const entityManager = getManager();
+
+    try {
+      result.data = await entityManager.query(
+        `select * from public.pressure
+        where email = '`+ email + `'
+        order by date, hour, minute
+        limit 3`
+      )
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '혈압 기록을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getGlucose(email: string): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        order by date, hour, minute
+        limit 3`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 기록을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getWeight(email: string): Promise<weightOutputDto> {
+    const result = new weightOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `select * from public.weight
+        where email = '`+ email + `'
+        order by date, hour, minute
+        limit 3`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '체중 기록을 가져오는 도중 오류가 발생했습니다.'
     }
     return result;
   }
