@@ -71,8 +71,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.pressure
         where email = '`+ email + `'
-        order by date desc, hour desc, minute desc
-        limit 3`
+        order by date desc, hour desc, minute desc`
       )
       if (result.data != null || result.data.length > 0) {
         result.ok = true;
@@ -92,8 +91,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        order by date desc, hour desc, minute desc
-        limit 3`
+        order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
         result.ok = true;
@@ -113,8 +111,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.weight
         where email = '`+ email + `'
-        order by date desc, hour desc, minute desc
-        limit 3`
+        order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
         result.ok = true;
