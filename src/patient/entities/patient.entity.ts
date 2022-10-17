@@ -64,6 +64,28 @@ export class PatientInfo extends CoreEntity {
 
   @Column({ nullable: true })
   phone: string;
+
+  @Column({ nullable: true })
+  birthYear: number;
+
+  @Column({ nullable: true })
+  birthMonth: number;
+
+  @Column({ nullable: true })
+  birthDay: number;
+
+  @Column({ nullable: true })
+  height: number;
+
+  @Column({ nullable: true })
+  weight: number;
+
+  @Column({ nullable: true })
+  highpress: boolean;
+
+  @Column({ nullable: true })
+  diabetes: boolean;
+
 }
 
 @Entity()
