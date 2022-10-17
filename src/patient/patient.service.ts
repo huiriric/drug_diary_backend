@@ -7,6 +7,7 @@ import {
   PatientDto,
   PatientFindEmailDto,
   PatientFindPassDto,
+  PatientInputDto,
   PatientLoginDto,
   PatientSignUpDto,
   withdrawDto,
@@ -17,6 +18,7 @@ import {
   NotifyListOutputDto,
   PatientAddOutputDto,
   PatientFindEmailOutputDto,
+  PatientInputOutputDto,
   PatientLoginOutputDto,
 } from './dtos/patient.output.dto';
 import { MailService } from 'src/mail/mail.service';
@@ -147,6 +149,35 @@ export class PatientService {
       console.log(ex);
       result.ok = false;
       result.error = 'sign up 하는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async patientInput(inputData: PatientInputDto): Promise<PatientInputOutputDto> {
+    const result = new PatientInputOutputDto();
+
+    try {
+      const exist = await this.patientInfo.findOne({
+        email: inputData.email
+      });
+      if (exist) {
+        exist.birthYear = inputData.birthYear
+        exist.birthMonth = inputData.birthMonth
+        exist.birthDay = inputData.birthDay
+        exist.height = inputData.height
+        exist.weight = inputData.weight
+        exist.highpress = inputData.highpress
+        exist.diabetes = inputData.diabetes
+      }
+      await this.patientInfo.save(exist);
+      result.ok = true;
+      result.patientInputList = exist;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '기본 정보를 저장하던 도중 오류가 발생했습니다.'
     }
 
     return result;

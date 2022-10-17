@@ -13,6 +13,7 @@ import {
   PatientDto,
   PatientFindEmailDto,
   PatientFindPassDto,
+  PatientInputDto,
   PatientLoginDto,
   PatientSignUpDto,
   withdrawDto,
@@ -32,6 +33,7 @@ import {
   NotifyListOutputDto,
   PatientAddOutputDto,
   PatientFindEmailOutputDto,
+  PatientInputOutputDto,
   PatientListOutputDto,
   PatientOutputDto,
 } from './dtos/patient.output.dto';
@@ -105,7 +107,20 @@ export class PatientController {
   async signUp(
     @Body() patientSignUpDto: PatientSignUpDto,
   ): Promise<CoreOutput> {
-    return this.patientService.signUp(patientSignUpDto);
+    return this.
+      patientService.signUp(patientSignUpDto);
+  }
+
+  @Post('input')
+  @ApiOperation({
+    summary: '환자 기본정보 입력',
+    description: '기본 정보 입력'
+  })
+  @ApiResponse({ status: 201, description: '기본 정보 입력 완료', type: PatientInputOutputDto })
+  async input(
+    @Body() patientInputDto: PatientInputDto,
+  ): Promise<PatientInputOutputDto> {
+    return this.patientService.patientInput(patientInputDto);
   }
 
   @Post('findPass')

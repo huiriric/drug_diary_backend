@@ -55,6 +55,32 @@ export class PatientSignUpDto {
   phone: string;
 }
 
+export class PatientInputDto {
+  @ApiProperty({ type: String, description: '이메일' })
+  email: string;
+
+  @ApiProperty({ type: Number, description: '생년' })
+  birthYear: number;
+
+  @ApiProperty({ type: Number, description: '생월' })
+  birthMonth: number;
+
+  @ApiProperty({ type: Number, description: '생일' })
+  birthDay: number;
+
+  @ApiProperty({ type: Number, description: '키' })
+  height: number;
+
+  @ApiProperty({ type: Number, description: '몸무게' })
+  weight: number;
+
+  @ApiProperty({ type: Boolean, description: '고혈압 유무' })
+  highpress: boolean;
+
+  @ApiProperty({ type: Boolean, description: '당뇨 유무' })
+  diabetes: boolean;
+}
+
 export class PatientLoginDto {
   @ApiProperty({ type: String, description: '환자(리포터) 메일' })
   email: string;
@@ -102,6 +128,6 @@ export class NotifyDto {
 }
 
 export class withdrawDto {
-  @ApiProperty({ type: String, description: '이메일'})
+  @ApiProperty({ type: String, description: '이메일' })
   email: string;
 }
