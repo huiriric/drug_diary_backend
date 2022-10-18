@@ -172,7 +172,7 @@ export class PatientService {
       }
       await this.patientInfo.save(exist);
       result.ok = true;
-      result.patientInputList = exist;
+      result.patientInfo = exist;
 
     } catch (ex) {
       console.log(ex);

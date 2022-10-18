@@ -37,7 +37,7 @@ export class PatientLoginOutputDto extends CoreOutput {
 
 export class PatientInputOutputDto extends CoreOutput {
   @ApiProperty({ type: PatientInfo, description: '환자 기본 정보 입력' })
-  patientInputList: PatientInputDto;
+  patientInfo: PatientInputDto;
 }
 
 export class PatientFindEmailOutputDto extends CoreOutput {
