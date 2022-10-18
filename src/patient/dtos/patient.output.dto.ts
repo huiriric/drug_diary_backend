@@ -30,6 +30,11 @@ export class PatientListOutputDto extends CoreOutput {
   patientList: Array<PatientDto>;
 }
 
+export class patientSignupOutputDto extends CoreOutput {
+  @ApiProperty({ type: PatientInfo, description: '환자 가입 정보' })
+  patientInfo: PatientInfo;
+}
+
 export class PatientLoginOutputDto extends CoreOutput {
   @ApiProperty({ type: PatientInfo, description: '환자 정보' })
   patientInfo: PatientInfo;

@@ -20,6 +20,7 @@ import {
   PatientFindEmailOutputDto,
   PatientInputOutputDto,
   PatientLoginOutputDto,
+  patientSignupOutputDto,
 } from './dtos/patient.output.dto';
 import { MailService } from 'src/mail/mail.service';
 // import {
@@ -40,6 +41,7 @@ import {
 import MediCare from 'src/report/entities/mediCare.entity';
 import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
 import Schedule from 'src/schedule/entities/schedule.entity';
+import { sign } from 'crypto';
 
 @Injectable()
 export class PatientService {
@@ -131,8 +133,8 @@ export class PatientService {
     return result;
   }
 
-  async signUp(signUpData: PatientSignUpDto): Promise<CoreOutput> {
-    const result = new CoreOutput();
+  async signUp(signUpData: PatientSignUpDto): Promise<patientSignupOutputDto> {
+    const result = new patientSignupOutputDto();
 
     try {
       const exist = await this.patientInfo.findOne({
@@ -144,6 +146,9 @@ export class PatientService {
       } else {
         await this.patientInfo.save(signUpData);
         result.ok = true;
+        result.patientInfo = await this.patientInfo.findOne({
+          email: signUpData.email,
+        });
       }
     } catch (ex) {
       console.log(ex);
