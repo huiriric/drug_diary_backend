@@ -74,10 +74,10 @@ export class PatientInfo extends CoreEntity {
   @Column({ nullable: true })
   birthDay: number;
 
-  @Column({ nullable: true })
+  @Column({ nullable: true, type: 'numeric' })
   height: number;
 
-  @Column({ nullable: true })
+  @Column({ nullable: true, type: 'numeric' })
   weight: number;
 
   @Column({ nullable: true })

@@ -69,10 +69,10 @@ export class PatientInputDto {
   @ApiProperty({ type: Number, description: '생일' })
   birthDay: number;
 
-  @ApiProperty({ type: Double, description: '키' })
+  @ApiProperty({ type: Number, description: '키' })
   height: number;
 
-  @ApiProperty({ type: Double, description: '몸무게' })
+  @ApiProperty({ type: Number, description: '몸무게' })
   weight: number;
 
   @ApiProperty({ type: Boolean, description: '고혈압 유무' })
