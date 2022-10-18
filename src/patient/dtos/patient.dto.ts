@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { CoreDto } from 'src/common/dtos/core.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
+import { Double } from 'typeorm';
 // import { Exclude } from 'class-transformer';
 
 export class PatientDto {
@@ -68,10 +69,10 @@ export class PatientInputDto {
   @ApiProperty({ type: Number, description: '생일' })
   birthDay: number;
 
-  @ApiProperty({ type: Number, description: '키' })
+  @ApiProperty({ type: Double, description: '키' })
   height: number;
 
-  @ApiProperty({ type: Number, description: '몸무게' })
+  @ApiProperty({ type: Double, description: '몸무게' })
   weight: number;
 
   @ApiProperty({ type: Boolean, description: '고혈압 유무' })
