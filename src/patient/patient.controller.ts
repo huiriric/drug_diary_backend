@@ -36,6 +36,7 @@ import {
   PatientInputOutputDto,
   PatientListOutputDto,
   PatientOutputDto,
+  patientSignupOutputDto,
 } from './dtos/patient.output.dto';
 import { MedicineDto } from '../report/dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
@@ -102,11 +103,11 @@ export class PatientController {
     summary: '환자 가입',
     description: '이름, 이메일, 패스워드, 전화번호로 가입',
   })
-  @ApiResponse({ status: 201, description: '가입 성공', type: CoreOutput })
+  @ApiResponse({ status: 201, description: '가입 성공', type: patientSignupOutputDto })
   @ApiBody({ type: PatientSignUpDto })
   async signUp(
     @Body() patientSignUpDto: PatientSignUpDto,
-  ): Promise<CoreOutput> {
+  ): Promise<patientSignupOutputDto> {
     return this.
       patientService.signUp(patientSignUpDto);
   }
