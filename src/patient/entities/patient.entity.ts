@@ -22,10 +22,10 @@ export default class Patient extends CoreEntity {
   @Column({ nullable: true })
   gender: string;
 
-  @Column({ nullable: true })
+  @Column({ nullable: true, type: 'numeric' })
   height: number;
 
-  @Column({ nullable: true })
+  @Column({ nullable: true, type: 'numeric' })
   weight: number;
 
   @Column({ nullable: true })
