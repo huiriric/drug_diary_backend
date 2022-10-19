@@ -113,6 +113,69 @@ export class DiaryService {
     return result;
   }
 
+  async getEmptyGlucose(email: string): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        and (glucose_value = '공복' or glucose_value = '아침 식전' or glucose_value = '점심 식전' or glucose_value = '저녁 식전')
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 기록을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getFullGlucose(email: string): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        and (glucose_value = '아침 식후' or glucose_value = '점심 식후' or glucose_value = '저녁 식후')
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 기록을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getEtcGlucose(email: string): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        and (glucose_value = '운동 전' or glucose_value = '운동 후' or glucose_value = '새벽' or glucose_value = '자기전')
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 기록을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
   async getWeight(email: string): Promise<weightOutputDto> {
     const result = new weightOutputDto();
     const entityManager = getManager();

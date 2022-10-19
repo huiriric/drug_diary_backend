@@ -73,6 +73,54 @@ export class DiaryController {
     return this.diaryService.getGlucose(email);
   }
 
+  @Get('getEmptyGlucose/:email')
+  @ApiOperation({
+    summary: '해당 이메일의 공복 혈당 기록 조회',
+    description: '해당 이메일의 공복 혈당 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '공복 혈당 기록 조회 성공',
+    type: glucoseOutputDto
+  })
+  getEmptyGlucose(
+    @Param('email') email: string,
+  ): Promise<glucoseOutputDto> {
+    return this.diaryService.getEmptyGlucose(email);
+  }
+
+  @Get('getFullGlucose/:email')
+  @ApiOperation({
+    summary: '해당 이메일의 식후 혈당 기록 조회',
+    description: '해당 이메일의 식후 혈당 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '식후 혈당 기록 조회 성공',
+    type: glucoseOutputDto
+  })
+  getFullGlucose(
+    @Param('email') email: string,
+  ): Promise<glucoseOutputDto> {
+    return this.diaryService.getFullGlucose(email);
+  }
+
+  @Get('getEtcGlucose/:email')
+  @ApiOperation({
+    summary: '해당 이메일의 Etc 혈당 기록 조회',
+    description: '해당 이메일의 Etc 혈당 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Etc 혈당 기록 조회 성공',
+    type: glucoseOutputDto
+  })
+  getEtcGlucose(
+    @Param('email') email: string,
+  ): Promise<glucoseOutputDto> {
+    return this.diaryService.getEtcGlucose(email);
+  }
+
   @Get('getWeight/:email')
   @ApiOperation({
     summary: '해당 이메일의 체중 기록 조회',
