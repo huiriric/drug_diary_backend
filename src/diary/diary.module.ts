@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
+import { PatientInfo } from "src/patient/entities/patient.entity";
 import { DiaryController } from "./diary.controller";
 import { DiaryService } from "./diary.service";
 import Glucose from "./entities/glucose.entity";
@@ -12,7 +13,8 @@ import Weight from "./entities/weight.entity";
     TypeOrmModule.forFeature([
       Pressure,
       Glucose,
-      Weight
+      Weight,
+      PatientInfo
     ])
   ],
   controllers: [DiaryController],

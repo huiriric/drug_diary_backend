@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
+import { PatientInfo } from "src/patient/entities/patient.entity";
 import { getManager, Repository } from "typeorm";
 import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
 import { DiaryOutputDto, glucoseOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
@@ -10,9 +11,10 @@ import Weight from "./entities/weight.entity";
 @Injectable()
 export class DiaryService {
   constructor(
-    @InjectRepository(Pressure) private readonly pressure: Repository<Glucose>,
+    @InjectRepository(Pressure) private readonly pressure: Repository<Pressure>,
     @InjectRepository(Glucose) private readonly glucose: Repository<Glucose>,
-    @InjectRepository(Weight) private readonly weight: Repository<Glucose>
+    @InjectRepository(Weight) private readonly weight: Repository<Weight>,
+    @InjectRepository(PatientInfo) private readonly patientInfo: Repository<PatientInfo>,
   ) { }
 
   async postPressure(pressure: pressureDto): Promise<DiaryOutputDto> {
@@ -52,6 +54,13 @@ export class DiaryService {
 
     try {
       const savedWeight = await this.weight.save(weight);
+      const info = await this.patientInfo.findOne({
+        email: weight.email
+      });
+      //patient info에도 가장 최근 몸무게로 업데이트
+      info.weight = weight.weight;
+      const saveTOInfo = await this.patientInfo.save(info);
+
       result.data = weight.weight;
       result.ok = true;
       console.log(weight.weight);
