@@ -40,6 +40,9 @@ export class PatientDto {
 
   @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)' })
   report: number;
+
+  @ApiProperty({ type: String, description: 'Firebase Token' })
+  token: string;
 }
 
 export class PatientSignUpDto {
@@ -54,6 +57,9 @@ export class PatientSignUpDto {
 
   @ApiProperty({ type: String, description: '전화번호' })
   phone: string;
+
+  @ApiProperty({ type: String, description: 'Firebase Token' })
+  token: string;
 }
 
 export class PatientInputDto {
@@ -88,6 +94,9 @@ export class PatientLoginDto {
 
   @ApiProperty({ type: String, description: '비밀번호' })
   password: string;
+
+  @ApiProperty({ type: String, description: 'Firebase Token' })
+  token: string;
 }
 
 export class PatientFindPassDto {
