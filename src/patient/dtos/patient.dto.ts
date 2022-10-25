@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { CoreDto } from 'src/common/dtos/core.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 import { Double } from 'typeorm';
+import { PatientInfo } from '../entities/patient.entity';
 // import { Exclude } from 'class-transformer';
 
 export class PatientDto {
@@ -140,4 +141,8 @@ export class NotifyDto {
 export class withdrawDto {
   @ApiProperty({ type: String, description: '이메일' })
   email: string;
+}
+
+export class patientEntityDto extends PatientInfo {
+
 }

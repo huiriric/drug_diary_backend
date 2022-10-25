@@ -13,7 +13,6 @@ import { MailService } from './mail/mail.service';
 import { MailModule } from './mail/mail.module';
 import MediCare from './report/entities/mediCare.entity';
 import Schedule from './schedule/entities/schedule.entity';
-import { ScheduleModule } from './schedule/schedule.module';
 import Pressure from './diary/entities/pressure.entity';
 import Glucose from './diary/entities/glucose.entity';
 import Weight from './diary/entities/weight.entity';
@@ -47,10 +46,8 @@ import { DiaryModule } from './diary/diary.module';
     PatientModule,
     ReportModule,
     MailModule,
-    ScheduleModule,
-    DiaryModule
+    DiaryModule,
   ],
-  controllers: [],
   providers: [MailService],
 })
 export class AppModule { }
