@@ -117,7 +117,7 @@ export class PatientService {
       console.log(result.error);
     } else {
       const password = await this.patientInfo.findOne({
-        where: [{ email: patientData.email, password: patientData.password, token: patientData.token }],
+        where: [{ email: patientData.email, password: patientData.password }],
       });
       if (!password) {
         result.ok = false;
@@ -127,6 +127,8 @@ export class PatientService {
         result.patientInfo = password;
         result.ok = true;
         result.error = '로그인 되었습니다.';
+        password.token = patientData.token;
+        await this.patientInfo.save(password);
         console.log(result.error);
       }
     }
