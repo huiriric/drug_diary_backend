@@ -117,7 +117,7 @@ export class PatientService {
       console.log(result.error);
     } else {
       const password = await this.patientInfo.findOne({
-        where: [{ email: patientData.email, password: patientData.password }],
+        where: [{ email: patientData.email, password: patientData.password, token: patientData.token }],
       });
       if (!password) {
         result.ok = false;
