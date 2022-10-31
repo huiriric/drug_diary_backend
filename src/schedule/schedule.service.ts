@@ -41,44 +41,6 @@ export class ScheduleService {
     return result;
   }
 
-  async sendFirebaseMessages(scheduleDto: ScheduleDto): Promise<CoreOutput> {
-    const result = new CoreOutput();
-    const schedule = require('node-schedule')
-    var patientInfo = await this.patientInfo.findOne({
-      email: scheduleDto.email
-    });
-    try {
-
-      const token = patientInfo.token;
-      for (var i = 0; i < scheduleDto.number; i++) {
-        const title = '복약 알림';
-        const body = scheduleDto.drug;
-
-        if (scheduleDto.alarm[i]) {
-          const date = new Date(parseInt(scheduleDto.startday.toString().split('-')[0]), parseInt(schedule.startday.toString().split('-')[1]), parseInt(schedule.startday.toString().split('-')[2]), schedule.hours[i], schedule.minutes[i], 0);
-          const send = schedule.scheduleJob(date, async function () {
-            const payload = {
-              notification: {
-                title,
-                body
-              }
-            };
-            Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
-          })
-        }
-      };
-
-      result.ok = true;
-      result.error = 'Firebase 알림 추가'
-    } catch (ex) {
-      console.log(ex);
-      result.error = ex;
-      result.ok = false;
-    }
-
-    return result;
-  }
-
   async getSchedule(getSchedule: getScheduleDto): Promise<getScheduleOutputDto> {
     const result = new getScheduleOutputDto();
     try {

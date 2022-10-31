@@ -7,16 +7,16 @@ import { ScheduleService } from "./schedule.service";
 
 @Controller('schedule')
 export class ScheduleController {
-  constructor(private readonly scheduleService: ScheduleService) {}
+  constructor(private readonly scheduleService: ScheduleService) { }
 
   @Post('postSchedule')
-  @ApiBody({type: ScheduleDto})
+  @ApiBody({ type: ScheduleDto })
   @ApiResponse({
     status: 200,
     description: '스케쥴 입력 성공',
     type: ScheduleDto
   })
-  async postSchedule(@Body() schedule: ScheduleDto):Promise<ScheduleOutputDto> {
+  async postSchedule(@Body() schedule: ScheduleDto): Promise<ScheduleOutputDto> {
     return this.scheduleService.postSchedule(schedule);
   }
 
