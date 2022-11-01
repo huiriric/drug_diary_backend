@@ -23,7 +23,6 @@ export async function sendRecur(title: string) {
 
   const startday = new Date(year, month, day)
 
-  console.log(startday);
 
   const list = await getRepository(Schedule).find({
     startday: startday
@@ -43,7 +42,7 @@ export async function sendRecur(title: string) {
             body
           }
         };
-
+        console.log(patientInfo);
         Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
       }
     }
