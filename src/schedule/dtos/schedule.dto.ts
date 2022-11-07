@@ -1,9 +1,10 @@
 import { forwardRef, Inject } from "@nestjs/common";
 import { ApiProperty } from "@nestjs/swagger";
+import { CoreDto } from "src/common/dtos/core.dto";
 import { Timestamp } from "typeorm";
 
 
-export class ScheduleDto {
+export class ScheduleDto extends CoreDto {
 
   @ApiProperty({ type: String, description: '이메일' })
   email: string;
