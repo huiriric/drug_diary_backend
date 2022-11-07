@@ -1,8 +1,10 @@
-import { Body, Controller, Get, Post } from "@nestjs/common";
+import { Body, Controller, Get, Param, Post } from "@nestjs/common";
 import { ApiBody, ApiResponse } from "@nestjs/swagger";
 import { getScheduleDto, ScheduleDto } from "./dtos/schedule.dto";
 import { getScheduleOutputDto, ScheduleOutputDto } from "./dtos/schedule.output.dto";
 import { ScheduleService } from "./schedule.service";
+import * as firebase from 'firebase-admin';
+
 
 
 @Controller('schedule')
@@ -28,5 +30,25 @@ export class ScheduleController {
   })
   async getSchedule(@Body() getSchedule: getScheduleDto): Promise<getScheduleOutputDto> {
     return this.scheduleService.getSchedule(getSchedule);
+  }
+
+  @Get('firebase/:token')
+  async postFire(@Param('token') token: string) {
+    const title = '복약 알림 테스트'
+    const body = '알림 확인'
+    var payload = {};
+    try {
+      payload = {
+        notification: {
+          title,
+          body
+        }
+      };
+      console.log('복약 알림 테스트');
+    } catch (error) {
+      console.log(error)
+    }
+
+    return Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
   }
 }
