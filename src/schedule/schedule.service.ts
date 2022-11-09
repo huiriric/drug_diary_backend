@@ -48,6 +48,7 @@ export class ScheduleService {
         email: getSchedule.email,
         startday: getSchedule.date,
       });
+      schedule.sort((a, b) => a['id'] - b['id']);
       result.list = schedule;
       result.ok = true;
     } catch (ex) {
