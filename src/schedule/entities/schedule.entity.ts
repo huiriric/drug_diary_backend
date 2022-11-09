@@ -6,17 +6,17 @@ import { Column, Entity, Timestamp } from "typeorm";
 
 @Entity()
 export default class Schedule extends CoreEntity {
-  
+
   @Column()
   email: string;
 
   @Column()
   drug: string;
 
-  @Column({nullable: true})
+  @Column({ nullable: true })
   drugImage: string;
 
-  @Column({type: 'date', nullable: true})
+  @Column({ type: 'date', nullable: true })
   startday: Date;
 
   @Column()
@@ -28,20 +28,23 @@ export default class Schedule extends CoreEntity {
   @Column()
   cycle: string;
 
-  @Column('boolean', {array: true, nullable: true})
+  @Column('boolean', { array: true, nullable: true })
   week: boolean[];
 
   // @Column('timestamp without time zone', {array: true, nullable: true})
   // time: Timestamp[];
 
-  @Column('int', {array: true, nullable: true})
+  @Column('int', { array: true, nullable: true })
   hours: number[];
 
-  @Column('int', {array: true, nullable: true})
+  @Column('int', { array: true, nullable: true })
   minutes: number[];
 
-  @Column('boolean', {array: true, nullable: true})
+  @Column('boolean', { array: true, nullable: true })
   alarm: boolean[];
+
+  @Column('boolean', { array: true, nullable: true })
+  check: boolean[];
 
   @Column()
   color: string;
