@@ -43,6 +43,9 @@ export class ScheduleDto extends CoreDto {
   @ApiProperty({ type: [Boolean], description: '알람' })
   alarm: boolean[];
 
+  @ApiProperty({ type: [Boolean], description: '복약 체크' })
+  check: boolean[];
+
   @ApiProperty({ type: String, description: '색상' })
   color: string;
 
