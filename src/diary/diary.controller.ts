@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Post } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { DiaryService } from "./diary.service";
 import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto, glucoseOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
+import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
 
 @Controller('diary')
 export class DiaryController {
@@ -153,6 +153,36 @@ export class DiaryController {
     return this.diaryService.getPressureTable(email, year, month);
   }
 
+  @Get('getGlucoseTable/:email/:year/:month')
+  @ApiOperation({
+    summary: '혈당 테이블 조회',
+    description: '혈당 테이블 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '혈당 테이블 조회 성공',
+    type: glucoseTableOutputDto
+  })
+  getGlucoseTable(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<glucoseTableOutputDto> {
+    return this.diaryService.getGlucoseTable(email, year, month);
+  }
 
+  @Get('getWeightTable/:email/:year/:month')
+  @ApiOperation({
+    summary: '체중 테이블 조회',
+    description: '체중 테이블 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '체중 테이블 조회 성공',
+    type: glucoseTableOutputDto
+  })
+  getWeightTable(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<weightOutputDto> {
+    return this.diaryService.getWeightTable(email, year, month);
+  }
 
 }

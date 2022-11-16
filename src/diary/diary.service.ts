@@ -2,8 +2,8 @@ import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { PatientInfo } from "src/patient/entities/patient.entity";
 import { getManager, Repository } from "typeorm";
-import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto, glucoseOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
+import { glucoseDto, glucoseTableDto, pressureDto, weightDto } from "./dtos/diary.dto";
+import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
 import Glucose from "./entities/glucose.entity";
 import Pressure from "./entities/pressure.entity";
 import Weight from "./entities/weight.entity";
@@ -202,16 +202,17 @@ export class DiaryService {
     const entitymanager = getManager();
 
     var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    // from.setHours(9, 0, 0);
     var to = new Date(from);
     to = new Date(to.setMonth(to.getMonth() + 1));
 
     try {
       const list = await entitymanager.query(
-        `SELECT * FROM public.pressure
-        where to_char(date,'YYYY-MM-DD') like '`+ year.toString() + '-' + month.toString() + '%' + `'
-        ORDER BY date ASC `
+        `SELECT * FROM public.pressure 
+        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        ORDER BY date ASC`
       )
-      // console.log(list);
+      console.log(list);
       while (from < to) {
         const pressure = new pressureDto();
         // console.log(from);
@@ -219,29 +220,154 @@ export class DiaryService {
         pressure.email = email;
         pressure.highpressure = 0;
         pressure.lowpressure = 0;
-        console.log(pressure.date + ' ' + list[0].date)
         var count = 0;
+
         for (var j = 0; j < list.length; j++) {
-          if (pressure.date == list[j].date) {
-            console.log('yes!');
-            pressure.highpressure += list[j].highpressure;
-            pressure.lowpressure += list[j].lowpressure;
+          if (pressure.date.getFullYear() == list[j].date.getFullYear() && pressure.date.getMonth() == list[j].date.getMonth() && pressure.date.getDate() == list[j].date.getDate()) {
+            pressure.highpressure += parseInt(list[j].highpressure);
+            pressure.lowpressure += parseInt(list[j].lowpressure);
             count++;
           }
         }
-        if (count == 0) {
-          pressure.highpressure = null;
-          pressure.lowpressure = null;
-        } else {
-          pressure.highpressure = pressure.highpressure / count;
-          pressure.lowpressure = pressure.lowpressure / count;
-        }
+        
+        count != 0 ? pressure.highpressure = Math.floor(pressure.highpressure / count) : null;
+        count != 0 ? pressure.lowpressure = Math.floor(pressure.lowpressure / count) : null;
+        
         pressureList.push(pressure);
         from = new Date(from.setDate(from.getDate() + 1))
       }
       console.log('---------------------------------')
       console.log(pressureList)
       result.data = pressureList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
+
+  async getGlucoseTable(email: string, year: number, month: number): Promise<glucoseTableOutputDto> {
+    const glucoseList = new Array<glucoseTableDto>();
+    const result = new glucoseTableOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    // from.setHours(9, 0, 0);
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.glucose 
+        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        ORDER BY date ASC`
+      )
+      console.log(list);
+      while (from < to) {
+        const glucose = new glucoseTableDto();
+        // console.log(from);
+        glucose.date = from;
+        glucose.email = email;
+        glucose.bf_break = 0;
+        glucose.af_break = 0;
+        glucose.bf_lunch = 0;
+        glucose.af_lunch = 0;
+        glucose.bf_dinner = 0;
+        glucose.af_dinner = 0;
+        var countBB = 0;
+        var countAB = 0;
+        var countBL = 0;
+        var countAL = 0;
+        var countBD = 0;
+        var countAD = 0;
+
+        for (var j = 0; j < list.length; j++) {
+          if (glucose.date.getFullYear() == list[j].date.getFullYear() && glucose.date.getMonth() == list[j].date.getMonth() && glucose.date.getDate() == list[j].date.getDate()) {
+
+            list[j].glucose_value == '아침 식전' ? glucose.bf_break += parseInt(list[j].glucose)
+              : list[j].glucose_value == '아침 식후' ? glucose.af_break += parseInt(list[j].glucose)
+                : list[j].glucose_value == '점심 식전' ? glucose.bf_lunch += parseInt(list[j].glucose)
+                  : list[j].glucose_value == '점심 식후' ? glucose.af_lunch += parseInt(list[j].glucose)
+                    : list[j].glucose_value == '저녁 식전' ? glucose.bf_dinner += parseInt(list[j].glucose)
+                      : list[j].glucose_value == '저녁 식후' ? glucose.af_dinner += parseInt(list[j].glucose)
+                        : null;
+            list[j].glucose_value == '아침 식전' ? countBB++
+              : list[j].glucose_value == '아침 식후' ? countAB++
+                : list[j].glucose_value == '점심 식전' ? countBL++
+                  : list[j].glucose_value == '점심 식후' ? countAL++
+                    : list[j].glucose_value == '저녁 식전' ? countBD++
+                      : list[j].glucose_value == '저녁 식후' ? countAD++
+                        : null;
+          }
+        }
+        countBB != 0 ? glucose.bf_break = Math.floor(glucose.bf_break / countBB) : null;
+        countAB != 0 ? glucose.af_break = Math.floor(glucose.af_break / countAB) : null;
+        countBL != 0 ? glucose.bf_lunch = Math.floor(glucose.bf_lunch / countBL) : null;
+        countAL != 0 ? glucose.af_lunch = Math.floor(glucose.af_lunch / countAL) : null;
+        countBD != 0 ? glucose.bf_dinner = Math.floor(glucose.bf_dinner / countBD) : null;
+        countAD != 0 ? glucose.af_dinner = Math.floor(glucose.af_dinner / countAD) : null;
+
+        glucoseList.push(glucose);
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      console.log('---------------------------------')
+      console.log(glucoseList)
+      result.data = glucoseList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
+
+  async getWeightTable(email: string, year: number, month: number): Promise<weightOutputDto> {
+    const weightList = new Array<weightDto>();
+    const result = new weightOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.weight 
+        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        ORDER BY date ASC`
+      )
+      console.log(list);
+      while (from < to) {
+        const weight = new weightDto();
+        // console.log(from);
+        weight.date = from;
+        weight.email = email;
+        weight.weight = 0;
+        
+        var count = 0;
+
+        for (var j = 0; j < list.length; j++) {
+          if (weight.date.getFullYear() == list[j].date.getFullYear() && weight.date.getMonth() == list[j].date.getMonth() && weight.date.getDate() == list[j].date.getDate()) {
+            weight.weight += parseInt(list[j].weight);
+            count++;
+          }
+        }
+        
+        count != 0 ? weight.weight = Math.floor(weight.weight / count) : null;
+        
+        weightList.push(weight);
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      console.log('---------------------------------')
+      console.log(weightList)
+      result.data = weightList;
       result.ok = true;
 
     } catch (ex) {

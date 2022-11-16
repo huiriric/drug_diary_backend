@@ -44,6 +44,32 @@ export class glucoseDto {
   glucose: number;
 }
 
+export class glucoseTableDto {
+  @ApiProperty({ type: String, description: '이메일' })
+  email: string;
+
+  @ApiProperty({ type: Date, description: '날짜' })
+  date: Date;
+    
+  @ApiProperty({ type:Number , description: '아침 식전'})
+  bf_break: number
+  
+  @ApiProperty({ type: Number, description: '아침 식후' })    
+  af_break: number
+  
+  @ApiProperty({ type: Number, description: '점심 식전' })    
+  bf_lunch: number
+  
+  @ApiProperty({ type: Number, description: '점심 식후' })    
+  af_lunch: number
+  
+  @ApiProperty({ type: Number, description: '저녁 식전' })    
+  bf_dinner: number
+  
+  @ApiProperty({ type: Number, description: '저녁 식후' })  
+  af_dinner: number
+}
+
 export class weightDto {
 
   @ApiProperty({ type: String, description: '이메일' })
