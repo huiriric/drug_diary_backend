@@ -195,4 +195,61 @@ export class DiaryService {
     }
     return result;
   }
+
+  async getPressureTable(email: string, year: number, month: number): Promise<pressureOutputDto> {
+    const pressureList = new Array<pressureDto>();
+    const result = new pressureOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.pressure
+        where to_char(date,'YYYY-MM-DD') like '`+ year.toString() + '-' + month.toString() + '%' + `'
+        ORDER BY date ASC `
+      )
+      // console.log(list);
+      while (from < to) {
+        const pressure = new pressureDto();
+        // console.log(from);
+        pressure.date = from;
+        pressure.email = email;
+        pressure.highpressure = 0;
+        pressure.lowpressure = 0;
+        console.log(pressure.date + ' ' + list[0].date)
+        var count = 0;
+        for (var j = 0; j < list.length; j++) {
+          if (pressure.date == list[j].date) {
+            console.log('yes!');
+            pressure.highpressure += list[j].highpressure;
+            pressure.lowpressure += list[j].lowpressure;
+            count++;
+          }
+        }
+        if (count == 0) {
+          pressure.highpressure = null;
+          pressure.lowpressure = null;
+        } else {
+          pressure.highpressure = pressure.highpressure / count;
+          pressure.lowpressure = pressure.lowpressure / count;
+        }
+        pressureList.push(pressure);
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      console.log('---------------------------------')
+      console.log(pressureList)
+      result.data = pressureList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
 }
