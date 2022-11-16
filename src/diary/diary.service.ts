@@ -278,12 +278,14 @@ export class DiaryService {
         glucose.af_lunch = 0;
         glucose.bf_dinner = 0;
         glucose.af_dinner = 0;
+        glucose.bf_sleep = 0;
         var countBB = 0;
         var countAB = 0;
         var countBL = 0;
         var countAL = 0;
         var countBD = 0;
         var countAD = 0;
+        var countBS = 0;
 
         for (var j = 0; j < list.length; j++) {
           if (glucose.date.getFullYear() == list[j].date.getFullYear() && glucose.date.getMonth() == list[j].date.getMonth() && glucose.date.getDate() == list[j].date.getDate()) {
@@ -294,13 +296,15 @@ export class DiaryService {
                   : list[j].glucose_value == '점심 식후' ? glucose.af_lunch += parseInt(list[j].glucose)
                     : list[j].glucose_value == '저녁 식전' ? glucose.bf_dinner += parseInt(list[j].glucose)
                       : list[j].glucose_value == '저녁 식후' ? glucose.af_dinner += parseInt(list[j].glucose)
-                        : null;
+                        : list[j].glucose_value == '자기 전' ? glucose.bf_sleep += parseInt(list[j].glucose)
+                          : null;
             list[j].glucose_value == '아침 식전' ? countBB++
               : list[j].glucose_value == '아침 식후' ? countAB++
                 : list[j].glucose_value == '점심 식전' ? countBL++
                   : list[j].glucose_value == '점심 식후' ? countAL++
                     : list[j].glucose_value == '저녁 식전' ? countBD++
                       : list[j].glucose_value == '저녁 식후' ? countAD++
+                        : list[j].glucose_value == '자기 전' ? countBS++
                         : null;
           }
         }
@@ -310,6 +314,7 @@ export class DiaryService {
         countAL != 0 ? glucose.af_lunch = Math.floor(glucose.af_lunch / countAL) : null;
         countBD != 0 ? glucose.bf_dinner = Math.floor(glucose.bf_dinner / countBD) : null;
         countAD != 0 ? glucose.af_dinner = Math.floor(glucose.af_dinner / countAD) : null;
+        countBS != 0 ? glucose.bf_sleep = Math.floor(glucose.bf_sleep / countBS) : null;
 
         glucoseList.push(glucose);
         from = new Date(from.setDate(from.getDate() + 1))
