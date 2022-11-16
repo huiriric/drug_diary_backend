@@ -68,6 +68,9 @@ export class glucoseTableDto {
   
   @ApiProperty({ type: Number, description: '저녁 식후' })  
   af_dinner: number
+
+  @ApiProperty({ type: Number, description: '취침 전' })    
+  bf_sleep: number
 }
 
 export class weightDto {
