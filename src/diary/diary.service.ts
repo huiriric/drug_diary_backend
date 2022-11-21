@@ -414,10 +414,10 @@ export class DiaryService {
         if (count != 0) {
           for (var j = 0; j < list.length; j++) {
             const pressure = new pressureDto();
-        pressure.date = from;
-        pressure.email = email;
-        pressure.highpressure = 0;
-        pressure.lowpressure = 0;
+            pressure.date = from;
+            pressure.email = email;
+            pressure.highpressure = 0;
+            pressure.lowpressure = 0;
             if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
               pressure.highpressure = parseInt(list[j].highpressure);
               pressure.lowpressure = parseInt(list[j].lowpressure);
@@ -435,6 +435,124 @@ export class DiaryService {
       // console.log('---------------------------------')
       // console.log(pressureList)
       result.data = pressureList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
+
+  async getGlucoseChart(email: string, year: number, month: number): Promise<glucoseOutputDto> {
+    const glucoseList = new Array<glucoseDto>();
+    const result = new glucoseOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    // from.setHours(9, 0, 0);
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.glucose 
+        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        ORDER BY date ASC, hour ASC, minute ASC`
+      )
+      console.log(list);
+      while (from < to) {
+        var count = 0;
+        var dupCount = 0;
+        
+
+        for (var j = 0; j < list.length; j++) {
+          if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
+            count++;
+          }
+        }
+
+        for (var j = 0; j < list.length; j++) {
+          const glucose = new glucoseDto();
+          glucose.date = from;
+          glucose.email = email;
+          glucose.glucose = 0;
+          if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
+            glucose.glucose = parseInt(list[j].glucose);
+            glucose.count = count;
+            glucose.dupCount = dupCount;
+            glucoseList.push(glucose);
+            dupCount++;
+          }
+        }
+
+        
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      console.log('---------------------------------')
+      console.log(glucoseList)
+      result.data = glucoseList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
+
+  async getWeightChart(email: string, year: number, month: number): Promise<weightOutputDto> {
+    const weightList = new Array<weightDto>();
+    const result = new weightOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.weight 
+        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        ORDER BY date ASC, hour ASC, minute ASC`
+      )
+      console.log(list);
+      while (from < to) {
+        
+        
+        var count = 0;
+        var dupCount = 0;
+
+        for (var j = 0; j < list.length; j++) {
+          if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
+            count++;
+          }
+        }
+
+        for (var j = 0; j < list.length; j++) {
+          const weight = new weightDto();
+        weight.date = from;
+        weight.email = email;
+        weight.weight = 0;
+          if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
+            weight.weight = parseInt(list[j].weight);
+            weight.count = count;
+            weight.dupCount = dupCount;
+            weightList.push(weight);
+            dupCount++;
+          }
+        }
+        
+        
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      console.log('---------------------------------')
+      console.log(weightList)
+      result.data = weightList;
       result.ok = true;
 
     } catch (ex) {
