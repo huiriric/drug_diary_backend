@@ -21,6 +21,14 @@ export class pressureDto {
   @ApiProperty({ type: Number, description: '이완기 혈압' })
   lowpressure: number;
 
+  // 차트에만 필요
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  count: number;
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  dupCount: number;
+
 }
 
 export class glucoseDto {

@@ -185,4 +185,20 @@ export class DiaryController {
     return this.diaryService.getWeightTable(email, year, month);
   }
 
+  @Get('getPressureChart/:email/:year/:month')
+  @ApiOperation({
+    summary: '혈압 차트 조회',
+    description: '혈압 차트 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '혈압 차트 조회 성공',
+    type: pressureOutputDto
+  })
+  getPressureChart(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<pressureOutputDto> {
+    return this.diaryService.getPressureChart(email, year, month);
+  }
+
 }
