@@ -383,4 +383,66 @@ export class DiaryService {
 
     return result;
   }
+
+  async getPressureChart(email: string, year: number, month: number): Promise<pressureOutputDto> {
+    const pressureList = new Array<pressureDto>();
+    const result = new pressureOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    // from.setHours(9, 0, 0);
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.pressure 
+        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        ORDER BY date ASC, hour ASC, minute ASC`
+      )
+      console.log(list);
+      while (from < to) {
+        
+        var count = 0;
+        var dupCount = 0;
+
+        for (var j = 0; j < list.length; j++) {
+          if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) 
+            count++;
+          
+        }
+        if (count != 0) {
+          for (var j = 0; j < list.length; j++) {
+            const pressure = new pressureDto();
+        pressure.date = from;
+        pressure.email = email;
+        pressure.highpressure = 0;
+        pressure.lowpressure = 0;
+            if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
+              pressure.highpressure = parseInt(list[j].highpressure);
+              pressure.lowpressure = parseInt(list[j].lowpressure);
+              pressure.count = count;
+              pressure.dupCount = dupCount;
+              pressureList.push(pressure);
+              console.log('pressure ' + pressure.lowpressure + ' ' + pressure.highpressure + ', dupCount: ' + pressure.dupCount);
+              dupCount++;
+            }
+          }
+        }
+          
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      // console.log('---------------------------------')
+      // console.log(pressureList)
+      result.data = pressureList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
 }
