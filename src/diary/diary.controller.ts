@@ -201,4 +201,36 @@ export class DiaryController {
     return this.diaryService.getPressureChart(email, year, month);
   }
 
+  @Get('getGlucoseChart/:email/:year/:month')
+  @ApiOperation({
+    summary: '혈당 차트 조회',
+    description: '혈당 차트 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '혈당 차트 조회 성공',
+    type: glucoseOutputDto
+  })
+  getGlucoseChart(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<glucoseOutputDto> {
+    return this.diaryService.getGlucoseChart(email, year, month);
+  }
+
+  @Get('getWeightChart/:email/:year/:month')
+  @ApiOperation({
+    summary: '체중 차트 조회',
+    description: '체중 차트 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '체중 차트 조회 성공',
+    type: weightOutputDto
+  })
+  getWeightChart(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<weightOutputDto> {
+    return this.diaryService.getWeightChart(email, year, month);
+  }
+
 }

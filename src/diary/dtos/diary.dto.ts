@@ -50,6 +50,14 @@ export class glucoseDto {
 
   @ApiProperty({ type: Number, description: '혈당' })
   glucose: number;
+
+  // 차트에만 필요
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  count: number;
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  dupCount: number;
 }
 
 export class glucoseTableDto {
@@ -97,4 +105,12 @@ export class weightDto {
 
   @ApiProperty({ type: Number, description: '체중' })
   weight: number;
+
+  // 차트에만 필요
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  count: number;
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  dupCount: number;
 }
