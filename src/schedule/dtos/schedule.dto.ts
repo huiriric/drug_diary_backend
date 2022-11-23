@@ -15,6 +15,9 @@ export class ScheduleDto extends CoreDto {
   @ApiProperty({ type: String, description: '이미지 url' })
   drugImage: string;
 
+  @ApiProperty({ type: String, description: '약 코드' })
+  drugCode: string;
+
   @Inject(forwardRef(() => 'Date'))
   startday: Date;
 
