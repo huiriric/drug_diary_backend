@@ -21,6 +21,9 @@ export class pressureDto {
   @ApiProperty({ type: Number, description: '이완기 혈압' })
   lowpressure: number;
 
+  @ApiProperty({ type: String, description: '메모' })
+  memo: string;
+
   // 차트에만 필요
 
   @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
@@ -50,6 +53,9 @@ export class glucoseDto {
 
   @ApiProperty({ type: Number, description: '혈당' })
   glucose: number;
+
+  @ApiProperty({ type: String, description: '메모' })
+  memo: string;
 
   // 차트에만 필요
 
@@ -105,6 +111,9 @@ export class weightDto {
 
   @ApiProperty({ type: Number, description: '체중' })
   weight: number;
+
+  @ApiProperty({ type: String, description: '메모' })
+  memo: string;
 
   // 차트에만 필요
 

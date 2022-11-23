@@ -7,15 +7,18 @@ export default class Weight extends CoreEntity {
   @Column({ nullable: true })
   email: string;
 
-  @Column()
+  @Column({nullable: true})
   date: Date;
 
-  @Column('int')
+  @Column({nullable: true, type: 'int'})
   hour: number;
 
-  @Column('int')
+  @Column({nullable: true, type: 'int'})
   minute: number;
 
-  @Column('numeric')
+  @Column({nullable: true, type: 'numeric'})
   weight: number;
+
+  @Column({nullable: true})
+  memo: string;
 }
