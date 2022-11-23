@@ -16,6 +16,9 @@ export default class Schedule extends CoreEntity {
   @Column({ nullable: true })
   drugImage: string;
 
+  @Column({ nullable: true })
+  drugCode: string;
+
   @Column({ type: 'date', nullable: true })
   startday: Date;
 
