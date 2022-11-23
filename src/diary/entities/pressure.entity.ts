@@ -21,4 +21,7 @@ export default class Pressure extends CoreEntity {
 
   @Column('numeric')
   lowpressure: number;
+
+  @Column({nullable: true})
+  memo: string;
 }

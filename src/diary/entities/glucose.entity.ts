@@ -21,4 +21,7 @@ export default class Glucose extends CoreEntity {
 
   @Column('numeric')
   glucose: number;
+
+  @Column({nullable: true})
+  memo: string;
 }
