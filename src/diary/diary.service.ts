@@ -72,7 +72,152 @@ export class DiaryService {
     return result;
   }
 
-  async getPressure(email: string): Promise<pressureOutputDto> {
+  ////////////////////////////////////////////////////////////////////// Average
+
+  async getPressureAver(email: string, year: number, month: number): Promise<pressureOutputDto> {
+    const result = new pressureOutputDto();
+    const entityManager = getManager();
+    const beforeMonth = new Date(year,month-1);
+
+    try {
+      result.data = await entityManager.query(
+        `select * from public.pressure
+        where email = '`+ email + `'
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        order by date desc, hour desc, minute desc`
+      )
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = '혈압 평균을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getGlucoseAver(email: string, year: number, month: number): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    const beforeMonth = new Date(year, month - 1);
+    
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 평균을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getEmptyGlucoseAver(email: string, year: number, month: number): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    const beforeMonth = new Date(year, month - 1);
+    
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and glucose_value like '%식전'
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 평균을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getFullGlucoseAver(email: string, year: number, month: number): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    const beforeMonth = new Date(year, month - 1);
+    
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and glucose_value like '%식후'
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 평균을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getEtcGlucoseAver(email: string, year: number, month: number): Promise<glucoseOutputDto> {
+    const result = new glucoseOutputDto();
+    const entityManager = getManager();
+    const beforeMonth = new Date(year, month - 1);
+    
+    try {
+      result.data = await entityManager.query(
+        `select * from public.glucose
+        where email = '`+ email + `'
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and glucose_value = '자기 전'
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '혈당 평균을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async getWeightAver(email: string, year: number, month: number): Promise<weightOutputDto> {
+    const result = new weightOutputDto();
+    const entityManager = getManager();
+    const beforeMonth = new Date(year, month - 1);
+    
+    try {
+      result.data = await entityManager.query(
+        `select * from public.weight
+        where email = '`+ email + `'
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '체중 평균을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////// 리스트
+  async getPressureList(email: string, year: number, month: number): Promise<pressureOutputDto> {
     const result = new pressureOutputDto();
     const entityManager = getManager();
 
@@ -80,6 +225,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.pressure
         where email = '`+ email + `'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
         order by date desc, hour desc, minute desc`
       )
       if (result.data != null || result.data.length > 0) {
@@ -93,13 +239,14 @@ export class DiaryService {
     return result;
   }
 
-  async getGlucose(email: string): Promise<glucoseOutputDto> {
+  async getGlucoseList(email: string, year: number, month: number): Promise<glucoseOutputDto> {
     const result = new glucoseOutputDto();
     const entityManager = getManager();
     try {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -113,14 +260,15 @@ export class DiaryService {
     return result;
   }
 
-  async getEmptyGlucose(email: string): Promise<glucoseOutputDto> {
+  async getEmptyGlucoseList(email: string, year: number, month: number): Promise<glucoseOutputDto> {
     const result = new glucoseOutputDto();
     const entityManager = getManager();
     try {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and (glucose_value = '공복' or glucose_value = '아침 식전' or glucose_value = '점심 식전' or glucose_value = '저녁 식전')
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and glucose_value like '%식전'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -134,14 +282,15 @@ export class DiaryService {
     return result;
   }
 
-  async getFullGlucose(email: string): Promise<glucoseOutputDto> {
+  async getFullGlucoseList(email: string, year: number, month: number): Promise<glucoseOutputDto> {
     const result = new glucoseOutputDto();
     const entityManager = getManager();
     try {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and (glucose_value = '아침 식후' or glucose_value = '점심 식후' or glucose_value = '저녁 식후')
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and glucose_value like '%식후'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -155,14 +304,15 @@ export class DiaryService {
     return result;
   }
 
-  async getEtcGlucose(email: string): Promise<glucoseOutputDto> {
+  async getEtcGlucoseList(email: string, year: number, month: number): Promise<glucoseOutputDto> {
     const result = new glucoseOutputDto();
     const entityManager = getManager();
     try {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and (glucose_value = '운동 전' or glucose_value = '운동 후' or glucose_value = '새벽' or glucose_value = '자기전')
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and glucose_value = '자기전'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -176,13 +326,14 @@ export class DiaryService {
     return result;
   }
 
-  async getWeight(email: string): Promise<weightOutputDto> {
+  async getWeightList(email: string, year: number, month: number): Promise<weightOutputDto> {
     const result = new weightOutputDto();
     const entityManager = getManager();
     try {
       result.data = await entityManager.query(
         `select * from public.weight
         where email = '`+ email + `'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
