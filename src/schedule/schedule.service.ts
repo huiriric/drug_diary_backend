@@ -46,7 +46,7 @@ export class ScheduleService {
     try {
       const schedule = await this.schedule.find({
         email: getSchedule.email,
-        startday: getSchedule.date,
+        day: getSchedule.date,
       });
       schedule.sort((a, b) => a['id'] - b['id']);
       result.list = schedule;

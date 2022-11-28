@@ -21,6 +21,9 @@ export class ScheduleDto extends CoreDto {
   @Inject(forwardRef(() => 'Date'))
   startday: Date;
 
+  @Inject(forwardRef(() => 'Date'))
+  day: Date;
+
   @ApiProperty({ type: Number, description: '복약 일 수' })
   period: number;
 
