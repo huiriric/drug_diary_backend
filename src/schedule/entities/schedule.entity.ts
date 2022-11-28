@@ -22,6 +22,9 @@ export default class Schedule extends CoreEntity {
   @Column({ type: 'date', nullable: true })
   startday: Date;
 
+  @Column({ type: 'date', nullable: true })
+  day: Date;
+
   @Column()
   period: number;
 
