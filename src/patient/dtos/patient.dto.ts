@@ -42,8 +42,52 @@ export class PatientDto {
   @ApiProperty({ type: Number, description: '리포트 아이디(Foreign Key)' })
   report: number;
 
-  @ApiProperty({ type: String, description: 'Firebase Token' })
+  // @ApiProperty({ type: String, description: 'Firebase Token' })
+  // token: string;
+}
+
+export class PatientInfoDto {
+  @ApiProperty({ type: Number })
+  id: number;
+  
+  @ApiProperty({ type: String })
+  name: string;
+
+  @ApiProperty({ type: String })
+  email: string;
+
+  @ApiProperty({ type: String })
+  password: string;
+
+  @ApiProperty({ type: String })
+  phone: string;
+
+  @ApiProperty({ type: Number })
+  birthYear: number;
+
+  @ApiProperty({ type: Number })
+  birthMonth: number;
+
+  @ApiProperty({ type: Number })
+  birthDay: number;
+
+  @ApiProperty({ type: Number })
+  height: number;
+
+  @ApiProperty({ type: Number })
+  weight: number;
+
+  @ApiProperty({ type: Boolean })
+  highpress: boolean;
+
+  @ApiProperty({ type: Boolean })
+  diabetes: boolean;
+
+  @ApiProperty({ type: String })
   token: string;
+
+  @ApiProperty({ type: Boolean })
+  noticheck: boolean;
 }
 
 export class PatientSignUpDto {
