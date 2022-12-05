@@ -13,12 +13,13 @@ import {
   PatientDto,
   PatientFindEmailDto,
   PatientFindPassDto,
+  PatientInfoDto,
   PatientInputDto,
   PatientLoginDto,
   PatientSignUpDto,
   withdrawDto,
 } from './dtos/patient.dto';
-import Patient from './entities/patient.entity';
+import Patient, { PatientInfo } from './entities/patient.entity';
 import { PatientService } from './patient.service';
 import {
   ApiResponse,
@@ -250,5 +251,16 @@ export class PatientController {
   @ApiBody({ type: withdrawDto })
   async withdraw(@Body() withdraw: withdrawDto): Promise<CoreOutput> {
     return this.patientService.withdraw(withdraw);
+  }
+
+  @Post('noticheck/:id')
+  @ApiOperation({ summary: '공지 확인' })
+  @ApiResponse({
+    status: 201,
+    description: '공지 확인',
+    type: CoreOutput
+  })
+  async noticheck(@Body() info: PatientInfoDto): Promise<CoreOutput> {
+    return this.patientService.noticheck(info);
   }
 }

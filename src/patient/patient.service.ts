@@ -7,6 +7,7 @@ import {
   PatientDto,
   PatientFindEmailDto,
   PatientFindPassDto,
+  PatientInfoDto,
   PatientInputDto,
   PatientLoginDto,
   PatientSignUpDto,
@@ -20,6 +21,7 @@ import {
   PatientFindEmailOutputDto,
   PatientInputOutputDto,
   PatientLoginOutputDto,
+  PatientOutputDto,
   patientSignupOutputDto,
 } from './dtos/patient.output.dto';
 import { MailService } from 'src/mail/mail.service';
@@ -545,6 +547,22 @@ export class PatientService {
     } catch (ex) {
       result.error = '회원 정보 삭제 도중 오류 발생';
       result.ok = false;
+    }
+    return result;
+  }
+
+  async noticheck(info: PatientInfoDto): Promise<CoreOutput> {
+    const result = new CoreOutput();
+    try {
+      await this.patientInfo.save({
+        id: info.id,
+        email: info.email,
+        noticheck: true,
+      })
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = ex;
     }
     return result;
   }

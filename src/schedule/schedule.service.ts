@@ -8,7 +8,6 @@ import * as firebase from 'firebase-admin';
 import { ServiceAccount } from 'firebase-admin';
 import { CoreOutput } from "src/common/dtos/output.dto";
 import Patient, { PatientInfo } from "src/patient/entities/patient.entity";
-import { patientEntityDto } from "src/patient/dtos/patient.dto";
 
 @Injectable()
 export class ScheduleService {
