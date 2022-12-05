@@ -25,7 +25,7 @@ export async function sendRecur(title: string) {
 
 
   const list = await getRepository(Schedule).find({
-    startday: startday
+    day: startday
   })
   for (var i = 0; i < list.length; i++) {
 
