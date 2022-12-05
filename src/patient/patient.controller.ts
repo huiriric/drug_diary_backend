@@ -36,6 +36,7 @@ import {
   PatientFindEmailOutputDto,
   PatientInputOutputDto,
   PatientListOutputDto,
+  PatientLoginOutputDto,
   PatientOutputDto,
   patientSignupOutputDto,
 } from './dtos/patient.output.dto';
@@ -260,7 +261,7 @@ export class PatientController {
     description: '공지 확인',
     type: CoreOutput
   })
-  async noticheck(@Body() info: PatientInfoDto): Promise<CoreOutput> {
+  async noticheck(@Body() info: PatientInfoDto): Promise<PatientLoginOutputDto> {
     return this.patientService.noticheck(info);
   }
 
