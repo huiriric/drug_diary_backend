@@ -263,4 +263,19 @@ export class PatientController {
   async noticheck(@Body() info: PatientInfoDto): Promise<CoreOutput> {
     return this.patientService.noticheck(info);
   }
+
+  @Get('noticheckFalse')
+  @ApiOperation({
+    summary: '공지확인 false',
+    description: '공지확인 false',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '공지확인 false 성공',
+    type: CoreOutput,
+  })
+  async noticheckFalse(): Promise<CoreOutput> {
+    return this.patientService.noticheckFalse();
+  }
+
 }

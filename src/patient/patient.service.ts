@@ -566,4 +566,21 @@ export class PatientService {
     }
     return result;
   }
+
+  async noticheckFalse(): Promise<CoreOutput> {
+    const result = new CoreOutput();
+    try {
+
+      const allPatient = await this.patientInfo.find();
+      for (var i = 0; i < allPatient.length; i++) {
+        allPatient[i].noticheck = false;
+      }
+      await this.patientInfo.save(allPatient);
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = ex;
+    }
+    return result;
+  }
 }
