@@ -253,7 +253,7 @@ export class PatientController {
     return this.patientService.withdraw(withdraw);
   }
 
-  @Post('noticheck/:id')
+  @Post('noticheck')
   @ApiOperation({ summary: '공지 확인' })
   @ApiResponse({
     status: 201,
