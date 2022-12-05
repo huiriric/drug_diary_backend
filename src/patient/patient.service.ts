@@ -551,15 +551,16 @@ export class PatientService {
     return result;
   }
 
-  async noticheck(info: PatientInfoDto): Promise<CoreOutput> {
-    const result = new CoreOutput();
+  async noticheck(info: PatientInfoDto): Promise<PatientLoginOutputDto> {
+    const result = new PatientLoginOutputDto();
     try {
-      await this.patientInfo.save({
+      const patientInfo = await this.patientInfo.save({
         id: info.id,
         email: info.email,
         noticheck: true,
       })
       result.ok = true;
+      result.patientInfo = patientInfo;
     } catch (ex) {
       result.ok = false;
       result.error = ex;
