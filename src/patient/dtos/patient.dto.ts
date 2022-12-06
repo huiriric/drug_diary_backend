@@ -71,6 +71,9 @@ export class PatientInfoDto {
   @ApiProperty({ type: Number })
   birthDay: number;
 
+  @ApiProperty({ type: String })
+  gender: string;
+
   @ApiProperty({ type: Number })
   height: number;
 
@@ -125,6 +128,9 @@ export class PatientInputDto {
 
   @ApiProperty({ type: Number, description: '몸무게' })
   weight: number;
+
+  @ApiProperty({ type: String, description: '성별' })
+  gender: string;
 
   @ApiProperty({ type: Boolean, description: '고혈압 유무' })
   highpress: boolean;
