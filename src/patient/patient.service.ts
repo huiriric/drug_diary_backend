@@ -177,6 +177,7 @@ export class PatientService {
         exist.birthDay = inputData.birthDay
         exist.height = inputData.height
         exist.weight = inputData.weight
+        exist.gender = inputData.gender
         exist.highpress = inputData.highpress
         exist.diabetes = inputData.diabetes
       }
