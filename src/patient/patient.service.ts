@@ -441,7 +441,6 @@ export class PatientService {
     try {
       const exist = await this.notify.find();
       const list = new Array<NotifyDto>();
-
       if (exist) {
         for (const i of exist) {
           const row = new NotifyDto();
@@ -451,7 +450,7 @@ export class PatientService {
 
           list.push(row);
         }
-
+        list.sort((a, b) => b.date.getTime() - a.date.getTime());
         result.list = list;
         result.ok = true;
       } else {
