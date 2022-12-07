@@ -95,6 +95,9 @@ export class PatientInfo extends CoreEntity {
   @Column({ nullable: true })
   noticheck: boolean;
 
+  @Column({ nullable: true })
+  currentDisease: string;
+
 }
 
 @Entity()
