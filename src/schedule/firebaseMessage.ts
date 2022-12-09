@@ -36,24 +36,16 @@ export async function sendRecur(title: string) {
           email: list[i].email
         });
         const token = patientInfo.token;
-        const body = list[i].drug;
+        const drug = list[i].drug.split(/(\d+)/)[0].split('(')[0];
         if (tokenDrugMap.has(token)) {
           tokenDrugMap.get(token).push(list[i].drug);
         } else {
           tokenDrugMap.set(token, [list[i].drug]);
         }
-        // const payload = {
-        //   notification: {
-        //     title,
-        //     body
-        //   }
-        // };
-        // console.log(patientInfo);
-        // Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
       }
     }
   }
-  console.log(tokenDrugMap);
+  
   for (const [token, drugs] of tokenDrugMap) {
     var body = '';
     for (var i = 0; i < drugs.length; i++) {
