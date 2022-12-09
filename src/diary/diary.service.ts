@@ -3,7 +3,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { PatientInfo } from "src/patient/entities/patient.entity";
 import { getManager, Repository } from "typeorm";
 import { glucoseDto, glucoseTableDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
+import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, recentGlucoseOutputDto, recentpressureOutputDto, recentWeightOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
 import Glucose from "./entities/glucose.entity";
 import Pressure from "./entities/pressure.entity";
 import Weight from "./entities/weight.entity";
@@ -343,6 +343,86 @@ export class DiaryService {
       console.log(ex)
       result.ok = false;
       result.error = '체중 기록을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////// 최근 값
+  async recentPressure(email: string): Promise<recentpressureOutputDto> {
+
+    const result = new recentpressureOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `SELECT * FROM public.pressure
+        where email = '`+email+`'
+        ORDER BY date desc, hour desc, minute desc
+        limit 1`
+      )
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '최근 혈압 Get 실패'
+    }
+    return result;
+  }
+
+  async recentFullGlucose(email: string): Promise<recentGlucoseOutputDto> {
+
+    const result = new recentGlucoseOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `SELECT * FROM public.glucose
+        where email = '`+email+`'
+        and glucose_value like '%식후'
+        ORDER BY date desc, hour desc, minute desc
+        limit 1`
+      )
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '최근 식후 혈당 Get 실패'
+    }
+    return result;
+  }
+
+  async recentEmptyGlucose(email: string): Promise<recentGlucoseOutputDto> {
+
+    const result = new recentGlucoseOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `SELECT * FROM public.glucose
+        where email = '`+email+`'
+        and glucose_value like '%식전'
+        ORDER BY date desc, hour desc, minute desc
+        limit 1`
+      )
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '최근 식전 혈당 Get 실패'
+      
+    }
+    return result;
+  }
+
+  async recentWeight(email: string): Promise<recentWeightOutputDto> {
+
+    const result = new recentWeightOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `SELECT * FROM public.weight
+        where email = '`+email+`'
+        ORDER BY date desc, hour desc, minute desc
+        limit 1`
+      )
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '최근 몸무게 Get 실패'
     }
     return result;
   }

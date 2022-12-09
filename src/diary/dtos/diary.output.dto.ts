@@ -29,3 +29,19 @@ export class weightOutputDto extends CoreOutput {
   @ApiProperty({ type: [weightDto], description: '체중 기록' })
   data: weightDto[];
 }
+
+export class recentpressureOutputDto extends CoreOutput {
+  @ApiProperty({ type: pressureDto, description: '최근 혈압 기록' })
+  data: pressureDto
+  result: Promise<any>;
+}
+
+export class recentGlucoseOutputDto extends CoreOutput {
+  @ApiProperty({ type: glucoseDto, description: '최근 혈압 기록' })
+  data: glucoseDto
+}
+
+export class recentWeightOutputDto extends CoreOutput {
+  @ApiProperty({ type: weightDto, description: '최근 혈압 기록' })
+  data: weightDto
+}
