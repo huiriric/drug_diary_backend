@@ -38,9 +38,9 @@ export async function sendRecur(title: string) {
         const token = patientInfo.token;
         const drug = list[i].drug.split(/(\d+)/)[0].split('(')[0];
         if (tokenDrugMap.has(token)) {
-          tokenDrugMap.get(token).push(list[i].drug);
+          tokenDrugMap.get(token).push(drug);
         } else {
-          tokenDrugMap.set(token, [list[i].drug]);
+          tokenDrugMap.set(token, [drug]);
         }
       }
     }
