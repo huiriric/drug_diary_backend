@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Post } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { DiaryService } from "./diary.service";
 import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
+import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, recentGlucoseOutputDto, recentpressureOutputDto, recentWeightOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
 
 @Controller('diary')
 export class DiaryController {
@@ -250,6 +250,79 @@ export class DiaryController {
     return this.diaryService.getWeightList(email, year, month);
   }
 
+  
+
+
+
+  
+  //////////////////////////////////////////////// 최근 값
+  @Get('recentPressure/:email')
+  @ApiOperation({
+    summary: '최근 혈압 기록 조회',
+    description: '최근 혈압 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '최근 혈압 기록 조회 성공',
+    type: recentpressureOutputDto
+  })
+  recentPressure(
+    @Param('email') email: string
+  ): Promise<recentpressureOutputDto> {
+    return this.diaryService.recentPressure(email);
+  }
+    
+
+    
+  @Get('recentFullGlucose/:email')
+  @ApiOperation({
+    summary: '최근 식후 혈당 기록 조회',
+    description: '최근 식후 혈당 기록 조회'
+  })
+    @ApiResponse({
+    status: 200,
+    description: '최근 식후 혈당 기록 조회 성공',
+    type: recentGlucoseOutputDto
+    })
+    recentFullGlucose(
+    @Param('email') email: string
+  ): Promise<recentGlucoseOutputDto> {
+    return this.diaryService.recentFullGlucose(email);
+  }
+
+
+  @Get('recentEmptyGlucose/:email')
+  @ApiOperation({
+    summary: '최근 식전 혈당 기록 조회',
+    description: '최근 식전 혈당 기록 조회'
+  })
+    @ApiResponse({
+    status: 200,
+    description: '최근 식전 혈당 기록 조회 성공',
+    type: recentGlucoseOutputDto
+    })
+    recentEmptyGlucose(
+    @Param('email') email: string
+  ): Promise<recentGlucoseOutputDto> {
+    return this.diaryService.recentEmptyGlucose(email);
+  }
+
+
+  @Get('recentWeight/:email')
+  @ApiOperation({
+    summary: '최근 몸무게 기록 조회',
+    description: '최근 몸무게 기록 조회'
+  })
+  @ApiResponse({
+  status: 200,
+  description: '최근 몸무게 기록 조회 성공',
+  type: recentWeightOutputDto
+  })
+    recentWeight(
+  @Param('email') email: string
+  ): Promise<recentWeightOutputDto> {
+    return this.diaryService.recentWeight(email);
+  }
 
 
 
