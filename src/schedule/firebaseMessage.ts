@@ -22,6 +22,7 @@ export async function sendRecur(title: string) {
   const minute = today.getMinutes();
 
   const startday = new Date(year, month, day)
+  const tokenDrugMap = new Map<string, any[]>();
 
 
   const list = await getRepository(Schedule).find({
@@ -35,16 +36,36 @@ export async function sendRecur(title: string) {
           email: list[i].email
         });
         const token = patientInfo.token;
-        const body = list[i].drug
-        const payload = {
-          notification: {
-            title,
-            body
-          }
-        };
-        console.log(patientInfo);
-        Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
+        const body = list[i].drug;
+        if (tokenDrugMap.has(token)) {
+          tokenDrugMap.get(token).push(list[i].drug);
+        } else {
+          tokenDrugMap.set(token, [list[i].drug]);
+        }
+        // const payload = {
+        //   notification: {
+        //     title,
+        //     body
+        //   }
+        // };
+        // console.log(patientInfo);
+        // Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
       }
     }
+  }
+  console.log(tokenDrugMap);
+  for (const [token, drugs] of tokenDrugMap) {
+    var body = '';
+    for (var i = 0; i < drugs.length; i++) {
+      body += drugs[i];
+      if (i < drugs.length - 1) body += ', ';
+    }
+    const payload = {
+      notification: {
+        title,
+        body
+      }
+    }
+    Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
   }
 }
