@@ -24,7 +24,7 @@ export async function sendRecur(title: string) {
   const startday = new Date(year, month, day)
   const tokenDrugMap = new Map<string, any[]>();
 
-
+  console.log(hour + ': ' + minute);
   const list = await getRepository(Schedule).find({
     day: startday
   })
@@ -52,6 +52,7 @@ export async function sendRecur(title: string) {
       body += drugs[i];
       if (i < drugs.length - 1) body += ', ';
     }
+    console.log(title +': ' +body);
     const payload = {
       notification: {
         title,
