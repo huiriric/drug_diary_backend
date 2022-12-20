@@ -533,13 +533,6 @@ export class PatientService {
       await this.patientInfo.delete({
         email: email,
       });
-      // 
-      await this.mediCare.delete({
-        email: email
-      });
-      await this.patients.delete({
-        email: email,
-      });
       await this.schedule.delete({
         email: email,
       });
