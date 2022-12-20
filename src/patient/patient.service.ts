@@ -546,6 +546,7 @@ export class PatientService {
       result.ok = true;
       console.log('탈퇴가 완료되었습니다.');
     } catch (ex) {
+      console.log(ex);
       result.error = '회원 정보 삭제 도중 오류 발생';
       result.ok = false;
     }
