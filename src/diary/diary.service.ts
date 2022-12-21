@@ -312,7 +312,7 @@ export class DiaryService {
         `select * from public.glucose
         where email = '`+ email + `'
         and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
-        and glucose_value = '자기 전'
+        and (glucose_value = '자기 전' or glucose_value = '기타')
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
