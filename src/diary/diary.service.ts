@@ -440,7 +440,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.pressure 
-        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
         ORDER BY date ASC`
       )
       console.log(list);
@@ -494,7 +494,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.glucose 
-        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
         ORDER BY date ASC`
       )
       console.log(list);
@@ -576,7 +576,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.weight 
-        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
         ORDER BY date ASC`
       )
       console.log(list);
@@ -628,7 +628,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.pressure 
-        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
       console.log(list);
@@ -690,7 +690,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.glucose 
-        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
       console.log(list);
@@ -748,7 +748,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.weight 
-        where to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
       console.log(list);
