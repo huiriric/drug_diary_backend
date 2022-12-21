@@ -178,7 +178,7 @@ export class DiaryService {
         `select * from public.glucose
         where email = '`+ email + `'
         and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
-        and glucose_value = '자기 전'
+        and glucose-value = '기타'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
