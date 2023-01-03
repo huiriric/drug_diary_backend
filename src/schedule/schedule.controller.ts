@@ -32,6 +32,26 @@ export class ScheduleController {
     return this.scheduleService.getSchedule(getSchedule);
   }
 
+  @Post('deleteOne')
+  @ApiResponse({
+    status: 200,
+    description: '해당 스케쥴 delete 성공',
+    type: ScheduleOutputDto,
+  })
+  async deleteOneSchedule(@Body() schedule: ScheduleDto): Promise<ScheduleOutputDto> {
+    return this.scheduleService.deleteOneSchedule(schedule);
+  }
+
+  @Post('deleteAll')
+  @ApiResponse({
+    status: 200,
+    description: '해당 약에 대한 모든 스케쥴 delete 성공',
+    type: ScheduleOutputDto,
+  })
+  async deleteAllSchedule(@Body() schedule: ScheduleDto): Promise<ScheduleOutputDto> {
+    return this.scheduleService.deleteAllSchedule(schedule);
+  }
+
   @Get('firebase/:token')
   async postFire(@Param('token') token: string) {
     const title = '복약 알림 테스트'
@@ -51,4 +71,6 @@ export class ScheduleController {
 
     return Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
   }
+
+  
 }
