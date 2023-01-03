@@ -56,4 +56,43 @@ export class ScheduleService {
     }
     return result;
   }
+
+  async deleteOneSchedule(schedule: ScheduleDto): Promise<ScheduleOutputDto> {
+    const result = new ScheduleOutputDto();
+    try {
+      const deleted = await this.schedule.delete(
+        schedule
+      );
+      result.drug = schedule.drug;
+      result.email = schedule.email;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+
+    }
+    return result;
+  }
+
+  async deleteAllSchedule(schedule: ScheduleDto): Promise<ScheduleOutputDto> {
+    const result = new ScheduleOutputDto();
+    try {
+      const deleted = await this.schedule.delete(
+        {
+          email: schedule.email,
+          drug: schedule.drug
+        }
+      );
+      result.drug = schedule.drug;
+      result.email = schedule.email;
+      result.ok = true;
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+
+    }
+    return result;
+  }
 }
