@@ -4,6 +4,8 @@ import { getScheduleDto, ScheduleDto } from "./dtos/schedule.dto";
 import { getScheduleOutputDto, ScheduleOutputDto } from "./dtos/schedule.output.dto";
 import { ScheduleService } from "./schedule.service";
 import * as firebase from 'firebase-admin';
+import { getRepository } from "typeorm";
+import { PatientInfo } from "src/patient/entities/patient.entity";
 
 
 
@@ -52,11 +54,16 @@ export class ScheduleController {
     return this.scheduleService.deleteAllSchedule(schedule);
   }
 
-  @Get('firebase/:token')
-  async postFire(@Param('token') token: string) {
+  @Get('firebase/:email')
+  async postFire(@Param('email') email: string) {
     const title = '복약 알림 테스트'
     const body = '알림 확인'
     var payload = {};
+
+    const Info = await getRepository(PatientInfo).findOne({
+      email: email
+    })
+    const token = Info.token
     try {
       payload = {
         notification: {
