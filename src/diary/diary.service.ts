@@ -83,7 +83,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.pressure
         where email = '`+ email + `'
-        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
         order by date desc, hour desc, minute desc`
       )
       if (result.data != null || result.data.length > 0) {
@@ -106,7 +106,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -129,7 +129,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
         and glucose_value like '%식전'
         order by date desc, hour desc, minute desc`
       );
@@ -153,7 +153,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
         and glucose_value like '%식후'
         order by date desc, hour desc, minute desc`
       );
@@ -177,7 +177,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
         and (glucose_value = '기타' or glucose_value = '자기 전')
         order by date desc, hour desc, minute desc`
       );
@@ -201,7 +201,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.weight
         where email = '`+ email + `'
-        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -225,7 +225,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.pressure
         where email = '`+ email + `'
-        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%'
         order by date desc, hour desc, minute desc`
       )
       if (result.data != null || result.data.length > 0) {
@@ -246,7 +246,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -267,7 +267,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%'
         and glucose_value like '%식전'
         order by date desc, hour desc, minute desc`
       );
@@ -289,7 +289,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%'
         and glucose_value like '%식후'
         order by date desc, hour desc, minute desc`
       );
@@ -311,7 +311,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.glucose
         where email = '`+ email + `'
-        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%'
         and (glucose_value = '자기 전' or glucose_value = '기타')
         order by date desc, hour desc, minute desc`
       );
@@ -333,7 +333,7 @@ export class DiaryService {
       result.data = await entityManager.query(
         `select * from public.weight
         where email = '`+ email + `'
-        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month+`%'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%'
         order by date desc, hour desc, minute desc`
       );
       if (result.data != null || result.data.length > 0) {
@@ -432,7 +432,7 @@ export class DiaryService {
     const result = new pressureOutputDto();
     const entitymanager = getManager();
 
-    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
     // from.setHours(9, 0, 0);
     var to = new Date(from);
     to = new Date(to.setMonth(to.getMonth() + 1));
@@ -440,7 +440,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.pressure 
-        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC`
       )
       console.log(list);
@@ -486,7 +486,7 @@ export class DiaryService {
     const result = new glucoseTableOutputDto();
     const entitymanager = getManager();
 
-    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
     // from.setHours(9, 0, 0);
     var to = new Date(from);
     to = new Date(to.setMonth(to.getMonth() + 1));
@@ -494,7 +494,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.glucose 
-        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC`
       )
       console.log(list);
@@ -569,14 +569,14 @@ export class DiaryService {
     const result = new weightOutputDto();
     const entitymanager = getManager();
 
-    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
     var to = new Date(from);
     to = new Date(to.setMonth(to.getMonth() + 1));
 
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.weight 
-        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC`
       )
       console.log(list);
@@ -620,7 +620,7 @@ export class DiaryService {
     const result = new pressureOutputDto();
     const entitymanager = getManager();
 
-    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
     // from.setHours(9, 0, 0);
     var to = new Date(from);
     to = new Date(to.setMonth(to.getMonth() + 1));
@@ -628,7 +628,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.pressure 
-        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
       console.log(list);
@@ -682,7 +682,7 @@ export class DiaryService {
     const result = new glucoseOutputDto();
     const entitymanager = getManager();
 
-    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
     // from.setHours(9, 0, 0);
     var to = new Date(from);
     to = new Date(to.setMonth(to.getMonth() + 1));
@@ -690,7 +690,7 @@ export class DiaryService {
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.glucose 
-        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
       console.log(list);
@@ -741,14 +741,14 @@ export class DiaryService {
     const result = new weightOutputDto();
     const entitymanager = getManager();
 
-    var from = new Date(year.toString() + '-' + month.toString() + '-' + '1');
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
     var to = new Date(from);
     to = new Date(to.setMonth(to.getMonth() + 1));
 
     try {
       const list = await entitymanager.query(
         `SELECT * FROM public.weight 
-        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month + `%'
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
       console.log(list);
