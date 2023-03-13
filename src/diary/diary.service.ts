@@ -26,7 +26,7 @@ export class DiaryService {
       const savedPressure = await this.pressure.save(pressure);
       result.data = pressure.highpressure;
       result.ok = true;
-      console.log(pressure.highpressure + ' ' + pressure.lowpressure);
+      // console.log(pressure.highpressure + ' ' + pressure.lowpressure);
     } catch (ex) {
       console.log(ex);
       result.ok = false;
@@ -65,7 +65,7 @@ export class DiaryService {
 
       result.data = weight.weight;
       result.ok = true;
-      console.log(weight.weight);
+      // console.log(weight.weight);
     } catch (ex) {
       console.log(ex);
       result.ok = false;
@@ -527,7 +527,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         const pressure = new pressureDto();
         // console.log(from);
@@ -551,8 +551,8 @@ export class DiaryService {
         pressureList.push(pressure);
         from = new Date(from.setDate(from.getDate() + 1))
       }
-      console.log('---------------------------------')
-      console.log(pressureList)
+      // console.log('---------------------------------')
+      // console.log(pressureList)
       result.data = pressureList;
       result.ok = true;
 
@@ -581,7 +581,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         const glucose = new glucoseTableDto();
         // console.log(from);
@@ -634,8 +634,8 @@ export class DiaryService {
         glucoseList.push(glucose);
         from = new Date(from.setDate(from.getDate() + 1))
       }
-      console.log('---------------------------------')
-      console.log(glucoseList)
+      // console.log('---------------------------------')
+      // console.log(glucoseList)
       result.data = glucoseList;
       result.ok = true;
 
@@ -663,7 +663,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         const weight = new weightDto();
         // console.log(from);
@@ -685,8 +685,8 @@ export class DiaryService {
         weightList.push(weight);
         from = new Date(from.setDate(from.getDate() + 1))
       }
-      console.log('---------------------------------')
-      console.log(weightList)
+      // console.log('---------------------------------')
+      // console.log(weightList)
       result.data = weightList;
       result.ok = true;
 
@@ -714,7 +714,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         const dyslipidemia = new dyslipidemiaDto();
         // console.log(from);
@@ -745,8 +745,8 @@ export class DiaryService {
         dyslipidemiaList.push(dyslipidemia);
         from = new Date(from.setDate(from.getDate() + 1))
       }
-      console.log('---------------------------------')
-      console.log(dyslipidemiaList)
+      // console.log('---------------------------------')
+      // console.log(dyslipidemiaList)
       result.data = dyslipidemiaList;
       result.ok = true;
 
@@ -777,7 +777,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         
         var count = 0;
@@ -839,7 +839,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         var count = 0;
         var dupCount = 0;
@@ -868,8 +868,8 @@ export class DiaryService {
         
         from = new Date(from.setDate(from.getDate() + 1))
       }
-      console.log('---------------------------------')
-      console.log(glucoseList)
+      // console.log('---------------------------------')
+      // console.log(glucoseList)
       result.data = glucoseList;
       result.ok = true;
 
@@ -897,7 +897,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         
         
@@ -927,8 +927,8 @@ export class DiaryService {
         
         from = new Date(from.setDate(from.getDate() + 1))
       }
-      console.log('---------------------------------')
-      console.log(weightList)
+      // console.log('---------------------------------')
+      // console.log(weightList)
       result.data = weightList;
       result.ok = true;
 
@@ -956,7 +956,7 @@ export class DiaryService {
         where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
         ORDER BY date ASC, hour ASC, minute ASC`
       )
-      console.log(list);
+      // console.log(list);
       while (from < to) {
         
         
@@ -992,8 +992,8 @@ export class DiaryService {
         
         from = new Date(from.setDate(from.getDate() + 1))
       }
-      console.log('---------------------------------')
-      console.log(dyslipidemiaList)
+      // console.log('---------------------------------')
+      // console.log(dyslipidemiaList)
       result.data = dyslipidemiaList;
       result.ok = true;
 
