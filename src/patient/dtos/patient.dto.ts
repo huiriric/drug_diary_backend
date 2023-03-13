@@ -138,6 +138,9 @@ export class PatientInputDto {
   @ApiProperty({ type: Boolean, description: '당뇨 유무' })
   diabetes: boolean;
 
+  @ApiProperty({ type: Boolean, description: '이상지질혈증 유무' })
+  lipidemia: boolean;
+
   @ApiProperty({ type: String, description: '현재 질병' })
   currentDisease: string;
 }

@@ -2,8 +2,9 @@ import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { PatientInfo } from "src/patient/entities/patient.entity";
 import { getManager, Repository } from "typeorm";
-import { glucoseDto, glucoseTableDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, recentGlucoseOutputDto, recentpressureOutputDto, recentWeightOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
+import { dyslipidemiaDto, glucoseDto, glucoseTableDto, pressureDto, weightDto } from "./dtos/diary.dto";
+import { DiaryOutputDto, dyslipidemiaOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, recentDyslipidemiaOutputDto, recentGlucoseOutputDto, recentpressureOutputDto, recentWeightOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
+import Dyslipidemia from "./entities/dyslipidemia.entity";
 import Glucose from "./entities/glucose.entity";
 import Pressure from "./entities/pressure.entity";
 import Weight from "./entities/weight.entity";
@@ -15,6 +16,7 @@ export class DiaryService {
     @InjectRepository(Glucose) private readonly glucose: Repository<Glucose>,
     @InjectRepository(Weight) private readonly weight: Repository<Weight>,
     @InjectRepository(PatientInfo) private readonly patientInfo: Repository<PatientInfo>,
+    @InjectRepository(Dyslipidemia) private readonly dyslipidemia: Repository<Dyslipidemia>,
   ) { }
 
   async postPressure(pressure: pressureDto): Promise<DiaryOutputDto> {
@@ -68,6 +70,23 @@ export class DiaryService {
       console.log(ex);
       result.ok = false;
       result.error = '체중 정보를 저장하던 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
+  async postDyslipidemia(dyslipidemia: dyslipidemiaDto): Promise<DiaryOutputDto> {
+    const result = new DiaryOutputDto();
+
+    try {
+      const save = await this.dyslipidemia.save(dyslipidemia);
+
+      result.ok = true;
+      result.data = dyslipidemia.cholesterol;
+    } catch (error) {
+      console.log(error)
+      result.ok = false;
+      result.error = '이상지질혈증 정보를 저장하던 도중 오류가 발생했습니다.';
+      
     }
     return result;
   }
@@ -215,6 +234,29 @@ export class DiaryService {
     return result;
   }
 
+  async getDyslipidemiaAver(email: string, year: number, month: number): Promise<dyslipidemiaOutputDto> {
+    const result = new dyslipidemiaOutputDto();
+    const entityManager = getManager();
+    const beforeMonth = new Date(year, month - 1);
+    
+    try {
+      result.data = await entityManager.query(
+        `select * from public.dyslipidemia
+        where email = '`+ email + `'
+        and (to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%' or to_char(date,'YYYY-MM-DD') like '`+beforeMonth.getFullYear()+`-`+beforeMonth.getMonth()+`%')
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '이상지질혈증 평균을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
 
   //////////////////////////////////////////////////////////////////////////////////////////////////// 리스트
   async getPressureList(email: string, year: number, month: number): Promise<pressureOutputDto> {
@@ -347,6 +389,27 @@ export class DiaryService {
     return result;
   }
 
+  async getDyslipidemiaList(email: string, year: number, month: number): Promise<dyslipidemiaOutputDto> {
+    const result = new dyslipidemiaOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `select * from public.dyslipidemia
+        where email = '`+ email + `'
+        and to_char(date,'YYYY-MM-DD') like '`+year+`-`+month.toString().padStart(2,'0')+`%'
+        order by date desc, hour desc, minute desc`
+      );
+      if (result.data != null || result.data.length > 0) {
+        result.ok = true;
+      }
+    } catch (ex) {
+      console.log(ex)
+      result.ok = false;
+      result.error = '이상지질혈증 기록을 가져오는 도중 오류가 발생했습니다.'
+    }
+    return result;
+  }
+
   //////////////////////////////////////////////////////////////////////////////////////////////////// 최근 값
   async recentPressure(email: string): Promise<recentpressureOutputDto> {
 
@@ -426,6 +489,27 @@ export class DiaryService {
     }
     return result;
   }
+
+  async recentDyslipidemia(email: string): Promise<recentDyslipidemiaOutputDto> {
+
+    const result = new recentDyslipidemiaOutputDto();
+    const entityManager = getManager();
+    try {
+      result.data = await entityManager.query(
+        `SELECT * FROM public.dyslipidemia
+        where email = '`+email+`'
+        ORDER BY date desc, hour desc, minute desc
+        limit 1`
+      )
+      result.ok = true;
+    } catch (ex) {
+      result.ok = false;
+      result.error = '최근 이상지질혈증 Get 실패'
+    }
+    return result;
+  }
+
+  ////////////////////////////////////////////////////// Table
 
   async getPressureTable(email: string, year: number, month: number): Promise<pressureOutputDto> {
     const pressureList = new Array<pressureDto>();
@@ -615,6 +699,68 @@ export class DiaryService {
     return result;
   }
 
+  async getDyslipidemiaTable(email: string, year: number, month: number): Promise<dyslipidemiaOutputDto> {
+    const dyslipidemiaList = new Array<dyslipidemiaDto>();
+    const result = new dyslipidemiaOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.dyslipidemia 
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
+        ORDER BY date ASC`
+      )
+      console.log(list);
+      while (from < to) {
+        const dyslipidemia = new dyslipidemiaDto();
+        // console.log(from);
+        dyslipidemia.date = from;
+        dyslipidemia.email = email;
+        dyslipidemia.cholesterol = 0;
+        dyslipidemia.neutralFat = 0;
+        dyslipidemia.LDL = 0;
+        dyslipidemia.HDL = 0;
+        
+        var count = 0;
+
+        for (var j = 0; j < list.length; j++) {
+          if (dyslipidemia.date.getFullYear() == list[j].date.getFullYear() && dyslipidemia.date.getMonth() == list[j].date.getMonth() && dyslipidemia.date.getDate() == list[j].date.getDate()) {
+            dyslipidemia.cholesterol += parseInt(list[j].cholesterol);
+            dyslipidemia.neutralFat += parseInt(list[j].neutralFat);
+            dyslipidemia.LDL += parseInt(list[j].LDL);
+            dyslipidemia.HDL += parseInt(list[j].HDL);
+            count++;
+          }
+        }
+        
+        count != 0 ? dyslipidemia.cholesterol = Math.floor(dyslipidemia.cholesterol / count) : null;
+        count != 0 ? dyslipidemia.neutralFat = Math.floor(dyslipidemia.neutralFat / count) : null;
+        count != 0 ? dyslipidemia.LDL = Math.floor(dyslipidemia.LDL / count) : null;
+        count != 0 ? dyslipidemia.HDL = Math.floor(dyslipidemia.HDL / count) : null;
+        
+        dyslipidemiaList.push(dyslipidemia);
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      console.log('---------------------------------')
+      console.log(dyslipidemiaList)
+      result.data = dyslipidemiaList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
+
+  /////////////////////////////////////////////////// Chart
+
   async getPressureChart(email: string, year: number, month: number): Promise<pressureOutputDto> {
     const pressureList = new Array<pressureDto>();
     const result = new pressureOutputDto();
@@ -784,6 +930,71 @@ export class DiaryService {
       console.log('---------------------------------')
       console.log(weightList)
       result.data = weightList;
+      result.ok = true;
+
+    } catch (ex) {
+      console.log(ex);
+      result.ok = false;
+      result.error = ex;
+    }
+
+    return result;
+  }
+
+  async getDyslipidemiaChart(email: string, year: number, month: number): Promise<dyslipidemiaOutputDto> {
+    const dyslipidemiaList = new Array<dyslipidemiaDto>();
+    const result = new dyslipidemiaOutputDto();
+    const entitymanager = getManager();
+
+    var from = new Date(year.toString() + '-' + month.toString().padStart(2,'0') + '-' + '1');
+    var to = new Date(from);
+    to = new Date(to.setMonth(to.getMonth() + 1));
+
+    try {
+      const list = await entitymanager.query(
+        `SELECT * FROM public.dyslipidemia 
+        where email = '`+email+`' and to_char(date,'YYYY-MM-DD') like '`+ year + `-` + month.toString().padStart(2,'0') + `%'
+        ORDER BY date ASC, hour ASC, minute ASC`
+      )
+      console.log(list);
+      while (from < to) {
+        
+        
+        var count = 0;
+        var dupCount = 0;
+
+        for (var j = 0; j < list.length; j++) {
+          if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
+            count++;
+          }
+        }
+
+        for (var j = 0; j < list.length; j++) {
+          const dyslipidemia = new dyslipidemiaDto();
+        dyslipidemia.date = from;
+        dyslipidemia.email = email;
+          dyslipidemia.cholesterol = 0;
+          dyslipidemia.neutralFat = 0;
+          dyslipidemia.LDL = 0;
+          dyslipidemia.HDL = 0;
+          if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
+            dyslipidemia.cholesterol = parseInt(list[j].cholesterol);
+            dyslipidemia.neutralFat = parseInt(list[j].nestjs);
+            dyslipidemia.LDL = parseInt(list[j].LDL);
+            dyslipidemia.HDL = parseInt(list[j].HDL);
+            dyslipidemia.count = count;
+            dyslipidemia.dupCount = dupCount;
+            dyslipidemiaList.push(dyslipidemia);
+            dupCount++;
+          }
+        }
+        
+        
+        from = new Date(from.setDate(from.getDate() + 1))
+      }
+      console.log('---------------------------------')
+      console.log(dyslipidemiaList)
+      result.data = dyslipidemiaList;
       result.ok = true;
 
     } catch (ex) {

@@ -123,3 +123,41 @@ export class weightDto {
   @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
   dupCount: number;
 }
+
+export class dyslipidemiaDto {
+
+  @ApiProperty({ type: String, description: '이메일' })
+  email: string;
+
+  @ApiProperty({ type: Date, description: '날짜' })
+  date: Date;
+
+  @ApiProperty({ type: Number, description: '시' })
+  hour: number;
+
+  @ApiProperty({ type: Number, description: '분' })
+  minute: number;
+
+  @ApiProperty({ type: Number, description: '총콜레스테롤' })
+  cholesterol: number;
+
+  @ApiProperty({ type: Number, description: '중성지방' })
+  neutralFat: number;
+
+  @ApiProperty({ type: Number, description: '저밀도 콜레스테롤' })
+  LDL: number;
+
+  @ApiProperty({ type: Number, description: '고밀도 콜레스테롤' })
+  HDL: number;
+
+  @ApiProperty({ type: String, description: '메모' })
+  memo: string;
+
+  // 차트에만 필요
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  count: number;
+
+  @ApiProperty({ type: Number, description: '차트 같은 날짜 분리' })
+  dupCount: number;
+}

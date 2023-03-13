@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { CoreOutput } from "src/common/dtos/output.dto";
-import { glucoseDto, glucoseTableDto, pressureDto, weightDto } from "./diary.dto";
+import { dyslipidemiaDto, glucoseDto, glucoseTableDto, pressureDto, weightDto } from "./diary.dto";
 
 
 export class DiaryOutputDto extends CoreOutput {
@@ -30,18 +30,28 @@ export class weightOutputDto extends CoreOutput {
   data: weightDto[];
 }
 
+export class dyslipidemiaOutputDto extends CoreOutput {
+  @ApiProperty({ type: [dyslipidemiaDto], description: '이상지질혈증 기록' })
+  data: dyslipidemiaDto[];
+}
+
 export class recentpressureOutputDto extends CoreOutput {
   @ApiProperty({ type: pressureDto, description: '최근 혈압 기록' })
   data: pressureDto
-  result: Promise<any>;
+  // result: Promise<any>;
 }
 
 export class recentGlucoseOutputDto extends CoreOutput {
-  @ApiProperty({ type: glucoseDto, description: '최근 혈압 기록' })
+  @ApiProperty({ type: glucoseDto, description: '최근 혈당 기록' })
   data: glucoseDto
 }
 
 export class recentWeightOutputDto extends CoreOutput {
-  @ApiProperty({ type: weightDto, description: '최근 혈압 기록' })
+  @ApiProperty({ type: weightDto, description: '최근 체중 기록' })
   data: weightDto
+}
+
+export class recentDyslipidemiaOutputDto extends CoreOutput {
+  @ApiProperty({ type: dyslipidemiaDto, description: '최근 이상지질혈증 기록' })
+  data: dyslipidemiaDto
 }

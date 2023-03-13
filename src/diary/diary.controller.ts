@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Param, Post } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { DiaryService } from "./diary.service";
-import { glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
-import { DiaryOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, recentGlucoseOutputDto, recentpressureOutputDto, recentWeightOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
+import { dyslipidemiaDto, glucoseDto, pressureDto, weightDto } from "./dtos/diary.dto";
+import { DiaryOutputDto, dyslipidemiaOutputDto, glucoseOutputDto, glucoseTableOutputDto, pressureOutputDto, recentDyslipidemiaOutputDto, recentGlucoseOutputDto, recentpressureOutputDto, recentWeightOutputDto, weightOutputDto } from "./dtos/diary.output.dto";
 
 @Controller('diary')
 export class DiaryController {
@@ -38,6 +38,17 @@ export class DiaryController {
   })
   async postWeight(@Body() weight: weightDto): Promise<DiaryOutputDto> {
     return this.diaryService.postWeight(weight);
+  }
+
+  @Post('postDyslipidemia')
+  @ApiBody({ type: dyslipidemiaDto })
+  @ApiResponse({
+    status: 200,
+    description: '체중 정보 입력 성공',
+    type: weightDto
+  })
+  async postDyslipidemia(@Body() dyslipidemia: dyslipidemiaDto): Promise<DiaryOutputDto> {
+    return this.diaryService.postDyslipidemia(dyslipidemia);
   }
 
   
@@ -145,6 +156,22 @@ export class DiaryController {
     return this.diaryService.getWeightAver(email, year, month);
   }
 
+  @Get('getDyslipidemiaAver/:email/:year/:month')
+  @ApiOperation({
+    summary: '해당 이메일의 이상지질혈증 평균 조회',
+    description: '해당 이메일의 이상지질혈증 평균 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '이상지질혈증 평균 조회 성공',
+    type: pressureOutputDto
+  })
+  getDyslipidemiaAver(
+    @Param('email') email: string, @Param('year') year: number,@Param('month') month: number,
+  ): Promise<dyslipidemiaOutputDto> {
+    return this.diaryService.getDyslipidemiaAver(email, year, month);
+  }
+
   
 
 
@@ -250,6 +277,23 @@ export class DiaryController {
     return this.diaryService.getWeightList(email, year, month);
   }
 
+
+  @Get('getDyslipidemiaList/:email/:year/:month')
+  @ApiOperation({
+    summary: '해당 이메일의 이상지질혈증 기록 조회',
+    description: '해당 이메일의 이상지질혈증 기록 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '이상지질혈증 기록 조회 성공',
+    type: dyslipidemiaOutputDto
+  })
+  getDyslipidemiaList(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<dyslipidemiaOutputDto> {
+    return this.diaryService.getDyslipidemiaList(email, year, month);
+  }
+
   
 
 
@@ -325,6 +369,23 @@ export class DiaryController {
   }
 
 
+  @Get('recentDyslipidemia/:email')
+  @ApiOperation({
+    summary: '최근 이상지질혈증 기록 조회',
+    description: '최근 이상지질혈증 기록 조회'
+  })
+  @ApiResponse({
+  status: 200,
+  description: '최근 이상지질혈증 기록 조회 성공',
+  type: recentDyslipidemiaOutputDto
+  })
+    recentDyslipidemia(
+  @Param('email') email: string
+  ): Promise<recentDyslipidemiaOutputDto> {
+    return this.diaryService.recentDyslipidemia(email);
+  }
+
+
 
 
 
@@ -369,12 +430,28 @@ export class DiaryController {
   @ApiResponse({
     status: 200,
     description: '체중 테이블 조회 성공',
-    type: glucoseTableOutputDto
+    type: weightOutputDto
   })
   getWeightTable(
     @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
   ): Promise<weightOutputDto> {
     return this.diaryService.getWeightTable(email, year, month);
+  }
+
+  @Get('getDyslipidemiaTable/:email/:year/:month')
+  @ApiOperation({
+    summary: '이상지질혈증 테이블 조회',
+    description: '이상지질혈증 테이블 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '이상지질혈증 테이블 조회 성공',
+    type: dyslipidemiaOutputDto
+  })
+  getDyslipidemiaTable(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<dyslipidemiaOutputDto> {
+    return this.diaryService.getDyslipidemiaTable(email, year, month);
   }
 
   
@@ -429,6 +506,22 @@ export class DiaryController {
     @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
   ): Promise<weightOutputDto> {
     return this.diaryService.getWeightChart(email, year, month);
+  }
+
+  @Get('getDyslipidemiaChart/:email/:year/:month')
+  @ApiOperation({
+    summary: '이상지질혈증 차트 조회',
+    description: '이상지질혈증 차트 조회'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '이상지질혈증 차트 조회 성공',
+    type: dyslipidemiaOutputDto
+  })
+  getDyslipidemiaChart(
+    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
+  ): Promise<dyslipidemiaOutputDto> {
+    return this.diaryService.getDyslipidemiaChart(email, year, month);
   }
 
 }

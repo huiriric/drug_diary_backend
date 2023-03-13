@@ -18,6 +18,7 @@ import Glucose from './diary/entities/glucose.entity';
 import Weight from './diary/entities/weight.entity';
 import { DiaryModule } from './diary/diary.module';
 import { ScheduleModule } from './schedule/schedule.module';
+import Dyslipidemia from './diary/entities/dyslipidemia.entity';
 
 @Module({
   imports: [
@@ -41,7 +42,8 @@ import { ScheduleModule } from './schedule/schedule.module';
         Schedule,
         Pressure,
         Glucose,
-        Weight
+        Weight,
+        Dyslipidemia
       ],
     }),
     PatientModule,
