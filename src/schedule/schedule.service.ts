@@ -36,7 +36,7 @@ export class ScheduleService {
       result.ok = false;
       result.error = '스케쥴 등록 실패'
     }
-    console.log(' result>> ', result);
+    // console.log(' result>> ', result);
     return result;
   }
 

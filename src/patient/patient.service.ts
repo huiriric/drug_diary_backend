@@ -316,7 +316,7 @@ export class PatientService {
         })
         .getMany();
 
-      console.log(patientlist);
+      // console.log(patientlist);
 
       const idList = [];
       for (const i of patientlist) {
@@ -324,7 +324,7 @@ export class PatientService {
       }
       idList.sort((a, b) => b - a);
 
-      console.log(`idList: ${idList}`);
+      // console.log(`idList: ${idList}`);
 
       for (const i of idList) {
         const query = await this.report
@@ -372,7 +372,7 @@ export class PatientService {
         list.push(row);
       }
 
-      console.log(list);
+      // console.log(list);
       result.list = list;
       result.ok = true;
     } catch (ex) {
@@ -528,8 +528,8 @@ export class PatientService {
   async withdraw(withdraw: withdrawDto): Promise<CoreOutput> {
     const result = new CoreOutput();
     const email = withdraw.email
-    console.log('withdraw: ' + withdraw);
-    console.log('email: ' + email);
+    // console.log('withdraw: ' + withdraw);
+    // console.log('email: ' + email);
     try {
       await this.patientInfo.delete({
         email: email,
