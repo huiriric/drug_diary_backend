@@ -90,6 +90,9 @@ export class PatientInfo extends CoreEntity {
   diabetes: boolean;
 
   @Column({ nullable: true })
+  lipidemia: boolean;
+
+  @Column({ nullable: true })
   token: string;
 
   @Column({ nullable: true })

@@ -181,6 +181,7 @@ export class PatientService {
         exist.currentDisease = inputData.currentDisease
         exist.highpress = inputData.highpress
         exist.diabetes = inputData.diabetes
+        exist.lipidemia = inputData.lipidemia
       }
       await this.patientInfo.save(exist);
       result.ok = true;
