@@ -86,6 +86,9 @@ export class PatientInfoDto {
   @ApiProperty({ type: Boolean })
   diabetes: boolean;
 
+  @ApiProperty({ type: Boolean })
+  lipidemia: boolean;
+
   @ApiProperty({ type: String })
   token: string;
 
