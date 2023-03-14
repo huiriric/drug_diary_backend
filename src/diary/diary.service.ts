@@ -979,7 +979,7 @@ export class DiaryService {
           dyslipidemia.HDL = 0;
           if (from.getFullYear() == list[j].date.getFullYear() && from.getMonth() == list[j].date.getMonth() && from.getDate() == list[j].date.getDate()) {
             dyslipidemia.cholesterol = parseInt(list[j].cholesterol);
-            dyslipidemia.neutralFat = parseInt(list[j].nestjs);
+            dyslipidemia.neutralFat = parseInt(list[j].neutralFat);
             dyslipidemia.LDL = parseInt(list[j].LDL);
             dyslipidemia.HDL = parseInt(list[j].HDL);
             dyslipidemia.count = count;
