@@ -129,7 +129,7 @@ export class PatientService {
       } else {
         result.patientInfo = password;
         result.ok = true;
-        result.error = '로그인 되었습니다.';
+        result.error = result.patientInfo.email + ' 로그인 되었습니다.';
         password.token = patientData.token;
         await this.patientInfo.save(password);
         console.log(result.error);
