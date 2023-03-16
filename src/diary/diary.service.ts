@@ -41,7 +41,7 @@ export class DiaryService {
     try {
       const savedGlucose = await this.glucose.save(glucose);
       result.data = glucose.glucose;
-      console.log(glucose.glucose_value + ' ' + glucose.glucose);
+      // console.log(glucose.glucose_value + ' ' + glucose.glucose);
       result.ok = true;
     } catch (ex) {
       console.log(ex);
@@ -801,7 +801,7 @@ export class DiaryService {
               pressure.count = count;
               pressure.dupCount = dupCount;
               pressureList.push(pressure);
-              console.log('pressure ' + pressure.lowpressure + ' ' + pressure.highpressure + ', dupCount: ' + pressure.dupCount);
+              // console.log('pressure ' + pressure.lowpressure + ' ' + pressure.highpressure + ', dupCount: ' + pressure.dupCount);
               dupCount++;
             }
           }
