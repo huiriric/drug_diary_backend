@@ -17,6 +17,7 @@ import {
   PatientInputDto,
   PatientLoginDto,
   PatientSignUpDto,
+  tokenLoginDto,
   withdrawDto,
 } from './dtos/patient.dto';
 import Patient, { PatientInfo } from './entities/patient.entity';
@@ -97,8 +98,23 @@ export class PatientController {
     type: CoreOutput,
   })
   @ApiBody({ type: PatientLoginDto })
-  async login(@Body() patientLoginDto: PatientLoginDto): Promise<CoreOutput> {
+  async login(@Body() patientLoginDto: PatientLoginDto): Promise<PatientLoginOutputDto> {
     return this.patientService.login(patientLoginDto);
+  }
+
+  @Post('tokenLogin')
+  @ApiOperation({
+    summary: '환자 토큰 로그인',
+    description: '환자 토큰 로그인',
+  })
+  @ApiResponse({
+    status: 201,
+    description: '로그인 성공',
+    type: CoreOutput,
+  })
+  @ApiBody({ type: tokenLoginDto })
+  async tokenLogin(@Body() token: tokenLoginDto): Promise<PatientLoginOutputDto> {
+    return this.patientService.tokenLogin(token);
   }
 
   @Post('signUp')
