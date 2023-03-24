@@ -159,6 +159,11 @@ export class PatientLoginDto {
   token: string;
 }
 
+export class tokenLoginDto {
+  @ApiProperty({ type: String, description: 'Firebase Token' })
+  token: string;
+}
+
 export class PatientFindPassDto {
   @ApiProperty({ type: String, description: '환자(리포터) 메일' })
   email: string;

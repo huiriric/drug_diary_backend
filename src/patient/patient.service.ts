@@ -11,6 +11,7 @@ import {
   PatientInputDto,
   PatientLoginDto,
   PatientSignUpDto,
+  tokenLoginDto,
   withdrawDto,
 } from './dtos/patient.dto';
 import Patient, { PatientInfo, Notify } from './entities/patient.entity';
@@ -134,6 +135,28 @@ export class PatientService {
         await this.patientInfo.save(password);
         console.log(result.error);
       }
+    }
+    return result;
+  }
+
+  async tokenLogin(token: tokenLoginDto): Promise<PatientLoginOutputDto> {
+    const result = new PatientLoginOutputDto();
+
+    try {
+      const exist = await this.patientInfo.findOne({
+        token: token.token
+      });
+      if (exist) {
+        result.patientInfo = exist;
+        result.ok = true;
+      } else {
+        result.ok = false;
+        result.error = '해당 토큰에 연결된 사용자 정보가 없습니다.'
+      }
+    } catch (error) {
+      console.log(error)
+      result.ok = false;
+      result.error = '토근 로그인 중 오류가 발생했습니다.'
     }
     return result;
   }
