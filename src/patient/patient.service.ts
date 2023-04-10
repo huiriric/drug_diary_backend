@@ -46,6 +46,8 @@ import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
 import Schedule from 'src/schedule/entities/schedule.entity';
 import { sign } from 'crypto';
 import { diaryListOutputDto, diaryOutputDto } from 'src/report/dtos/diaryoutput.dto';
+import { weightDto } from 'src/diary/dtos/diary.dto';
+import Weight from 'src/diary/entities/weight.entity';
 
 @Injectable()
 export class PatientService {
@@ -64,6 +66,7 @@ export class PatientService {
     @InjectRepository(MediCare)
     private readonly mediCare: Repository<MediCare>,
     @InjectRepository(Schedule) private readonly schedule: Repository<Schedule>,
+    @InjectRepository(Weight) private readonly weight: Repository<Weight>,
 
     private mailService: MailService,
   ) { }
@@ -189,6 +192,9 @@ export class PatientService {
 
   async patientInput(inputData: PatientInputDto): Promise<PatientInputOutputDto> {
     const result = new PatientInputOutputDto();
+    const weightRecord = new weightDto();
+    const today = new Date();
+    
 
     try {
       const exist = await this.patientInfo.findOne({
@@ -207,6 +213,16 @@ export class PatientService {
         exist.lipidemia = inputData.lipidemia
       }
       await this.patientInfo.save(exist);
+
+      // 기록에 저장
+      weightRecord.email = exist.email;
+      weightRecord.date = new Date(today.getFullYear(), today.getMonth(), today.getDate(),9)
+      weightRecord.hour = today.getHours();
+      weightRecord.minute = today.getMinutes();
+      weightRecord.weight = exist.weight;
+      weightRecord.memo = null;
+      await this.weight.save(weightRecord);
+
       result.ok = true;
       result.patientInfo = exist;
 
