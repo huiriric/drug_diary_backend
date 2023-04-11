@@ -142,6 +142,29 @@ export class PatientService {
     return result;
   }
 
+  async logout(id: number): Promise<CoreOutput> {
+    const result = new CoreOutput();
+
+    try {
+      var user = await this.patientInfo.findOne({
+        id: id
+      });
+      if (user) {
+        user.token = null;
+        await this.patientInfo.save(user);
+        result.ok = true;
+      } else {
+        result.ok = false;
+      }
+      
+    } catch (ex) {
+      console.log(ex);
+      result.error = '로그아웃 도중 오류가 발생했습니다.'
+      result.ok = false;
+    }
+    return result;
+  }
+
   async tokenLogin(token: tokenLoginDto): Promise<PatientLoginOutputDto> {
     const result = new PatientLoginOutputDto();
 

@@ -102,6 +102,16 @@ export class PatientController {
     return this.patientService.login(patientLoginDto);
   }
 
+  @Get('logout/:id')
+  @ApiOperation({
+    summary: '로그아웃',
+    description: '로그아웃',
+  })
+  @ApiResponse({ status: 200, description: '로그아웃 성공' })
+  logout(@Param('id') id: number): Promise<CoreOutput> {
+    return this.patientService.logout(id);
+  }
+
   @Post('tokenLogin')
   @ApiOperation({
     summary: '환자 토큰 로그인',
