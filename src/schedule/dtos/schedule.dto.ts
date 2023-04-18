@@ -75,3 +75,8 @@ export class notificationDto {
   @ApiProperty({ type: String, description: 'body' })
   body: string;
 }
+
+export class OCRDto {
+  @ApiProperty({ type: String, description: 'prompt' })
+  prompt: string;
+}
