@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post } from "@nestjs/common";
-import { ApiBody, ApiResponse } from "@nestjs/swagger";
-import { getScheduleDto, ScheduleDto } from "./dtos/schedule.dto";
-import { getScheduleOutputDto, ScheduleOutputDto } from "./dtos/schedule.output.dto";
+import { ApiBody, ApiOperation, ApiResponse } from "@nestjs/swagger";
+import { getScheduleDto, OCRDto, ScheduleDto } from "./dtos/schedule.dto";
+import { getScheduleOutputDto, OCROutputDto, ScheduleOutputDto } from "./dtos/schedule.output.dto";
 import { ScheduleService } from "./schedule.service";
 import * as firebase from 'firebase-admin';
 import { getRepository } from "typeorm";
@@ -77,6 +77,18 @@ export class ScheduleController {
     }
 
     return Promise.all([await firebase.messaging().sendToDevice(token, payload)]);
+  }
+
+  @Post('getOCRresult')
+  @ApiOperation({
+    summary: 'OCRresult',
+    description: 'OCRresult'
+  })
+  @ApiResponse({
+    status: 200, description: 'OCRresult 성공'
+  })
+  getOCRresult(@Body() prompt: OCRDto): Promise<OCROutputDto> {
+    return this.scheduleService.getOCRresult(prompt.prompt);
   }
 
   
