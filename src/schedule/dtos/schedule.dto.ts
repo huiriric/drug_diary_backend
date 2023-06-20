@@ -80,3 +80,16 @@ export class OCRDto {
   @ApiProperty({ type: String, description: 'prompt' })
   prompt: string;
 }
+
+export class medicineApiDto {
+  @ApiProperty({ type: String, description: '약 이름' })
+  name: string;
+
+  @ApiProperty({ type: String, description: '약 이미지' })
+  image: string;
+}
+
+export class getImgDto {
+  @ApiProperty({ type: [String], description: '약 이름 리스트'})
+  list: string[]
+}

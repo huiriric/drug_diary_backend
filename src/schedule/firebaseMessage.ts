@@ -24,7 +24,7 @@ export async function sendRecur(title: string) {
   const startday = new Date(year, month, day)
   const tokenDrugMap = new Map<string, any[]>();
 
-  console.log(hour + ': ' + minute);
+  // console.log(hour + ': ' + minute);
   const list = await getRepository(Schedule).find({
     day: startday
   })
