@@ -1,4 +1,4 @@
-serviceAccountkey.json
+serviceAccountKey.json
 
 # compiled output
 /dist
@@ -34,4 +34,4 @@ lerna-debug.log*
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-install
+package-lock.json

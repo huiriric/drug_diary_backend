@@ -55,3 +55,12 @@ export default class Schedule extends CoreEntity {
   @Column()
   color: string;
 }
+
+@Entity()
+export class medicineApi extends CoreEntity {
+  @Column({nullable: true})
+  name: string;
+
+  @Column({nullable: true})
+  image: string;
+}
