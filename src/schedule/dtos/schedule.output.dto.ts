@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { CoreOutput } from "src/common/dtos/output.dto";
+import { medicineApi } from "../entities/schedule.entity";
 import { ScheduleDto } from "./schedule.dto";
 
 
@@ -20,4 +21,17 @@ export class getScheduleOutputDto extends CoreOutput {
 export class OCROutputDto extends CoreOutput {
   @ApiProperty({ type: [String], description: '약 리스트' })
   list: string[];
+}
+
+export class mediImg {
+  @ApiProperty({ type: String })
+  name: string;
+
+  @ApiProperty({ type: String })
+  image: string;
+}
+
+export class mediImgOutputDto extends CoreOutput {
+  @ApiProperty({ type: [mediImg] })
+  list: mediImg[]
 }
