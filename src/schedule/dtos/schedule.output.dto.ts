@@ -33,5 +33,5 @@ export class mediImg {
 
 export class mediImgOutputDto extends CoreOutput {
   @ApiProperty({ type: [mediImg] })
-  list: mediImg[]
+  list: (string | string[])[]
 }
