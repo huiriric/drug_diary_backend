@@ -44,7 +44,7 @@ export class DiaryController {
   @ApiBody({ type: dyslipidemiaDto })
   @ApiResponse({
     status: 200,
-    description: '체중 정보 입력 성공',
+    description: '이상지질혈증 정보 입력 성공',
     type: weightDto
   })
   async postDyslipidemia(@Body() dyslipidemia: dyslipidemiaDto): Promise<DiaryOutputDto> {
