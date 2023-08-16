@@ -19,6 +19,7 @@ import Weight from './diary/entities/weight.entity';
 import { DiaryModule } from './diary/diary.module';
 import { ScheduleModule } from './schedule/schedule.module';
 import Dyslipidemia from './diary/entities/dyslipidemia.entity';
+import { MedraCode } from './common/entities/medra.entity';
 
 @Module({
   imports: [
@@ -44,7 +45,8 @@ import Dyslipidemia from './diary/entities/dyslipidemia.entity';
         Glucose,
         Weight,
         Dyslipidemia,
-        medicineApi
+        medicineApi,
+        MedraCode
       ],
     }),
     PatientModule,
