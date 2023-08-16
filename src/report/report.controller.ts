@@ -108,6 +108,16 @@ export class ReportController {
     return this.reportService.getSymptomsByReportId(reportId);
   }
 
+  @Get('searchMedra/:search')
+  @ApiResponse({
+    status: 200,
+    description: '증상 검색 성공',
+  })
+  @ApiOperation({ summary: '증상 검색', description: '증상 검색' })
+  searchSymptom(@Param('search') search: string) {
+    return this.reportService.searchSymptom(search);
+  }
+
   
 
   // @Get('rId/:reportId')

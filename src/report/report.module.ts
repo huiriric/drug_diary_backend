@@ -7,6 +7,7 @@ import { ReportController } from './report.controller';
 import { ReportService } from './report.service';
 import Patient from 'src/patient/entities/patient.entity';
 import MediCare from './entities/mediCare.entity';
+import { MedraCode } from 'src/report/entities/medra.entity';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import MediCare from './entities/mediCare.entity';
       Symptom,
       Patient,
       MediCare,
+      MedraCode
     ]),
   ],
   controllers: [ReportController],

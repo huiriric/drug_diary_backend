@@ -1,5 +1,5 @@
+import { CoreEntity } from "src/common/entities/core.entity";
 import { Column, Entity } from "typeorm";
-import { CoreEntity } from "./core.entity";
 
 
 @Entity()
@@ -12,5 +12,8 @@ export class MedraCode extends CoreEntity {
 
   @Column({ nullable: true })
   k_llt: string;
+
+  @Column({ nullable: true })
+  search: string;
   
 }
