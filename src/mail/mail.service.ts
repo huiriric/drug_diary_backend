@@ -71,11 +71,10 @@ export class MailService {
             background: #f2f2f2;
             margin: 40px 0;
             display: flex;
-            align-items: center;
             padding: 0 27px;
           "
         >
-          <p>`+`${pass}`+`</p>
+          <p style="margin: auto;">`+`${pass}`+`</p>
         </div>
         <div
           style="
