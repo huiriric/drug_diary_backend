@@ -75,7 +75,7 @@ export class MailService {
             padding: 0 27px;
           "
         >
-          <p style="padding-top: 5px">000000</p>
+          <p style="padding-top: 5px">`+`${pass}`+`</p>
         </div>
         <div
           style="
