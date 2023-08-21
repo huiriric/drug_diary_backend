@@ -165,7 +165,7 @@ export class ReportService {
         where: findList
       })
       result.list = list;
-      console.log(result.list)
+      result.ok = true;
     } catch (e) {
       console.log(e)
       result.ok = false;
