@@ -25,7 +25,8 @@ export class MailService {
   async sendPass(email: string, pass: string) {
     const baseUrl = 'http://localhost:3800';
 
-    const mailOptions: EmailOptions = {
+    const mailOptions = {
+      from: 'Drug Diary <smtp.herings@gmail.com>',
       to: email,
       subject: '<Drug Diary> 새로운 비밀번호',
       html: `<div width="100%">
