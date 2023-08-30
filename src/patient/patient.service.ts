@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
 import {
+  KakaoCheckDto,
   NotifyDto,
   patientChangePassDto,
   PatientDto,
@@ -208,6 +209,61 @@ export class PatientService {
       console.log(ex);
       result.ok = false;
       result.error = 'sign up 하는 도중 오류가 발생했습니다.';
+    }
+
+    return result;
+  }
+
+  async kakaoSignCheck(signUpData: KakaoCheckDto): Promise<patientSignupOutputDto> {
+    const result = new patientSignupOutputDto();
+    /*
+    if 이미 있는 아이디
+      if kakao id가 없으면
+        kakao id 추가
+        result.ok = false;
+      else
+        result.error = '이미 존재하는 이메일 주소입니다.';
+        result.ok = false;
+      프론트에서 로그인 진행
+    else
+      result.ok = true
+      result.patientInfo
+      프론트에서 새로 가입
+    
+    return result
+    */
+    
+    console.log(signUpData);
+    
+    try {
+      const exist = await this.patientInfo.findOne({
+        email: signUpData.email
+      })
+      if (exist) {
+        if (exist.kakaoId) {
+          result.error = '이미 존재하는 이메일 주소입니다.'
+          console.log('이미 존재하는 카카오 계정');
+          exist.token = signUpData.token;
+          await this.patientInfo.save(exist);
+        } else {
+          console.log(signUpData.token);
+          exist.kakaoId = signUpData.kakaoId;
+          exist.token = signUpData.token;
+          await this.patientInfo.save(exist);
+          result.error = '카카오 ID가 추가되었습니다.'
+          console.log('이미 존재하는 계정에 카카오 ID 추가')
+        }
+        //로그인 진행
+        result.ok = false;
+        result.patientInfo = exist;
+
+      } else {
+        const user = await this.patientInfo.save(signUpData);
+        result.patientInfo = user;
+        result.ok = true;
+      }
+    } catch (e) {
+      console.log(e)
     }
 
     return result;
