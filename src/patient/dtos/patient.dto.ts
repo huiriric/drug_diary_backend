@@ -113,6 +113,17 @@ export class PatientSignUpDto {
   token: string;
 }
 
+export class KakaoCheckDto {
+  @ApiProperty({ type: String, description: '카카오 메일' })
+  email: string;
+
+  @ApiProperty({ type: String, description: '카카오 ID' })
+  kakaoId: string;
+
+  @ApiProperty({ type: String, description: 'Firebase Token' })
+  token: string;
+}
+
 export class PatientInputDto {
   @ApiProperty({ type: String, description: '이메일' })
   email: string;

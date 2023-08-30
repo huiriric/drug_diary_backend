@@ -3,12 +3,10 @@ import {
   Get,
   Post,
   Body,
-  Req,
-  Put,
-  Delete,
   Param,
 } from '@nestjs/common';
 import {
+  KakaoCheckDto,
   patientChangePassDto,
   PatientDto,
   PatientFindEmailDto,
@@ -20,35 +18,24 @@ import {
   tokenLoginDto,
   withdrawDto,
 } from './dtos/patient.dto';
-import Patient, { PatientInfo } from './entities/patient.entity';
 import { PatientService } from './patient.service';
 import {
   ApiResponse,
-  ApiOkResponse,
-  ApiUnauthorizedResponse,
   ApiBody,
   ApiOperation,
-  ApiCreatedResponse,
-  ApiProperty,
 } from '@nestjs/swagger';
 import {
   NotifyListOutputDto,
-  PatientAddOutputDto,
   PatientFindEmailOutputDto,
   PatientInputOutputDto,
-  PatientListOutputDto,
   PatientLoginOutputDto,
-  PatientOutputDto,
   patientSignupOutputDto,
 } from './dtos/patient.output.dto';
-import { MedicineDto } from '../report/dtos/medicine.dto';
-import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 // import { diaryListOutputDto } from 'src/report/dtos/diaryoutput.dto';
 import { OneReportOutputDto } from 'src/report/dtos/reportoutput.dto';
 import {
   delMediDto,
-  getMediDto,
   MediCareDto,
 } from 'src/report/dtos/mediCare.dto';
 import { MediCareOutputDto } from 'src/report/dtos/mediCareOutput.dto';
@@ -139,6 +126,20 @@ export class PatientController {
   ): Promise<patientSignupOutputDto> {
     return this.
       patientService.signUp(patientSignUpDto);
+  }
+
+  @Post('kakaoSignCheck')
+  @ApiOperation({
+    summary: '카카오 가입, 로그인 체크',
+    description: '카카오 가입, 로그인 체크',
+  })
+  @ApiResponse({ status: 201, description: '체크 성공', type: patientSignupOutputDto })
+  @ApiBody({ type: KakaoCheckDto })
+  async kakaoSignCheck(
+    @Body() signUpData: KakaoCheckDto
+  ): Promise<patientSignupOutputDto> {
+    console.log(signUpData)
+    return this.patientService.kakaoSignCheck(signUpData);
   }
 
   @Post('input')
