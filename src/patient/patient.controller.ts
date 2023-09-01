@@ -306,4 +306,18 @@ export class PatientController {
     return this.patientService.noticheckFalse();
   }
 
+  @Get('connectivity')
+  @ApiOperation({
+    summary: '인터넷 연결 확인',
+    description: '인터넷 연결 확인'
+  })
+  @ApiResponse({
+    status: 200,
+    description: '인터넷 연결 성공',
+    type: Boolean
+  })
+  async checkConnection(): Promise<Boolean> {
+    return true;
+  }
+
 }
