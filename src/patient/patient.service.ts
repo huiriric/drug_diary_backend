@@ -49,6 +49,9 @@ import { sign } from 'crypto';
 import { diaryListOutputDto, diaryOutputDto } from 'src/report/dtos/diaryoutput.dto';
 import { weightDto } from 'src/diary/dtos/diary.dto';
 import Weight from 'src/diary/entities/weight.entity';
+import Dyslipidemia from 'src/diary/entities/dyslipidemia.entity';
+import Glucose from 'src/diary/entities/glucose.entity';
+import Pressure from 'src/diary/entities/pressure.entity';
 
 @Injectable()
 export class PatientService {
@@ -68,6 +71,9 @@ export class PatientService {
     private readonly mediCare: Repository<MediCare>,
     @InjectRepository(Schedule) private readonly schedule: Repository<Schedule>,
     @InjectRepository(Weight) private readonly weight: Repository<Weight>,
+    @InjectRepository(Dyslipidemia) private readonly dyslipidemia: Repository<Dyslipidemia>,
+    @InjectRepository(Glucose) private readonly glucose: Repository<Glucose>,
+    @InjectRepository(Pressure) private readonly pressure: Repository<Pressure>,
 
     private mailService: MailService,
   ) { }
@@ -649,12 +655,25 @@ export class PatientService {
     // console.log('withdraw: ' + withdraw);
     // console.log('email: ' + email);
     try {
-      await this.patientInfo.delete({
+      const pi = await this.patientInfo.delete({
         email: email,
       });
-      await this.schedule.delete({
+      const sc = await this.schedule.delete({
         email: email,
       });
+      const w = await this.weight.delete({
+        email: email
+      })
+      const gl = await this.glucose.delete({
+        email: email
+      })
+      const pr = await this.pressure.delete({
+        email: email
+      })
+      const lp = await this.dyslipidemia.delete({
+        email: email
+      })
+      console.log(pi, sc, w, gl, pr, lp);
       result.ok = true;
       console.log('탈퇴가 완료되었습니다.');
     } catch (ex) {
