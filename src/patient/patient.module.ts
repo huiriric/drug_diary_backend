@@ -11,6 +11,9 @@ import Schedule from 'src/schedule/entities/schedule.entity';
 import Patient, { Notify, PatientInfo } from './entities/patient.entity';
 import { PatientController } from './patient.controller';
 import { PatientService } from './patient.service';
+import Dyslipidemia from 'src/diary/entities/dyslipidemia.entity';
+import Glucose from 'src/diary/entities/glucose.entity';
+import Pressure from 'src/diary/entities/pressure.entity';
 
 @Module({
   imports: [
@@ -23,7 +26,11 @@ import { PatientService } from './patient.service';
       Symptom,
       MediCare,
       Schedule,
-      Weight
+      Weight,
+      Glucose,
+      Pressure,
+      Dyslipidemia,
+
     ]),
   ],
   controllers: [PatientController],
