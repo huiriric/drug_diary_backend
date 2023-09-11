@@ -142,6 +142,21 @@ export class PatientController {
     return this.patientService.kakaoSignCheck(signUpData);
   }
 
+  @Post('kakaoSign')
+  @ApiOperation({
+    summary: '카카오 가입',
+    description: '카카오 가입'
+  })
+  @ApiResponse({
+    status: 201, description: '가입 성공', type: patientSignupOutputDto
+  })
+  @ApiBody({ type: KakaoCheckDto })
+  async kakaoSignup(
+    @Body() signUpData: KakaoCheckDto
+  ): Promise<patientSignupOutputDto> {
+    return this.patientService.kakaoSignup(signUpData);
+  }
+
   @Post('input')
   @ApiOperation({
     summary: '환자 기본정보 입력',

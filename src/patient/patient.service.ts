@@ -264,14 +264,30 @@ export class PatientService {
         result.patientInfo = exist;
 
       } else {
-        const user = await this.patientInfo.save(signUpData);
-        result.patientInfo = user;
+        // const user = await this.patientInfo.save(signUpData);
+        // result.patientInfo = user;
         result.ok = true;
       }
     } catch (e) {
       console.log(e)
     }
 
+    return result;
+  }
+
+  async kakaoSignup(signupData: KakaoCheckDto): Promise<patientSignupOutputDto> {
+    const result = new patientSignupOutputDto();
+
+    try {
+      var signup = await this.patientInfo.save(signupData);
+      result.patientInfo = signup;
+      result.ok = true;
+      console.log(signup)
+    } catch (e) {
+      console.log(e)
+      result.ok = false;
+
+    }
     return result;
   }
 
