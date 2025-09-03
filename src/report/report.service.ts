@@ -4,7 +4,7 @@ import { CoreOutput } from '../common/dtos/output.dto';
 
 import Medicine from 'src/report/entities/medicine.entity';
 import Symptom from 'src/report/entities/symptom.entity';
-import { getRepository, Repository } from 'typeorm';
+import { getRepository, Like, Repository } from 'typeorm';
 import { MedicineDto } from './dtos/medicine.dto';
 import { SymptomDto } from 'src/report/dtos/symptom.dto';
 import {
@@ -19,6 +19,8 @@ import Report from './entities/report.entity';
 import Patient from 'src/patient/entities/patient.entity';
 import { ScheduleDto } from '../schedule/dtos/schedule.dto';
 import Schedule from '../schedule/entities/schedule.entity';
+import { medraListDto } from 'src/report/dtos/medra.dto';
+import { MedraCode } from 'src/report/entities/medra.entity';
 
 @Injectable()
 export class ReportService {
@@ -28,6 +30,7 @@ export class ReportService {
     @InjectRepository(Symptom) private readonly symptoms: Repository<Symptom>,
     @InjectRepository(Report) private readonly reports: Repository<Report>,
     @InjectRepository(Patient) private readonly patients: Repository<Patient>,
+    @InjectRepository(MedraCode) private readonly medraCode: Repository<MedraCode>,
   ) { }
 
   async addMedicine(medicine: MedicineDto): Promise<MedicineAddOutputDto> {
@@ -147,4 +150,27 @@ export class ReportService {
   //     }
   //     return result;
   // }
+
+  async searchSymptom(search: string): Promise<medraListDto> {
+    const result = new medraListDto();
+    var findList = [];
+    var words = search.split(' ')
+    words.forEach((e) => 
+      findList.push({ search: Like('%'+e+'%') })
+    )
+
+    try {
+      var list = await this.medraCode.find({
+        select: ['m_code', 'k_llt'],
+        where: findList
+      })
+      result.list = list;
+      result.ok = true;
+    } catch (e) {
+      console.log(e)
+      result.ok = false;
+      result.error = '증상을 검색하던 도중 오류가 발생했습니다'
+    }
+    return result;
+  }
 }

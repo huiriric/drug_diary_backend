@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CoreOutput } from '../common/dtos/output.dto';
 import {
+  KakaoCheckDto,
   NotifyDto,
   patientChangePassDto,
   PatientDto,
@@ -48,6 +49,9 @@ import { sign } from 'crypto';
 import { diaryListOutputDto, diaryOutputDto } from 'src/report/dtos/diaryoutput.dto';
 import { weightDto } from 'src/diary/dtos/diary.dto';
 import Weight from 'src/diary/entities/weight.entity';
+import Dyslipidemia from 'src/diary/entities/dyslipidemia.entity';
+import Glucose from 'src/diary/entities/glucose.entity';
+import Pressure from 'src/diary/entities/pressure.entity';
 
 @Injectable()
 export class PatientService {
@@ -67,6 +71,9 @@ export class PatientService {
     private readonly mediCare: Repository<MediCare>,
     @InjectRepository(Schedule) private readonly schedule: Repository<Schedule>,
     @InjectRepository(Weight) private readonly weight: Repository<Weight>,
+    @InjectRepository(Dyslipidemia) private readonly dyslipidemia: Repository<Dyslipidemia>,
+    @InjectRepository(Glucose) private readonly glucose: Repository<Glucose>,
+    @InjectRepository(Pressure) private readonly pressure: Repository<Pressure>,
 
     private mailService: MailService,
   ) { }
@@ -210,6 +217,77 @@ export class PatientService {
       result.error = 'sign up 하는 도중 오류가 발생했습니다.';
     }
 
+    return result;
+  }
+
+  async kakaoSignCheck(signUpData: KakaoCheckDto): Promise<patientSignupOutputDto> {
+    const result = new patientSignupOutputDto();
+    /*
+    if 이미 있는 아이디
+      if kakao id가 없으면
+        kakao id 추가
+        result.ok = false;
+      else
+        result.error = '이미 존재하는 이메일 주소입니다.';
+        result.ok = false;
+      프론트에서 로그인 진행
+    else
+      result.ok = true
+      result.patientInfo
+      프론트에서 새로 가입
+    
+    return result
+    */
+    
+    console.log(signUpData);
+    
+    try {
+      const exist = await this.patientInfo.findOne({
+        email: signUpData.email
+      })
+      if (exist) {
+        if (exist.kakaoId) {
+          result.error = '이미 존재하는 이메일 주소입니다.'
+          console.log('이미 존재하는 카카오 계정');
+          exist.token = signUpData.token;
+          await this.patientInfo.save(exist);
+        } else {
+          console.log(signUpData.token);
+          exist.kakaoId = signUpData.kakaoId;
+          exist.token = signUpData.token;
+          await this.patientInfo.save(exist);
+          result.error = '카카오 ID가 추가되었습니다.'
+          console.log('이미 존재하는 계정에 카카오 ID 추가')
+        }
+        //로그인 진행
+        result.ok = false;
+        result.patientInfo = exist;
+
+      } else {
+        // const user = await this.patientInfo.save(signUpData);
+        // result.patientInfo = user;
+        result.ok = true;
+      }
+    } catch (e) {
+      console.log(e)
+    }
+
+    return result;
+  }
+
+  async kakaoSignup(signupData: KakaoCheckDto): Promise<patientSignupOutputDto> {
+    const result = new patientSignupOutputDto();
+
+    try {
+      var signup = await this.patientInfo.save(signupData);
+      result.patientInfo = signup;
+      result.ok = true;
+      console.log(signup)
+    } catch (e) {
+      console.log(e)
+      result.ok = false;
+
+    }
     return result;
   }
 
@@ -593,12 +671,25 @@ export class PatientService {
     // console.log('withdraw: ' + withdraw);
     // console.log('email: ' + email);
     try {
-      await this.patientInfo.delete({
+      const pi = await this.patientInfo.delete({
         email: email,
       });
-      await this.schedule.delete({
+      const sc = await this.schedule.delete({
         email: email,
       });
+      const w = await this.weight.delete({
+        email: email
+      })
+      const gl = await this.glucose.delete({
+        email: email
+      })
+      const pr = await this.pressure.delete({
+        email: email
+      })
+      const lp = await this.dyslipidemia.delete({
+        email: email
+      })
+      console.log(pi, sc, w, gl, pr, lp);
       result.ok = true;
       console.log('탈퇴가 완료되었습니다.');
     } catch (ex) {

@@ -17,7 +17,6 @@ import * as firebase from 'firebase-admin';
 import { ServiceAccount } from 'firebase-admin';
 import { CoreOutput } from 'src/common/dtos/output.dto';
 import Patient, { PatientInfo } from 'src/patient/entities/patient.entity';
-import { Configuration, OpenAIApi } from 'openai';
 import e, { json } from 'express';
 
 @Injectable()
@@ -108,7 +107,7 @@ export class ScheduleService {
     const entityManager = getManager();
 
     try {
-      const imageList = [];
+      const imageList: (string | string[])[] = [];
       for await (const medicine of medicines.list) {
         const mediImg = await entityManager.query(`
         select name, image from public.medicine_api
@@ -117,6 +116,12 @@ export class ScheduleService {
         console.log(mediImg)
         if (mediImg.length == 1) {
           imageList.push(mediImg[0]['image']);
+        } else if (mediImg.length > 1) { 
+          let tmpList = [];
+          mediImg.forEach(e => {
+            tmpList.push(e['image'])
+          });
+          imageList.push(tmpList)
         } else {
           imageList.push('');
         }

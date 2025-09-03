@@ -101,6 +101,9 @@ export class PatientInfo extends CoreEntity {
   @Column({ nullable: true })
   currentDisease: string;
 
+  @Column({ nullable: true })
+  kakaoId: string
+
 }
 
 @Entity()

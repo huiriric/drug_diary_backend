@@ -44,7 +44,7 @@ export class DiaryController {
   @ApiBody({ type: dyslipidemiaDto })
   @ApiResponse({
     status: 200,
-    description: '체중 정보 입력 성공',
+    description: '이상지질혈증 정보 입력 성공',
     type: weightDto
   })
   async postDyslipidemia(@Body() dyslipidemia: dyslipidemiaDto): Promise<DiaryOutputDto> {
@@ -387,74 +387,6 @@ export class DiaryController {
 
 
 
-
-
-  //////////////////////////////////////////////// 테이블
-  @Get('getPressureTable/:email/:year/:month')
-  @ApiOperation({
-    summary: '혈압 테이블 조회',
-    description: '혈압 테이블 조회'
-  })
-  @ApiResponse({
-    status: 200,
-    description: '혈압 테이블 조회 성공',
-    type: pressureOutputDto
-  })
-  getPressureTable(
-    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
-  ): Promise<pressureOutputDto> {
-    return this.diaryService.getPressureTable(email, year, month);
-  }
-
-  @Get('getGlucoseTable/:email/:year/:month')
-  @ApiOperation({
-    summary: '혈당 테이블 조회',
-    description: '혈당 테이블 조회'
-  })
-  @ApiResponse({
-    status: 200,
-    description: '혈당 테이블 조회 성공',
-    type: glucoseTableOutputDto
-  })
-  getGlucoseTable(
-    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
-  ): Promise<glucoseTableOutputDto> {
-    return this.diaryService.getGlucoseTable(email, year, month);
-  }
-
-  @Get('getWeightTable/:email/:year/:month')
-  @ApiOperation({
-    summary: '체중 테이블 조회',
-    description: '체중 테이블 조회'
-  })
-  @ApiResponse({
-    status: 200,
-    description: '체중 테이블 조회 성공',
-    type: weightOutputDto
-  })
-  getWeightTable(
-    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
-  ): Promise<weightOutputDto> {
-    return this.diaryService.getWeightTable(email, year, month);
-  }
-
-  @Get('getDyslipidemiaTable/:email/:year/:month')
-  @ApiOperation({
-    summary: '이상지질혈증 테이블 조회',
-    description: '이상지질혈증 테이블 조회'
-  })
-  @ApiResponse({
-    status: 200,
-    description: '이상지질혈증 테이블 조회 성공',
-    type: dyslipidemiaOutputDto
-  })
-  getDyslipidemiaTable(
-    @Param('email') email: string, @Param('year') year: number, @Param('month') month: number,
-  ): Promise<dyslipidemiaOutputDto> {
-    return this.diaryService.getDyslipidemiaTable(email, year, month);
-  }
-
-  
 
 
 
